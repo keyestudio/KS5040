@@ -1,0 +1,12 @@
+1. Product Introduction
+=======================
+
+What is in the kit, what the board looks like, and the basics you need before wiring anything.
+
+.. toctree::
+   :maxdepth: 1
+
+   1.1 Product introduction
+   1.2 Kit Contents
+   1.3 Hardware_Basics
+

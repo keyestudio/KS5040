@@ -1,24 +1,18 @@
 4. MicroPython
 ==============
 
-4.1 Resources Download
-----------------------
+This chapter has 28 experiments in MicroPython, written with Thonny: prepare the firmware and scripts (4.1), follow the tutorial (4.2), then work through the projects.
 
 .. toctree::
    :maxdepth: 1
 
    4.1 Resource_Download
-
-4.2 MicroPython Tutorial
-------------------------
-
-.. toctree::
-   :maxdepth: 1
-
    4.2 MicroPython_Tutorial
 
 4.3 Projects
 ------------
+
+28 experiments; the code is shorter than the Arduino version, so it is a good place to see the results first and dig into the details later.
 
 .. toctree::
    :maxdepth: 1

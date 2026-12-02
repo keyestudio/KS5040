@@ -136,7 +136,7 @@ while True:
 ```
 
 *   The screen has its own display memory, and `while True` simply stops the program from exiting.
-*   When the script ends the board soft-resets and the picture disappears; `sleep(0.1)` does not affect the display.
+*   When the code finishes running the board soft-resets and the picture disappears; `sleep(0.1)` does not affect the display.
 
 ## Experiment Steps
 
