@@ -1,0 +1,53 @@
+4. MicroPython
+==============
+
+4.1 Resources Download
+----------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   4.1 Resource_Download
+
+4.2 MicroPython Tutorial
+------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   4.2 MicroPython_Tutorial
+
+4.3 Projects
+------------
+
+.. toctree::
+   :maxdepth: 1
+
+   4.3 Project/Project01_LED_Introduction_Blink_Breathing_Light_and_RGB_Mixing
+   4.3 Project/Project02_Button_Input_and_Debounce
+   4.3 Project/Project03_Buzzer_and_tone
+   4.3 Project/Project04_4-Digit_7-Segment_Display_Dynamic_Scanning
+   4.3 Project/Project05_Flame_Detection_Alarm
+   4.3 Project/Project06_Analog_Input_and_Photoresistor
+   4.3 Project/Project07_DHT11_Temperature_and_Humidity_Measurement
+   4.3 Project/Project08_ENS160_Air_Quality_Detection_I2C
+   4.3 Project/Project09_Ultrasonic_Distance_Measurement_HC-SR04
+   4.3 Project/Project10_PIR_Human_Body_Sensing
+   4.3 Project/Project11_Servo_Angle_Control
+   4.3 Project/Project12_Infrared_Remote_Control
+   4.3 Project/Project13_Membrane_Keypad_Input
+   4.3 Project/Project14_TFT_Color_Screen_Drawing
+   4.3 Project/Project15_Microphone_Volume_Measurement
+   4.3 Project/Project16_Speaker_Audio_Playback
+   4.3 Project/Project17_Bluetooth_BLE_Communication
+   4.3 Project/Project18_Wi-Fi_Connection_and_Web_Server
+   4.3 Project/Project19_Desk_Lamp
+   4.3 Project/Project20_Ultrasonic_and_Buzzer_Parking_Radar
+   4.3 Project/Project21_Quiz_Buzzer
+   4.3 Project/Project22_Monitoring_Station
+   4.3 Project/Project23_Infrared_and_Keypad_Control_Servo
+   4.3 Project/Project24_Music_Player
+   4.3 Project/Project25_Digital_Photo_Frame
+   4.3 Project/Project26_BLE_Temperature_and_Humidity_and_Air_Quality_Alarm
+   4.3 Project/Project27_Voice_Repeater
+   4.3 Project/Project28_Wi-Fi_Webpage_Control_Smart_Home

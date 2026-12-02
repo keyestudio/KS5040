@@ -1,0 +1,67 @@
+3. Arduino
+==========
+
+3.1 Resources Download
+----------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   3.1 Resource_Download
+
+3.2 Arduino IDE Setup
+---------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   3.2 Arduino_IDE_Tutorial
+
+3.3 SmartConfig Provisioning
+----------------------------
+
+Wi-Fi provisioning for the four Xiaozhi voice projects (Project 29 - Project 32).
+
+.. toctree::
+   :maxdepth: 1
+
+   3.3 SmartConfig_Provisioning_Guide
+
+3.4 Projects
+------------
+
+.. toctree::
+   :maxdepth: 1
+
+   3.4 Project/Project01_LED_Introduction_Blink_Breathing_Light_and_RGB_Mixing
+   3.4 Project/Project02_Button_Input_and_Debounce
+   3.4 Project/Project03_Buzzer_and_tone
+   3.4 Project/Project04_4-Digit_7-Segment_Display_Dynamic_Scanning
+   3.4 Project/Project05_Flame_Detection_Alarm
+   3.4 Project/Project06_Analog_Input_and_Photoresistor
+   3.4 Project/Project07_DHT11_Temperature_and_Humidity_Measurement
+   3.4 Project/Project08_ENS160_Air_Quality_Detection_I2C
+   3.4 Project/Project09_Ultrasonic_Distance_Measurement_HC-SR04
+   3.4 Project/Project10_PIR_Human_Body_Sensing
+   3.4 Project/Project11_Servo_Angle_Control
+   3.4 Project/Project12_Infrared_Remote_Control
+   3.4 Project/Project13_Membrane_Keypad_Input
+   3.4 Project/Project14_TFT_Color_Screen_Drawing
+   3.4 Project/Project15_Microphone_Volume_Measurement
+   3.4 Project/Project16_Speaker_Audio_Playback
+   3.4 Project/Project17_Bluetooth_BLE_Communication
+   3.4 Project/Project18_Wi-Fi_Connection_and_Web_Server
+   3.4 Project/Project19_Desk_Lamp
+   3.4 Project/Project20_Ultrasonic_and_Buzzer_Parking_Radar
+   3.4 Project/Project21_Quiz_Buzzer
+   3.4 Project/Project22_Monitoring_Station
+   3.4 Project/Project23_Infrared_and_Keypad_Control_Servo
+   3.4 Project/Project24_Music_Player
+   3.4 Project/Project25_Digital_Photo_Frame
+   3.4 Project/Project26_BLE_Temperature_and_Humidity_and_Air_Quality_Alarm
+   3.4 Project/Project27_Voice_Repeater
+   3.4 Project/Project28_Wi-Fi_Webpage_Control_Smart_Home
+   3.4 Project/Project29_Xiaozhi_AI_Voice_Light_Control
+   3.4 Project/Project30_Xiaozhi_Voice_Servo_Control
+   3.4 Project/Project31_Xiaozhi_Voice_Ultrasonic_Distance_Measurement
+   3.4 Project/Project32_Xiaozhi_Voice_Environment_Broadcast
