@@ -20,6 +20,28 @@ The 3461AS four-digit display is a common-cathode display component. Of its 12 p
 Each digit consists of 7 bar LEDs plus a decimal point; we achieve simultaneous display by rapidly switching between the different digits.
 It needs external resistors to limit current, otherwise it is easily damaged.
 
+**3461AS Four-Digit 7-Segment Display (27200008)**
+
+|Item|Specification|
+| --- | --- |
+|Type| 4-digit common-cathode 7-segment display (3461AS) |
+| Digits | 4 digits, 0.36-inch character height, red |
+| Segments | a~g seven segments + decimal point dp per digit |
+|Pin| 12 pins = 8 segment pins + 4 digit common pins |
+|Polarity| Common cathode; a digit is selected when its common pin is LOW |
+|Current Limiting| 220Ω in series with each segment pin |
+|Operating Mode| Dynamic scanning, lighting digits rapidly in turn using persistence of vision |
+
+The 3461AS has 12 pins in total: the top row from left to right is `12 11 10 9 8 7`, the bottom row is `1 2 3 4 5 6`. The segment pins are `11(a) 7(b) 4(c) 2(d) 1(e) 10(f) 5(g) 3(dp)`, and the digit common pins are `12(DIG1) 9(DIG2) 8(DIG3) 6(DIG4)`. Refer to the figure below to identify which pin corresponds to which segment and which digit; if a digit is inserted backwards, it will be missing segments or stay completely dark.
+
+![Img](../../media/3461as_pinout.png)
+
+![Img](../../media/3461as_internal.png)
+
+The segment-code table gives the segment levels for 0~9 and various letters. The 3461AS is **common cathode**, so use the `Common Cathode` codes in the table below (1 = on, 0 = off). The `digitPattern` in the code is written segment by segment for common cathode — do not use a common-anode table.
+
+![Img](../../media/3461as_common_cathode_codes.png)
+
 ## How It Works
 
 A four-digit display cannot light all digits at once, or the current would be too large.
