@@ -8,12 +8,12 @@ Connect a tactile switch to the board as an input, read its level, and apply sof
 
 | Component | Image |
 |------|------|
-| ESP32S3 Pro development board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
 | Breadboard ×1 | ![Img](../../media/thumb_breadboard.png) |
-| F5 red LED ×1 | ![Img](../../media/thumb_led_red.png) |
-| Metal film resistor 220Ω ×1 | ![Img](../../media/thumb_resistor_220r.png) |
-| Tactile switch, 12×12×7.3 mm, 4-pin, black cap, through-hole ×1 | ![Img](../../media/thumb_tactile_switch.png) |
-| Jumper wires, male-to-male, 20 cm ×4 | ![Img](../../media/thumb_dupont_mm.png) |
+| Red LED ×1 | ![Img](../../media/thumb_led_red.png) |
+| 220Ω Resistor ×1 | ![Img](../../media/thumb_resistor_220r.png) |
+| Tactile Button ×1 | ![Img](../../media/thumb_tactile_switch.png) |
+| M-M Jumper Wire ×4 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

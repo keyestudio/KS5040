@@ -8,8 +8,8 @@ Use the ESP32S3 Pro's PWM output to control a 9G servo's pulse width, sweeping t
 
 |Component|Image|
 |------|------|
-| ESP32S3 Pro Development Board ×1 | ![Img](../../media/thumb_dev_board.png) |
-| Keyestudio servo 9G 23*12.2*29mm with cross horn, blue, 180 degrees (does not self-lock when powered off) ×1 | ![Img](../../media/thumb_servo_9g.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| 9G Servo ×1 | ![Img](../../media/thumb_servo_9g.png) |
 
 ## Getting to Know the Components
 

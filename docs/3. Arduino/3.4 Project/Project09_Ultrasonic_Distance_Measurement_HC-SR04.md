@@ -8,9 +8,9 @@ Use the HC-SR04 Trig/Echo timing with pulseIn to measure the echo time, convert 
 
 |Component|Image|
 |------|------|
-|ESP32S3 Pro Development Board ×1| ![Img](../../media/thumb_dev_board.png) |
-| Module HC-SR04 ultrasonic sensor, straight soldered header, RoHS x1 | ![Img](../../media/thumb_hc_sr04.png) |
-| Jumper wire, male-to-female 20CM/40P/2.54/10-strand copper-clad aluminum, 24AWG BL, RoHS x4 | ![Img](../../media/thumb_dupont_mf.png) |
+|ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
+| HC-SR04 Sensor x1 | ![Img](../../media/thumb_hc_sr04.png) |
+| M-F Jumper Wire x4 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

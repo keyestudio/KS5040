@@ -8,8 +8,8 @@ Drive a 1.54 inch TFT screen over SPI and draw rectangles, circles, and text wit
 
 |Component|Image|
 |------|------|
-| ESP32S3 Pro Development Board ×1 | ![Img](../../media/thumb_dev_board.png) |
-| Keyestudio 1.54 inch TFT display module, black, RoHS x1 | ![Img](../../media/thumb_tft_1_54.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| 1.54" TFT Display x1 | ![Img](../../media/thumb_tft_1_54.png) |
 
 ## Getting to Know the Components
 

@@ -10,15 +10,15 @@ Connect DHT11 and ENS160 to the Xiaozhi AI at the same time and have it announce
 
 |Component|Image|
 |------|------|
-|ESP32S3 Pro Development Board ×1| ![Img](../../media/thumb_dev_board.png) |
-| Keyestudio 1.54 inch TFT display module, black, RoHS x1 | ![Img](../../media/thumb_tft_1_54.png) |
-| keyestudio DIY electronic building block ICS microphone module, black, eco-friendly ×1 | ![Img](../../media/thumb_ics_mic.png) |
-| keyestudio DIY electronic building block I2S audio power amplifier module (with headphone jack), black, eco-friendly ×1 | ![Img](../../media/thumb_i2s_amp.png) |
-| Speaker 8Ω 2W ×1 | ![Img](../../media/thumb_speaker.png) |
-| DHT11 temperature and humidity, eco-friendly ×1 | ![Img](../../media/thumb_dht11.png) |
-| keyestudio 2021 new DIY electronic building block ENS160 air quality sensor TVOC, eCO2, AQI, black, eco-friendly ×1 | ![Img](../../media/thumb_ens160.png) |
-| Breadboard 102, 830 holes, white ×1 | ![Img](../../media/thumb_breadboard.png) |
-| Jumper wire, male-to-female 20CM/40P/2.54/10-strand copper-clad aluminum, 24AWG BL, RoHS x13 (5 for the Xiaozhi base microphone + 5 for the amplifier + 3 for DHT11; the TFT plugs in directly, the ENS160 plugs into the on-board I2C BUS, and the speaker uses screw terminals, so none of those need jumper wires) | ![Img](../../media/thumb_dupont_mf.png) |
+|ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
+| 1.54" TFT Display x1 | ![Img](../../media/thumb_tft_1_54.png) |
+| ICS Microphone ×1 | ![Img](../../media/thumb_ics_mic.png) |
+| I2S Amplifier ×1 | ![Img](../../media/thumb_i2s_amp.png) |
+| Speaker ×1 | ![Img](../../media/thumb_speaker.png) |
+| DHT11 Sensor ×1 | ![Img](../../media/thumb_dht11.png) |
+| ENS160 Sensor ×1 | ![Img](../../media/thumb_ens160.png) |
+| Breadboard ×1 | ![Img](../../media/thumb_breadboard.png) |
+| M-F Jumper Wire x13 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

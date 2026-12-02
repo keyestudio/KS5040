@@ -8,9 +8,9 @@ Use an ESP32S3 Pro to read the OUT level of a PIR human infrared motion sensor, 
 
 |Component|Image|
 |------|------|
-| ESP32S3 Pro Development Board ×1 | ![Img](../../media/thumb_dev_board.png) |
-| keyestudio 2021 new DIY electronic building block human infrared motion sensor, black, eco-friendly ×1 | ![Img](../../media/thumb_pir.png) |
-| Jumper wires male-to-female 20CM ×3 | ![Img](../../media/thumb_dupont_mf.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| PIR Sensor ×1 | ![Img](../../media/thumb_pir.png) |
+| M-F Jumper Wire ×3 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

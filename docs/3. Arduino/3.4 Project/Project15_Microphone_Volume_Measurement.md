@@ -8,9 +8,9 @@ Use an I2S digital microphone to measure volume: configure the SCK/WS/DIN pins, 
 
 |Component|Image|
 |------|------|
-|ESP32S3 Pro Development Board ×1| ![Img](../../media/thumb_dev_board.png) |
-| keyestudio DIY electronic building block ICS microphone module, black, eco-friendly ×1 | ![Img](../../media/thumb_ics_mic.png) |
-| Jumper wire, male-to-female 20CM/40P/2.54/10-strand copper-clad aluminum, 24AWG BL, RoHS x5 | ![Img](../../media/thumb_dupont_mf.png) |
+|ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
+| ICS Microphone ×1 | ![Img](../../media/thumb_ics_mic.png) |
+| M-F Jumper Wire x5 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

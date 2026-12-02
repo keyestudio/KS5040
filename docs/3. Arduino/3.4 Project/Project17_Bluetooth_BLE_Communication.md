@@ -8,11 +8,11 @@ Talk to a phone over the board's built-in BLE, receive ON/OFF commands from a ph
 
 |Component|Image|
 |------|------|
-|ESP32S3 Pro Development Board ×1| ![Img](../../media/thumb_dev_board.png) |
-| Breadboard 102, 830 holes, white ×1 | ![Img](../../media/thumb_breadboard.png) |
-| LED F5-red-red-short ×1 | ![Img](../../media/thumb_led_red.png) |
-| Resistor metal film colour-band 1/4W 1% 220Ω ×1 | ![Img](../../media/thumb_resistor_220r.png) |
-| Jumper wire, male-to-male 20CM/40P/2.54/10-strand copper-clad aluminum, 24AWG BL x3 | ![Img](../../media/thumb_dupont_mm.png) |
+|ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
+| Breadboard ×1 | ![Img](../../media/thumb_breadboard.png) |
+| Red LED ×1 | ![Img](../../media/thumb_led_red.png) |
+| 220Ω Resistor ×1 | ![Img](../../media/thumb_resistor_220r.png) |
+| M-M Jumper Wire x3 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## How It Works
 

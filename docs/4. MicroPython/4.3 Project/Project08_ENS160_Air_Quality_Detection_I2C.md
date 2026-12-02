@@ -8,9 +8,9 @@ Read the ENS160's TVOC, eCO2, and AQI over the I2C bus, switch to standard mode 
 
 |Component|Image|
 |------|------|
-| ESP32S3 Pro Development Board ×1 | ![Img](../../media/thumb_dev_board.png) |
-| keyestudio 2021 new DIY electronic building block ENS160 air quality sensor TVOC, eCO2, AQI, black, eco-friendly ×1 | ![Img](../../media/thumb_ens160.png) |
-|Jumper Wire Male to Male 20 cm ×4| ![Img](../../media/thumb_dupont_mm.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| ENS160 Sensor ×1 | ![Img](../../media/thumb_ens160.png) |
+|M-M Jumper Wire ×4| ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

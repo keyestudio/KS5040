@@ -8,13 +8,13 @@ Use an infrared receiving diode (photodiode) and a resistor as a voltage divider
 
 |Component|Image|
 |------|------|
-| ESP32S3 Pro Development Board Keyestudio ESP32 S3 PRO ×1 | ![Img](../../media/thumb_dev_board.png) |
-| Breadboard type 102, 830 holes, white ×1 | ![Img](../../media/thumb_breadboard.png) |
-| Infrared receiving diode (flame sensor) ×1 | ![Img](../../media/thumb_flame_sensor_h.png) |
-| Resistor metal film colour-band 10kΩ ×1 (voltage divider) | ![Img](../../media/thumb_resistor_10k.png) |
-| Resistor metal film colour-band 220Ω ×1 (LED current limiting) | ![Img](../../media/thumb_resistor_220r.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| Breadboard ×1 | ![Img](../../media/thumb_breadboard.png) |
+| Flame Sensor ×1 | ![Img](../../media/thumb_flame_sensor_h.png) |
+| 10kΩ Resistor ×1 | ![Img](../../media/thumb_resistor_10k.png) |
+| 220Ω Resistor ×1 | ![Img](../../media/thumb_resistor_220r.png) |
 | Red LED ×1 | ![Img](../../media/thumb_led_red.png) |
-| Jumper wires male-to-male 20CM ×5 (red 1, black 2, blue 2) | ![Img](../../media/thumb_dupont_mm.png) |
+| M-M Jumper Wire ×5 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

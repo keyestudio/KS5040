@@ -10,13 +10,13 @@ Have the Xiaozhi AI voice assistant turn a servo to a given angle, focusing on t
 
 |Component|Image|
 |------|------|
-|ESP32S3 Pro Development Board ×1| ![Img](../../media/thumb_dev_board.png) |
-| Keyestudio 1.54 inch TFT display module, black, RoHS x1 | ![Img](../../media/thumb_tft_1_54.png) |
-| keyestudio DIY electronic building block ICS microphone module, black, eco-friendly ×1 | ![Img](../../media/thumb_ics_mic.png) |
-| keyestudio DIY electronic building block I2S audio power amplifier module (with headphone jack), black, eco-friendly ×1 | ![Img](../../media/thumb_i2s_amp.png) |
-| Speaker 8Ω 2W ×1 | ![Img](../../media/thumb_speaker.png) |
-| Keyestudio 9G 23*12.2*29mm with cross arm, blue, 90 degrees (not self-locking when unpowered) x1 | ![Img](../../media/thumb_servo_9g.png) |
-| Jumper wire, male-to-female 20CM/40P/2.54/10-strand copper-clad aluminum, 24AWG BL, RoHS x13 (for the servo, microphone, and amplifier; the TFT plugs in directly and needs none) | ![Img](../../media/thumb_dupont_mf.png) |
+|ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
+| 1.54" TFT Display x1 | ![Img](../../media/thumb_tft_1_54.png) |
+| ICS Microphone ×1 | ![Img](../../media/thumb_ics_mic.png) |
+| I2S Amplifier ×1 | ![Img](../../media/thumb_i2s_amp.png) |
+| Speaker ×1 | ![Img](../../media/thumb_speaker.png) |
+| 9G Servo x1 | ![Img](../../media/thumb_servo_9g.png) |
+| M-F Jumper Wire x13 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

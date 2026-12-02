@@ -8,10 +8,10 @@ Use an infrared receiver module to detect a remote control's infrared signal (ou
 
 |Component|Image|
 |------|------|
-|ESP32S3 Pro Development Board ×1| ![Img](../../media/thumb_dev_board.png) |
-| keyestudio 2021 new DIY electronic building block infrared receiver module, black, eco-friendly ×1 | ![Img](../../media/thumb_ir_receiver.png) |
-| Remote control Keyestudio JMFP-4, 17 keys, 86*40*6.5MM, yellow, eco-friendly ×1 | ![Img](../../media/thumb_ir_remote.png) |
-| Jumper wires male-to-male 20CM/40P/2.54/10-strand copper-clad aluminum, 24AWG, BL, eco-friendly ×3 | ![Img](../../media/thumb_dupont_mm.png) |
+|ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
+| IR Receiver ×1 | ![Img](../../media/thumb_ir_receiver.png) |
+| IR Remote ×1 | ![Img](../../media/thumb_ir_remote.png) |
+| M-M Jumper Wire ×3 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

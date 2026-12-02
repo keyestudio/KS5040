@@ -10,10 +10,10 @@ Use library functions to read the DHT11 temperature and humidity sensor, underst
 
 |Component|Image|
 |------|------|
-|ESP32S3 Pro Development Board ×1| ![Img](../../media/thumb_dev_board.png) |
-| Breadboard 102, 830 holes, white ×1 | ![Img](../../media/thumb_breadboard.png) |
-| DHT11 temperature and humidity, eco-friendly ×1 | ![Img](../../media/thumb_dht11.png) |
-| Jumper wires male-to-male 20CM ×3 | ![Img](../../media/thumb_dupont_mm.png) |
+|ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
+| Breadboard ×1 | ![Img](../../media/thumb_breadboard.png) |
+| DHT11 Sensor ×1 | ![Img](../../media/thumb_dht11.png) |
+| M-M Jumper Wire ×3 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

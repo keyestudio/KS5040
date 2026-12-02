@@ -8,12 +8,12 @@ First build a voltage divider with a trimmer potentiometer to get familiar with 
 
 |Component|Image|
 |------|------|
-| ESP32S3 Pro Development Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
 |Breadboard ×1| ![Img](../../media/thumb_breadboard.png) |
-| Trimmer potentiometer 3386 MU 103, 3-pin inline, 10kΩ ×1 | ![Img](../../media/thumb_potentiometer.png) |
-| Photoresistor 5516 ×1 | ![Img](../../media/thumb_ldr.png) |
-| Resistor metal film colour-band 10kΩ ×1 | ![Img](../../media/thumb_resistor_10k.png) |
-| Jumper wires male-to-male 20CM/40P ×3 | ![Img](../../media/thumb_dupont_mm.png) |
+| Potentiometer ×1 | ![Img](../../media/thumb_potentiometer.png) |
+| Photoresistor ×1 | ![Img](../../media/thumb_ldr.png) |
+| 10kΩ Resistor ×1 | ![Img](../../media/thumb_resistor_10k.png) |
+| M-M Jumper Wire ×3 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

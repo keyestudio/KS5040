@@ -8,13 +8,13 @@ Use a photoresistor divider to sense ambient brightness and light the LED automa
 
 |Component|Image|
 |------|------|
-|ESP32S3 Pro Development Board ×1| ![Img](../../media/thumb_dev_board.png) |
-| Breadboard 102, 830 holes, white ×1 | ![Img](../../media/thumb_breadboard.png) |
-| Photoresistor 5516 ×1 | ![Img](../../media/thumb_ldr.png) |
-| LED F5-red-red-short ×1 | ![Img](../../media/thumb_led_red.png) |
-| Resistor metal film colour-band 1/4W 1% 220Ω ×1 | ![Img](../../media/thumb_resistor_220r.png) |
-| Resistor metal film colour-band 1/4W 1% 10kΩ ×1 | ![Img](../../media/thumb_resistor_10k.png) |
-| Jumper wire, male-to-male 20CM/40P/2.54/10-strand copper-clad aluminum, 24AWG BL, RoHS x6 | ![Img](../../media/thumb_dupont_mm.png) |
+|ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
+| Breadboard ×1 | ![Img](../../media/thumb_breadboard.png) |
+| Photoresistor ×1 | ![Img](../../media/thumb_ldr.png) |
+| Red LED ×1 | ![Img](../../media/thumb_led_red.png) |
+| 220Ω Resistor ×1 | ![Img](../../media/thumb_resistor_220r.png) |
+| 10kΩ Resistor ×1 | ![Img](../../media/thumb_resistor_10k.png) |
+| M-M Jumper Wire x6 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

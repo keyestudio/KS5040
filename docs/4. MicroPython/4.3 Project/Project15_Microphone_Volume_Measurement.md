@@ -8,9 +8,9 @@ Use the ESP32S3 Pro's I2S bus to read data from a digital microphone, take the m
 
 |Component|Image|
 |------|------|
-| ESP32S3 Pro Development Board ×1 | ![Img](../../media/thumb_dev_board.png) |
-| keyestudio DIY electronic building block ICS microphone module, black, eco-friendly ×1 | ![Img](../../media/thumb_ics_mic.png) |
-| Jumper wires male-to-female 20CM ×5 | ![Img](../../media/thumb_dupont_mf.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| ICS Microphone ×1 | ![Img](../../media/thumb_ics_mic.png) |
+| M-F Jumper Wire ×5 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

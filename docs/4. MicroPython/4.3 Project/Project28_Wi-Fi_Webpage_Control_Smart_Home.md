@@ -8,15 +8,15 @@ Connect the ESP32S3 Pro to Wi-Fi and serve a page on port 80, with four cards sh
 
 |Component|Image|
 |------|------|
-| ESP32S3 Pro Development Board Keyestudio ESP32 S3 PRO ×1 | ![Img](../../media/thumb_dev_board.png) |
-| Breadboard type 102, 830 holes, white ×1 | ![Img](../../media/thumb_breadboard.png) |
-| LED F5 red, short leg x1 | ![Img](../../media/thumb_led_red.png) |
-| Resistor metal film colour-band 1/4W 1% 220Ω ×1 | ![Img](../../media/thumb_resistor_220r.png) |
-| Temperature/humidity sensor DHT11, RoHS x1 | ![Img](../../media/thumb_dht11.png) |
-| Resistor, metal film colour band, 1/4W 1%, 10kΩ, tape and reel, RoHS x1 | ![Img](../../media/thumb_resistor_10k.png) |
-| Human infrared pyroelectric sensor, keyestudio 2021 new version, black, RoHS x1 | ![Img](../../media/thumb_pir.png) |
-| Photoresistor 5516 ×1 | ![Img](../../media/thumb_ldr.png) |
-| Jumper wire, male-to-male 20CM/40P x12 | ![Img](../../media/thumb_dupont_mm.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| Breadboard ×1 | ![Img](../../media/thumb_breadboard.png) |
+| Red LED x1 | ![Img](../../media/thumb_led_red.png) |
+| 220Ω Resistor ×1 | ![Img](../../media/thumb_resistor_220r.png) |
+| DHT11 Sensor x1 | ![Img](../../media/thumb_dht11.png) |
+| 10kΩ Resistor x1 | ![Img](../../media/thumb_resistor_10k.png) |
+| PIR Sensor x1 | ![Img](../../media/thumb_pir.png) |
+| Photoresistor ×1 | ![Img](../../media/thumb_ldr.png) |
+| M-M Jumper Wire x12 | ![Img](../../media/thumb_dupont_mm.png) |
 
 > This project uses only one 10kΩ resistor, forming a divider with the photoresistor; the other resistor is 220 ohm, in series in the LED path for current limiting. DHT11 uses the module version, which already has a pull-up resistor on board, so DATA can go straight to IO47 with no external pull-up.
 

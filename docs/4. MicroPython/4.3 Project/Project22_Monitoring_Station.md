@@ -8,13 +8,13 @@ Connect DHT11, ENS160, and a TFT to the ESP32S3 Pro at the same time, read one r
 
 |Component|Image|
 |------|------|
-| ESP32S3 Pro Development Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
 |Breadboard ×1| ![Img](../../media/thumb_breadboard.png) |
-| DHT11 temperature and humidity, eco-friendly ×1 | ![Img](../../media/thumb_dht11.png) |
-| Keyestudio 1.54 inch TFT display module, black, RoHS x1 | ![Img](../../media/thumb_tft_1_54.png) |
-| ENS160 air quality sensor x1 | ![Img](../../media/thumb_ens160.png) |
-| Jumper wire, male-to-female 20CM x4 (for the ENS160; the TFT plugs in directly and needs none) | ![Img](../../media/thumb_dupont_mf.png) |
-| Jumper wire, male-to-male 20CM x3 (for the DHT11; the TFT plugs in directly and needs none) | ![Img](../../media/thumb_dupont_mm.png) |
+| DHT11 Sensor ×1 | ![Img](../../media/thumb_dht11.png) |
+| 1.54" TFT Display x1 | ![Img](../../media/thumb_tft_1_54.png) |
+| ENS160 Sensor x1 | ![Img](../../media/thumb_ens160.png) |
+| M-F Jumper Wire x4 | ![Img](../../media/thumb_dupont_mf.png) |
+| M-M Jumper Wire x3 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

@@ -8,17 +8,17 @@ Read DHT11 and ENS160 on the ESP32S3 Pro, distinguish alarms by buzzer pitch and
 
 |Component|Image|
 |------|------|
-| ESP32S3 Pro Development Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
 |Breadboard ×1| ![Img](../../media/thumb_breadboard.png) |
-| DHT11 temperature/humidity x1 | ![Img](../../media/thumb_dht11.png) |
-| Passive buzzer 12*8.5MM 5V 2K x1 | ![Img](../../media/thumb_buzzer.png) |
-| NPN transistor (such as S8050) x1 | ![Img](../../media/thumb_transistor_s8050.png) |
-| Full-colour RGB LED F5, common cathode x1 | ![Img](../../media/thumb_led_rgb.png) |
-| Resistor 220Ω x3 | ![Img](../../media/thumb_resistor_220r.png) |
-| Resistor 1kΩ x1 | ![Img](../../media/thumb_resistor_1k.png) |
-| Resistor 10kΩ x1 | ![Img](../../media/thumb_resistor_10k.png) |
-| Module ENS160 air quality sensor (I2C, 5V) x1 | ![Img](../../media/thumb_ens160.png) |
-| Jumper wire, male-to-female 20CM x13 | ![Img](../../media/thumb_dupont_mf.png) |
+| DHT11 Sensor x1 | ![Img](../../media/thumb_dht11.png) |
+| Passive Buzzer x1 | ![Img](../../media/thumb_buzzer.png) |
+| S8050 Transistor x1 | ![Img](../../media/thumb_transistor_s8050.png) |
+| RGB LED x1 | ![Img](../../media/thumb_led_rgb.png) |
+| 220Ω Resistor x3 | ![Img](../../media/thumb_resistor_220r.png) |
+| 1kΩ Resistor x1 | ![Img](../../media/thumb_resistor_1k.png) |
+| 10kΩ Resistor x1 | ![Img](../../media/thumb_resistor_10k.png) |
+| ENS160 Sensor x1 | ![Img](../../media/thumb_ens160.png) |
+| M-F Jumper Wire x13 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

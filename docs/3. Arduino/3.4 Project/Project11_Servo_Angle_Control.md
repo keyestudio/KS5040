@@ -10,8 +10,8 @@ Use the Servo library to output PWM and drive a 9G servo to a given angle, under
 
 |Component|Image|
 |------|------|
-|ESP32S3 Pro Development Board ×1| ![Img](../../media/thumb_dev_board.png) |
-| Keyestudio 9G 23*12.2*29mm with cross arm, blue, 180 degrees (not self-locking when unpowered) x1 | ![Img](../../media/thumb_servo_9g.png) |
+|ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
+| 9G Servo x1 | ![Img](../../media/thumb_servo_9g.png) |
 
 ## Getting to Know the Components
 

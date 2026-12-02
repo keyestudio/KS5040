@@ -10,17 +10,17 @@ Build the Xiaozhi AI voice assistant base and connect 6 LEDs, then control the o
 
 |Component|Image|
 |------|------|
-|ESP32S3 Pro Development Board ×1| ![Img](../../media/thumb_dev_board.png) |
-| Keyestudio 1.54 inch TFT display module, black, RoHS x1 | ![Img](../../media/thumb_tft_1_54.png) |
-| keyestudio DIY electronic building block ICS microphone module, black, eco-friendly ×1 | ![Img](../../media/thumb_ics_mic.png) |
-| keyestudio DIY electronic building block I2S audio power amplifier module (with headphone jack), black, eco-friendly ×1 | ![Img](../../media/thumb_i2s_amp.png) |
-| Speaker 8Ω 2W ×1 | ![Img](../../media/thumb_speaker.png) |
-| LED F5 red, short x2 | ![Img](../../media/thumb_led_red.png) |
-| LED F5 yellow, short x2 | ![Img](../../media/thumb_led_yellow.png) |
-| LED F5 blue, short x2 | ![Img](../../media/thumb_led_blue.png) |
-| Resistor, metal film colour band, 1/4W 1%, 220Ω x6 | ![Img](../../media/thumb_resistor_220r.png) |
-| Breadboard 102, 830 holes, white ×1 | ![Img](../../media/thumb_breadboard.png) |
-| Jumper wire, male-to-female 20CM/40P/2.54/10-strand copper-clad aluminum, 24AWG BL, RoHS x16 (5 for the microphone + 5 for the amplifier + 1 for each of the 6 LED channels; the TFT plugs in directly and the speaker uses screw terminals, so neither needs jumper wires) | ![Img](../../media/thumb_dupont_mf.png) |
+|ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
+| 1.54" TFT Display x1 | ![Img](../../media/thumb_tft_1_54.png) |
+| ICS Microphone ×1 | ![Img](../../media/thumb_ics_mic.png) |
+| I2S Amplifier ×1 | ![Img](../../media/thumb_i2s_amp.png) |
+| Speaker ×1 | ![Img](../../media/thumb_speaker.png) |
+| Red LED x2 | ![Img](../../media/thumb_led_red.png) |
+| Yellow LED x2 | ![Img](../../media/thumb_led_yellow.png) |
+| Blue LED x2 | ![Img](../../media/thumb_led_blue.png) |
+| 220Ω Resistor x6 | ![Img](../../media/thumb_resistor_220r.png) |
+| Breadboard ×1 | ![Img](../../media/thumb_breadboard.png) |
+| M-F Jumper Wire x16 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

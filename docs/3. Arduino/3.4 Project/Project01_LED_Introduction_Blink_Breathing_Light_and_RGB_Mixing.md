@@ -10,12 +10,12 @@ This project starts by lighting an LED: first digital blinking with `HIGH` / `LO
 
 | Component | Image |
 |------|------|
-| ESP32S3 Pro development board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
 | Breadboard ×1 | ![Img](../../media/thumb_breadboard.png) |
 | Red LED ×1 | ![Img](../../media/thumb_led_red.png) |
-| RGB LED ×1 (common cathode, F5) | ![Img](../../media/thumb_led_rgb.png) |
-| 220Ω resistor ×1 (basic / breathing) or ×3 (RGB mixing) | ![Img](../../media/thumb_resistor_220r.png) |
-| Jumper wires (male-to-male) ×2 (×4 for RGB mixing) | ![Img](../../media/thumb_dupont_mm.png) |
+| RGB LED ×1 | ![Img](../../media/thumb_led_rgb.png) |
+| 220Ω Resistor ×1 | ![Img](../../media/thumb_resistor_220r.png) |
+| M-M Jumper Wire ×2 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

@@ -8,11 +8,11 @@ Build an electronic counter with a 3461AS four-digit common-cathode 7-segment di
 
 |Component|Image|
 |------|------|
-|ESP32S3 Pro Development Board ×1| ![Img](../../media/thumb_dev_board.png) |
-| Breadboard 102, 830 holes, white ×1 | ![Img](../../media/thumb_breadboard.png) |
-| 3461AS 4-digit 0.36-inch common-cathode red ×1 | ![Img](../../media/thumb_seven_seg_4digit.png) |
-| Metal film colour-band resistor 220Ω ×8 | ![Img](../../media/thumb_resistor_220r.png) |
-| Jumper wires male-to-male 20CM ×12 | ![Img](../../media/thumb_dupont_mm.png) |
+|ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
+| Breadboard ×1 | ![Img](../../media/thumb_breadboard.png) |
+| 4-Digit Display ×1 | ![Img](../../media/thumb_seven_seg_4digit.png) |
+| 220Ω Resistor ×8 | ![Img](../../media/thumb_resistor_220r.png) |
+| M-M Jumper Wire ×12 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

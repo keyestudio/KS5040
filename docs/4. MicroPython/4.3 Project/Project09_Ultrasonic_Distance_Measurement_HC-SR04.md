@@ -8,9 +8,9 @@ Use the HC-SR04's Trig/Echo together with the time module to measure the echo ro
 
 |Component|Image|
 |------|------|
-| ESP32S3 Pro Development Board ×1 | ![Img](../../media/thumb_dev_board.png) |
-| HC-SR04 ultrasonic sensor module with straight male header pins, eco-friendly ×1 | ![Img](../../media/thumb_hc_sr04.png) |
-| Jumper wires male-to-female 20CM ×4 | ![Img](../../media/thumb_dupont_mf.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| HC-SR04 Sensor ×1 | ![Img](../../media/thumb_hc_sr04.png) |
+| M-F Jumper Wire ×4 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

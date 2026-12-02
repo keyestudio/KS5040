@@ -14,9 +14,9 @@ The difference from the screen drawing experiment: that one drew shapes and text
 
 |Component|Image|
 |------|------|
-|ESP32S3 Pro Development Board ×1| ![Img](../../media/thumb_dev_board.png) |
-| Keyestudio 1.54 inch TFT display module, black, RoHS x1 | ![Img](../../media/thumb_tft_1_54.png) |
-| Micro SD/TF card (FAT32 format, inserted in the back slot of the board) ×1 | ![Img](../../media/thumb_sd_card.png) |
+|ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
+| 1.54" TFT Display x1 | ![Img](../../media/thumb_tft_1_54.png) |
+| Micro SD Card ×1 | ![Img](../../media/thumb_sd_card.png) |
 
 > The TFT screen plugs directly into the TFT screen port at the top right (silkscreen G V 20 21 38 40 41 42) with no jumper wires (corresponding to V/G and 20/21/38/40/41/42, that is VCC / GND / SCL / SDA / CS / DC / RESET / BL). The SD card uses the on-board TF slot with the card inserted in the back, taking no jumper wires.
 

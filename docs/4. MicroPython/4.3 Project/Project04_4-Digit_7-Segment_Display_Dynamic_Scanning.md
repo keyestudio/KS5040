@@ -8,11 +8,11 @@ Use an ESP32S3 Pro to drive a four-digit 7-segment display, cyclically showing a
 
 |Component|Image|
 |------|------|
-| ESP32S3 Pro Development Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
 |Breadboard ×1| ![Img](../../media/thumb_breadboard.png) |
-| 7-segment display 3461AS 4-digit 0.36-inch common-cathode red ×1 | ![Img](../../media/thumb_seven_seg_4digit.png) |
-| Metal film colour-band resistor 220Ω ×8 | ![Img](../../media/thumb_resistor_220r.png) |
-| Jumper wires male-to-male 20CM ×12 | ![Img](../../media/thumb_dupont_mm.png) |
+| 4-Digit Display ×1 | ![Img](../../media/thumb_seven_seg_4digit.png) |
+| 220Ω Resistor ×8 | ![Img](../../media/thumb_resistor_220r.png) |
+| M-M Jumper Wire ×12 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

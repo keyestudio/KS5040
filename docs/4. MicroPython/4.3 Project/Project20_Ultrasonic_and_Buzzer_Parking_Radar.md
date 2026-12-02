@@ -8,14 +8,14 @@ Read distance with an HC-SR04 on the ESP32S3 Pro and drive a buzzer, sounding fa
 
 |Component|Image|
 |------|------|
-| ESP32S3 Pro Development Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
 |Breadboard ×1| ![Img](../../media/thumb_breadboard.png) |
-| Module HC-SR04 ultrasonic sensor x1 | ![Img](../../media/thumb_hc_sr04.png) |
-| Buzzer, passive, 12*8.5MM, 5V, 2K, separate type x1 | ![Img](../../media/thumb_buzzer.png) |
-| NPN transistor (such as S8050) x1 | ![Img](../../media/thumb_transistor_s8050.png) |
-| 1kΩ resistor x1 | ![Img](../../media/thumb_resistor_1k.png) |
-| 10kΩ resistor x1 | ![Img](../../media/thumb_resistor_10k.png) |
-| Jumper wire, male-to-male 20CM x10 | ![Img](../../media/thumb_dupont_mm.png) |
+| HC-SR04 Sensor x1 | ![Img](../../media/thumb_hc_sr04.png) |
+| Passive Buzzer x1 | ![Img](../../media/thumb_buzzer.png) |
+| S8050 Transistor x1 | ![Img](../../media/thumb_transistor_s8050.png) |
+| 1kΩ Resistor x1 | ![Img](../../media/thumb_resistor_1k.png) |
+| 10kΩ Resistor x1 | ![Img](../../media/thumb_resistor_10k.png) |
+| M-M Jumper Wire x10 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

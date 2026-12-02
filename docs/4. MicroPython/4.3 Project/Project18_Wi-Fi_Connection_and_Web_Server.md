@@ -8,11 +8,11 @@ Connect the ESP32S3 Pro to a router and start a web server on port 80, open the 
 
 |Component|Image|
 |------|------|
-| ESP32S3 Pro Development Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
 |Breadboard ×1| ![Img](../../media/thumb_breadboard.png) |
 | Red LED ×1 | ![Img](../../media/thumb_led_red.png) |
-| 220Ω resistor ×1 | ![Img](../../media/thumb_resistor_220r.png) |
-| Jumper wires (male-to-male) ×2 | ![Img](../../media/thumb_dupont_mm.png) |
+| 220Ω Resistor ×1 | ![Img](../../media/thumb_resistor_220r.png) |
+| M-M Jumper Wire ×2 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

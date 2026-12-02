@@ -10,12 +10,12 @@ Drive a red LED with the ESP32S3 Pro, make a PWM breathing light with `duty()`, 
 
 |Component|Image|
 |------|------|
-| ESP32S3 Pro Development Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
 |Breadboard ×1| ![Img](../../media/thumb_breadboard.png) |
 | Red LED ×1 | ![Img](../../media/thumb_led_red.png) |
-| RGB LED x1 (common cathode F5) | ![Img](../../media/thumb_led_rgb.png) |
-| 220 ohm resistor x1 (basic/breathing light) or x3 (RGB mixing) | ![Img](../../media/thumb_resistor_220r.png) |
-| Jumper wire (male-to-male) x2 (x4 for RGB mixing) | ![Img](../../media/thumb_dupont_mm.png) |
+| RGB LED x1 | ![Img](../../media/thumb_led_rgb.png) |
+| 220Ω Resistor x1 | ![Img](../../media/thumb_resistor_220r.png) |
+| M-M Jumper Wire x2 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

@@ -10,9 +10,9 @@ Read BMP images from the on-board TF card slot with the ESP32S3 Pro and show a n
 
 |Component|Image|
 |------|------|
-| ESP32S3 Pro Development Board ×1 | ![Img](../../media/thumb_dev_board.png) |
-| 1.54 inch TFT screen x1 | ![Img](../../media/thumb_tft_1_54.png) |
-| Micro SD/TF card (FAT32 format, inserted in the back slot of the board) ×1 | ![Img](../../media/thumb_sd_card.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| 1.54" TFT Display x1 | ![Img](../../media/thumb_tft_1_54.png) |
+| Micro SD Card ×1 | ![Img](../../media/thumb_sd_card.png) |
 
 ## Getting to Know the Components
 

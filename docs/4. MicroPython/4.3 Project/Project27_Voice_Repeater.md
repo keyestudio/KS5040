@@ -8,12 +8,12 @@ Use an ESP32S3 Pro with an I2S microphone, onboard TF card slot, and speaker to 
 
 |Component|Image|
 |------|------|
-|ESP32S3 Pro Development Board ×1| ![Img](../../media/thumb_dev_board.png) |
-| keyestudio DIY electronic building block ICS microphone module, black, eco-friendly ×1 | ![Img](../../media/thumb_ics_mic.png) |
-| keyestudio DIY electronic building block I2S audio power amplifier module (with headphone jack), black, eco-friendly ×1 | ![Img](../../media/thumb_i2s_amp.png) |
-| Speaker 8Ω 2W ×1 | ![Img](../../media/thumb_speaker.png) |
-| Micro SD/TF card (FAT32 format, inserted in the back slot of the board) ×1 | ![Img](../../media/thumb_sd_card.png) |
-| Jumper wires male-to-female 20CM/40P/2.54/10-strand copper-clad aluminum, 24AWG, BL, eco-friendly ×10 (mic VCC/GND/SCK/WS/SD = 5 wires + amp VCC/GND/BCK/WS/DATA = 5 wires; TF slot and speaker wires are not counted) | ![Img](../../media/thumb_dupont_mf.png) |
+|ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
+| ICS Microphone ×1 | ![Img](../../media/thumb_ics_mic.png) |
+| I2S Amplifier ×1 | ![Img](../../media/thumb_i2s_amp.png) |
+| Speaker ×1 | ![Img](../../media/thumb_speaker.png) |
+| Micro SD Card ×1 | ![Img](../../media/thumb_sd_card.png) |
+| M-F Jumper Wire ×10 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

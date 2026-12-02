@@ -8,12 +8,12 @@ Use an ESP32S3 Pro to read a tactile switch and control a red LED. Each press to
 
 |Component|Image|
 |------|------|
-| ESP32S3 Pro Development Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
 |Breadboard ×1| ![Img](../../media/thumb_breadboard.png) |
-|Tactile Switch 12*12*7.3mm Four-Pin Black Head Plug-In ×1| ![Img](../../media/thumb_tactile_switch.png) |
-|F5-Red Hair Red-Short LED ×1| ![Img](../../media/thumb_led_red.png) |
-|Metal Film Colour Ring Resistor 220Ω ×1| ![Img](../../media/thumb_resistor_220r.png) |
-|Jumper Wire Male to Male 20 cm ×4| ![Img](../../media/thumb_dupont_mm.png) |
+|Tactile Button ×1| ![Img](../../media/thumb_tactile_switch.png) |
+|Red LED ×1| ![Img](../../media/thumb_led_red.png) |
+|220Ω Resistor ×1| ![Img](../../media/thumb_resistor_220r.png) |
+|M-M Jumper Wire ×4| ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

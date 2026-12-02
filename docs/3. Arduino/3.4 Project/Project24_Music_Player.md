@@ -12,11 +12,11 @@ The recording and playback experiment has just been done, with the focus on micr
 
 |Component|Image|
 |------|------|
-|ESP32S3 Pro Development Board ×1| ![Img](../../media/thumb_dev_board.png) |
-| Micro SD/TF card (FAT32 format, inserted in the back slot of the board) ×1 | ![Img](../../media/thumb_sd_card.png) |
-| keyestudio DIY electronic building block I2S audio power amplifier module (with headphone jack), black, eco-friendly ×1 | ![Img](../../media/thumb_i2s_amp.png) |
-| Speaker 8Ω 2W ×1 | ![Img](../../media/thumb_speaker.png) |
-| Jumper wire, male-to-female 20CM/40P/2.54/10-strand copper-clad aluminum, 24AWG BL, RoHS x5 | ![Img](../../media/thumb_dupont_mf.png) |
+|ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
+| Micro SD Card ×1 | ![Img](../../media/thumb_sd_card.png) |
+| I2S Amplifier ×1 | ![Img](../../media/thumb_i2s_amp.png) |
+| Speaker ×1 | ![Img](../../media/thumb_speaker.png) |
+| M-F Jumper Wire x5 | ![Img](../../media/thumb_dupont_mf.png) |
 
 > All 5 jumper wires go to the amplifier (VCC / GND / BCK / WS / DATA). The SD card uses the on-board TF slot with the card inserted in the back and takes no jumper wires; the speaker's two red and black wires come with the speaker and connect to the amplifier's speaker terminals.
 

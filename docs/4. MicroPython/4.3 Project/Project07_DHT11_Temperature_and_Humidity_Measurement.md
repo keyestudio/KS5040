@@ -8,10 +8,10 @@ Use an ESP32S3 Pro to read DHT11 temperature and humidity over a single bus, sam
 
 |Component|Image|
 |------|------|
-| ESP32S3 Pro Development Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
 |Breadboard ×1| ![Img](../../media/thumb_breadboard.png) |
-| DHT11 temperature and humidity sensor ×1 | ![Img](../../media/thumb_dht11.png) |
-| Jumper wires male-to-male 20CM ×3 | ![Img](../../media/thumb_dupont_mm.png) |
+| DHT11 Sensor ×1 | ![Img](../../media/thumb_dht11.png) |
+| M-M Jumper Wire ×3 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

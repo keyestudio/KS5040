@@ -10,17 +10,17 @@ Monitor temperature, humidity, and air quality every 2 seconds with DHT11 and EN
 
 |Component|Image|
 |------|------|
-|ESP32S3 Pro Development Board ×1| ![Img](../../media/thumb_dev_board.png) |
-| Breadboard 102, 830 holes, white ×1 | ![Img](../../media/thumb_breadboard.png) |
-| DHT11 temperature and humidity, eco-friendly ×1 | ![Img](../../media/thumb_dht11.png) |
-| Module ENS160 air quality sensor (I2C, 5V) x1 | ![Img](../../media/thumb_ens160.png) |
-| Buzzer, passive, 12*8.5MM, 5V, 2K, separate type, RoHS x1 | ![Img](../../media/thumb_buzzer.png) |
-| NPN transistor (such as S8050) x1 | ![Img](../../media/thumb_transistor_s8050.png) |
-| LED F5 full-colour RGB, transparent, common cathode, RoHS x1 | ![Img](../../media/thumb_led_rgb.png) |
-| Resistor, metal film colour band, 1/4W 1%, 220Ω x3 | ![Img](../../media/thumb_resistor_220r.png) |
-| Resistor 1kΩ x1 | ![Img](../../media/thumb_resistor_1k.png) |
-| Resistor 10kΩ x1 | ![Img](../../media/thumb_resistor_10k.png) |
-| Jumper wire, male-to-female 20CM/40P/2.54/12-strand copper, 24AWG x13 | ![Img](../../media/thumb_dupont_mf.png) |
+|ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
+| Breadboard ×1 | ![Img](../../media/thumb_breadboard.png) |
+| DHT11 Sensor ×1 | ![Img](../../media/thumb_dht11.png) |
+| ENS160 Sensor x1 | ![Img](../../media/thumb_ens160.png) |
+| Passive Buzzer x1 | ![Img](../../media/thumb_buzzer.png) |
+| S8050 Transistor x1 | ![Img](../../media/thumb_transistor_s8050.png) |
+| RGB LED x1 | ![Img](../../media/thumb_led_rgb.png) |
+| 220Ω Resistor x3 | ![Img](../../media/thumb_resistor_220r.png) |
+| 1kΩ Resistor x1 | ![Img](../../media/thumb_resistor_1k.png) |
+| 10kΩ Resistor x1 | ![Img](../../media/thumb_resistor_10k.png) |
+| M-F Jumper Wire x13 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## How It Works
 

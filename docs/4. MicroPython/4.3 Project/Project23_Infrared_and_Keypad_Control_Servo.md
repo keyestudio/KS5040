@@ -8,12 +8,12 @@ Take angle input from a membrane keypad and commands from an infrared remote on 
 
 |Component|Image|
 |------|------|
-| ESP32S3 Pro Development Board ×1 | ![Img](../../media/thumb_dev_board.png) |
-| Module 4x4 membrane keypad x1 | ![Img](../../media/thumb_keypad_4x4.png) |
-| Keyestudio 9G 23*12.2*29mm servo x1 | ![Img](../../media/thumb_servo_9g.png) |
-| keyestudio 2021 new DIY electronic building block infrared receiver module, black, eco-friendly ×1 | ![Img](../../media/thumb_ir_receiver.png) |
-| Remote control Keyestudio JMFP-4, 17 keys, 86*40*6.5MM, yellow, RoHS x1 | ![Img](../../media/thumb_ir_remote.png) |
-| Jumper wire, male-to-female 20CM x11 | ![Img](../../media/thumb_dupont_mf.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| 4×4 Keypad x1 | ![Img](../../media/thumb_keypad_4x4.png) |
+| 9G Servo x1 | ![Img](../../media/thumb_servo_9g.png) |
+| IR Receiver ×1 | ![Img](../../media/thumb_ir_receiver.png) |
+| IR Remote x1 | ![Img](../../media/thumb_ir_remote.png) |
+| M-F Jumper Wire x11 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

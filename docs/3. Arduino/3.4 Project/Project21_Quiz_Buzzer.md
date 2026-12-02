@@ -8,16 +8,16 @@ Make a two-player quiz buzzer with two tactile switches, a four-digit display, a
 
 |Component|Image|
 |------|------|
-|ESP32S3 Pro Development Board ×1| ![Img](../../media/thumb_dev_board.png) |
-| Breadboard 102, 830 holes, white ×1 | ![Img](../../media/thumb_breadboard.png) |
-| Tactile switch, 12*12*7.3MM, four-pin, black cap, through-hole x2 | ![Img](../../media/thumb_tactile_switch.png) |
-| 7-segment display 3461AS 4-digit 0.36-inch common-cathode red ×1 | ![Img](../../media/thumb_seven_seg_4digit.png) |
-| Buzzer, passive, 12*8.5MM, 5V, 2K x1 | ![Img](../../media/thumb_buzzer.png) |
-| NPN transistor (such as S8050) x1 | ![Img](../../media/thumb_transistor_s8050.png) |
-| 1kΩ resistor x1 | ![Img](../../media/thumb_resistor_1k.png) |
-| 10kΩ resistor x1 | ![Img](../../media/thumb_resistor_10k.png) |
-| Resistor, metal film colour band, 1/4W 1%, 220Ω x8 | ![Img](../../media/thumb_resistor_220r.png) |
-| Jumper wire, male-to-male 20CM/40P/2.54/10-strand copper-clad aluminum, 24AWG BL x18 | ![Img](../../media/thumb_dupont_mm.png) |
+|ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
+| Breadboard ×1 | ![Img](../../media/thumb_breadboard.png) |
+| Tactile Button x2 | ![Img](../../media/thumb_tactile_switch.png) |
+| 4-Digit Display ×1 | ![Img](../../media/thumb_seven_seg_4digit.png) |
+| Passive Buzzer x1 | ![Img](../../media/thumb_buzzer.png) |
+| S8050 Transistor x1 | ![Img](../../media/thumb_transistor_s8050.png) |
+| 1kΩ Resistor x1 | ![Img](../../media/thumb_resistor_1k.png) |
+| 10kΩ Resistor x1 | ![Img](../../media/thumb_resistor_10k.png) |
+| 220Ω Resistor x8 | ![Img](../../media/thumb_resistor_220r.png) |
+| M-M Jumper Wire x18 | ![Img](../../media/thumb_dupont_mm.png) |
 
 > Starting and resetting use the board's **on-board BOOT button** (GPIO0) with no extra wiring, which is why it is not in the parts list.
 

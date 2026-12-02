@@ -8,13 +8,13 @@ Use a passive buzzer and the `tone()` function to generate tones of different fr
 
 | Component | Image |
 |------|------|
-| ESP32S3 Pro development board ×1 | ![Img](../../media/thumb_dev_board.png) |
-| Breadboard MB-102, 830 holes, white ×1 | ![Img](../../media/thumb_breadboard.png) |
-| Passive buzzer, 12×8.5 mm, 5 V, 2 kΩ, split type ×1 | ![Img](../../media/thumb_buzzer.png) |
-| NPN transistor (e.g., S8050) ×1 | ![Img](../../media/thumb_transistor_s8050.png) |
-| 1kΩ resistor ×1 | ![Img](../../media/thumb_resistor_1k.png) |
-| 10kΩ resistor ×1 | ![Img](../../media/thumb_resistor_10k.png) |
-| Jumper wires, male-to-male, 20 cm / 40 p ×6 (including breadboard jumpers) | ![Img](../../media/thumb_dupont_mm.png) |
+| ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
+| Breadboard ×1 | ![Img](../../media/thumb_breadboard.png) |
+| Passive Buzzer ×1 | ![Img](../../media/thumb_buzzer.png) |
+| S8050 Transistor ×1 | ![Img](../../media/thumb_transistor_s8050.png) |
+| 1kΩ Resistor ×1 | ![Img](../../media/thumb_resistor_1k.png) |
+| 10kΩ Resistor ×1 | ![Img](../../media/thumb_resistor_10k.png) |
+| M-M Jumper Wire ×6 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

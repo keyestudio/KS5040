@@ -10,13 +10,13 @@ Show DHT11 temperature and humidity together with ENS160 air quality on a 1.54 i
 
 |Component|Image|
 |------|------|
-|ESP32S3 Pro Development Board ×1| ![Img](../../media/thumb_dev_board.png) |
-| Breadboard 102, 830 holes, white ×1 | ![Img](../../media/thumb_breadboard.png) |
-| Sensor element DHT11 temperature/humidity, RoHS x1 | ![Img](../../media/thumb_dht11.png) |
-| Keyestudio module Keyestudio 1.54 inch TFT display module, black, RoHS (screen soldered by an outside supplier) x1 | ![Img](../../media/thumb_tft_1_54.png) |
-| Keyestudio ENS160 air quality sensor, TVOC, eCO2, AQI, black, RoHS x1 | ![Img](../../media/thumb_ens160.png) |
-| Jumper wire, male-to-female 20CM/40P/2.54/10-strand copper-clad aluminum, 24AWG BL, RoHS x4 (for the ENS160; the TFT plugs in directly and needs none) | ![Img](../../media/thumb_dupont_mf.png) |
-| Jumper wire, male-to-male 20CM/40P/2.54/10-strand copper-clad aluminum, 24AWG BL, RoHS x3 (for the DHT11; the TFT plugs in directly and needs none) | ![Img](../../media/thumb_dupont_mm.png) |
+|ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
+| Breadboard ×1 | ![Img](../../media/thumb_breadboard.png) |
+| DHT11 Sensor x1 | ![Img](../../media/thumb_dht11.png) |
+| 1.54" TFT Display x1 | ![Img](../../media/thumb_tft_1_54.png) |
+| ENS160 Sensor x1 | ![Img](../../media/thumb_ens160.png) |
+| M-F Jumper Wire x4 | ![Img](../../media/thumb_dupont_mf.png) |
+| M-M Jumper Wire x3 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

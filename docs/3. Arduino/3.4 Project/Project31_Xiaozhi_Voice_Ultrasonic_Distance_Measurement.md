@@ -10,13 +10,13 @@ Connect an HC-SR04 to the Xiaozhi AI and just ask "how far ahead is it" to measu
 
 |Component|Image|
 |------|------|
-|ESP32S3 Pro Development Board ×1| ![Img](../../media/thumb_dev_board.png) |
-| Keyestudio 1.54 inch TFT display module, black, RoHS x1 | ![Img](../../media/thumb_tft_1_54.png) |
-| keyestudio DIY electronic building block ICS microphone module, black, eco-friendly ×1 | ![Img](../../media/thumb_ics_mic.png) |
-| keyestudio DIY electronic building block I2S audio power amplifier module (with headphone jack), black, eco-friendly ×1 | ![Img](../../media/thumb_i2s_amp.png) |
-| Speaker 8Ω 2W ×1 | ![Img](../../media/thumb_speaker.png) |
-| HC-SR04 ultrasonic sensor module with straight male header pins, eco-friendly ×1 | ![Img](../../media/thumb_hc_sr04.png) |
-| Jumper wire, male-to-female 20CM/40P/2.54/10-strand copper-clad aluminum, 24AWG BL, RoHS x14 (5 for the Xiaozhi base microphone + 5 for the amplifier + 4 for the ultrasonic module; the TFT plugs in directly and the speaker uses screw terminals, so neither needs jumper wires) | ![Img](../../media/thumb_dupont_mf.png) |
+|ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
+| 1.54" TFT Display x1 | ![Img](../../media/thumb_tft_1_54.png) |
+| ICS Microphone ×1 | ![Img](../../media/thumb_ics_mic.png) |
+| I2S Amplifier ×1 | ![Img](../../media/thumb_i2s_amp.png) |
+| Speaker ×1 | ![Img](../../media/thumb_speaker.png) |
+| HC-SR04 Sensor ×1 | ![Img](../../media/thumb_hc_sr04.png) |
+| M-F Jumper Wire x14 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 
