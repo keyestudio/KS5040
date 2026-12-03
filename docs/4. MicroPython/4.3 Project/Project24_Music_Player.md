@@ -44,6 +44,7 @@ Power off and wire up: insert the SD card into the slot on the back of the board
 | Amplifier DATA | Left blue header (silkscreen IO7, GPIO7) | Audio data |
 | Amplifier VCC / GND | Left blue header (3V3) / G | Power and ground |
 | Speaker + / - | Amplifier output | Still plays if reversed |
+
 ![Img](../../media/shared_speaker_wiring.png)
 
 > Wiring note: connect the amplifier's VCC to 3V3 (left blue header), GND to G, BCK / WS / DATA to IO15 / IO16 / IO7 in order, and the speaker to the SPK terminal.
@@ -422,20 +423,27 @@ def open_i2s(rate):
 The serial port prints `SD mounted at 10000000 Hz`, `audio conversion: viper`, `found 3 wav`, and a list of three `/sd/...wav` tracks, then prints `Serial input: 0-100 changes volume, n skips current track`, followed by `I2S TX buffer: 131072 bytes` and `playing /sd/mixkit-sun-and-his-daughter-580.wav 44100 Hz, 2 ch`, and the speaker starts looping. Typing a number midway changes the volume from the next block on, printed as `volume = 10 % (next chunk)`; typing `n` switches to the next track immediately (the screenshot prints `skip current track`), and after the last track it returns to the first. Setting volume to 0 only mutes it; playback does not stop.
 
 Serial Output:
+
 ![Img](../../media/mp_serial-24.png)
 
 ## FAQ and Safety Tips
 
 **Problem: SD mount failed, or the card is not detected and works only sometimes**
+
 Cause: firmware with PSRAM, a card that is not FAT32, oxidised contacts, or the card not pushed all the way in.
+
 Fix: flash `NO_PSRAM.bin`; reformat the card as FAT32; **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, and power up to retry; inserting and removing two or three times usually gets stable detection. Always power off before inserting or removing the card.
 
 **Problem: no sound at all, or only hiss**
+
 Cause: the amplifier's three wires are wrong, there is no common ground, or the WAV is not 16-bit.
+
 Fix: check IO15 / IO16 / IO7 and GND; convert the song to 16-bit PCM on a computer; if `audio conversion: viper` does not appear on serial, viper is not active.
 
 **Problem: it plays only one track and stops, or stutters**
+
 Cause: there is only one track on the card, or the card is too slow to supply 176KB/s.
+
 Fix: put several tracks in to confirm looping; convert the WAV to 16kHz mono, and the smaller file keeps up naturally.
 
 Safety note: always power off before wiring; amplifier VCC goes to 3.3V (3V3 on the left blue header); start at volume 30 and do not max it out straight away; power off before removing the card.

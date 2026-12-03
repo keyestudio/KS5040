@@ -122,20 +122,27 @@ echo = Pin(13, Pin.IN)
 ## Expected Results
 
 After running, the serial port prints the distance every 0.5 seconds, e.g. `Distance: 30.5 cm` (varying between `17.3 cm`~`37.3 cm` in the screenshot).
+
 Move an object closer to or farther from the sensor and the value changes in real time; beyond the range it shows "Out of range".
+
 A successful experiment is indicated by stable, changing values that closely match the actual distance.
 
 Serial Output:
+
 ![Img](../../media/mp_serial-09.png)
 
 ## FAQ and Safety Tips
 
 **Problem: no serial output or always Out of range**
+
 Cause: Trig or Echo connected to the wrong pin, or the module is not properly powered.
+
 Solution: power off, check the wiring table, ensure IO12 and IO13 are connected correctly, then power on and test again.
 
 **Problem: distance values jump a lot or are inaccurate**
+
 Cause: interference from obstacles during measurement or a wrong sensor angle.
+
 Solution: keep the sensor facing the object directly, avoid large reflective surfaces within 2 meters, and average multiple measurements.
 
 Safety note: always disconnect power before wiring to avoid a short circuit that could burn the board; the HC-SR04's VCC must connect to 5V (red V in the top digital area) — 3.3V will not measure distance, and Trig/Echo are 3.3V signal pins, so do not connect them to 5V; during measurement, do not aim the ultrasonic waves directly at eyes or ears and keep a safe distance.

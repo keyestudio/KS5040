@@ -205,27 +205,39 @@ Tap **Write New Value** to open the edit page and do three things in order (red 
 ## Expected Results
 
 After power-up the serial port stays quiet (the program prints only when a command arrives), and the phone app can find the `ESP32-BLE-Control` device and connect successfully.
+
 After sending `on` the LED lights and the serial port prints `Command received: on` and `LED turned on`; after sending `off` the LED goes dark and it prints `Command received: off` and `LED turned off` (the screenshot uses lowercase `on` / `off`).
+
 The phone app receives the LED state pushed by the board every 2 seconds.
-Signs of success: the LED follows the lowercase `on` / `off` commands, and the serial port prints the four lines above in step. (Note: the commands and serial output above are measured examples; actual output follows the BLE commands received and the code.)
+
+Signs of success: the LED follows the lowercase `on` / `off` commands, and the serial port prints the four lines above in step. (Note: the commands and serial output in the figures below are measured examples; actual output follows the BLE commands received and the code.)
+
 Demo Result:
+
 ![Img](../../media/project17_result.gif)
 
 Serial Output:
+
 ![Img](../../media/mp_serial-17.png)
 
 ## FAQ and Safety Tips
 
 **Problem: the phone cannot find the device**
+
 Cause: phone Bluetooth is off, the board is not advertising, or the two are too far apart.
+
 Fix: turn on phone Bluetooth and power-cycle the board, then scan again from within 2 metres.
 
 **Problem: it connects and then disconnects quickly**
+
 Cause: an unstable supply, a loose USB cable, or strong 2.4GHz interference nearby.
+
 Fix: use another data cable and seat it firmly, keep away from routers and microwaves, and power-cycle and reconnect if needed.
 
 **Problem: sending a command does nothing**
+
 Cause: writing to the wrong characteristic, or a misspelled command (case no longer matters, so `on` / `off` also work).
+
 Fix: confirm you are writing to the receive characteristic `6e400002`, check the spelling and resend (any case), and see whether the serial port prints `Command received:`.
 
 Safety note: always power off before wiring to prevent a short damaging the board; use 3.3V level signals and do not connect 5V to GPIO pins; disconnect power promptly after the experiment so nothing overheats during long runs.

@@ -111,6 +111,7 @@ The back of the board has its own TF card slot, with SCK=37, MISO=36, MOSI=35, a
 | Module WS | Left blue header (silkscreen IO16, GPIO16) | Channel select |
 | Module DATA | Left blue header (silkscreen IO7, GPIO7) | Audio data |
 | Speaker's two wires | Amplifier speaker terminals (SPK / + −) | Do not use the headphone jack |
+
 ![Img](../../media/shared_speaker_wiring.png)
 
 > Wiring note: connect the amplifier's VCC to 3V3 (left blue header), GND to G, BCK / WS / DATA to IO15 / IO16 / IO7 in order, and the speaker to the SPK terminal.
@@ -571,20 +572,27 @@ Before looking at the behaviour, work through this table step by step:
 After the serial port prints `playing /mixkit-a-very-happy-christmas-897.wav` and `44100 Hz, 2 ch, 16 bit, vol 70%`, the speaker starts playing and the volume follows what you type. Typing `n` prints `skip current track` and switches to the next track at once (the screenshot then plays `/mixkit-driving-ambition-32.wav` at volume `10%`); a line of I2S warning such as `E (7250) i2s(legacy): i2s_driver_uninstall(1562): I2S port 0 has not installed` may appear in between and does not affect playback. Typing a number prints `volume = 10% (next chunk)` and takes effect from the next block; after the two tracks finish it loops back to the first. Setting the volume to 0 only mutes it and playback continues.
 
 Serial Output:
+
 ![Img](../../media/arduino_serial-24.png)
 
 ## FAQ and Safety Tips
 
 **Problem: the card will not mount (`mount at ... fail`), or is not detected and works only sometimes**
+
 Cause: PSRAM not disabled (35/36/37 taken), the card is not FAT32, it is not pushed all the way in, or the contacts are oxidised or dusty.
+
 Fix: set **Tools -> PSRAM -> Disabled** in the Arduino IDE, then recompile and upload; reformat the card as FAT32; **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, and power up to retry; inserting and removing two or three times usually gets stable detection. Always power off before inserting or removing the card.
 
 **Problem: the card mounts, but `found 0 wav`**
+
 Cause: the files are not in the root directory, the extension is not `.wav`, or the file names contain non-English characters.
+
 Fix: put all music in the outermost level of the card, not in a folder; confirm on a computer that the files really are WAV; rename them to plain English letters and digits.
 
 **Problem: no sound at all, or nothing but hiss and stuttering**
+
 Cause: the amplifier's three wires are wrong or there is no common ground; the WAV is not 16-bit; the card is too slow to supply 176KB/s.
+
 Fix: check IO15 / IO16 / IO7 and GND; re-export as 16-bit PCM with Audacity; check whether `SD read` over serial is below 200KB/s, and if so switch to 16kHz mono.
 
 Safety note: always power off before wiring; amplifier module VCC goes to 3.3V (3V3 on the left blue header); start at volume 30 rather than maxing it out immediately; power off before inserting or removing the TF card or the speaker wires.

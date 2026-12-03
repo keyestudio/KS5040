@@ -118,25 +118,34 @@ while True:
 
 ## Expected Results
 
-After running, the serial port prints `Current angle:` plus the angle value line by line; the screenshot shows `0`, `10`, `20`…`80` (only up to `80`, no `180` yet), and the servo's cross horn turns 10 degrees every 0.5 seconds in sync. If the servo jitters or does not turn, first confirm the signal wire is on GPIO12. (Note: the angle sequence above is a measured example; actual angles and timing follow the code.)
+After running, the serial port prints `Current angle:` plus the angle value line by line; the screenshot shows `0`, `10`, `20`…`80` (only up to `80`, no `180` yet), and the servo's cross horn turns 10 degrees every 0.5 seconds in sync. If the servo jitters or does not turn, first confirm the signal wire is on GPIO12. (Note: the angle sequence in the figures below is a measured example; actual angles and timing follow the code.)
+
 Demo Result:
+
 ![Img](../../media/project11_result.gif)
 
 Serial Output:
+
 ![Img](../../media/mp_serial-11.png)
 
 ## FAQ and Safety Tips
 
 **Problem: servo does not rotate at all**
+
 Cause: power or signal wire wired incorrectly, or the board is not powered.
+
 Solution: after powering off, recheck the three wires' colours and positions, and confirm the V header outputs 5V.
 
 **Problem: servo angle inaccurate or jittering**
+
 Cause: deviation in PWM frequency or duty-cycle calculation.
+
 Solution: confirm freq=50 and that `duty_u16()` ranges between 1638 and 8192; try fine-tuning the values to test.
 
 **Problem: servo stops after rotating**
+
 Cause: loop interval too short or a pin conflict.
+
 Solution: increase the time.sleep duration and confirm GPIO12 is not used by another function.
 
 Safety note: do not forcibly turn the servo gears by hand while it is operating, to avoid damaging the internal structure. When using a 5V supply, make sure the signal wire does not touch high-voltage pins such as VIN. Disconnect power promptly after the experiment to avoid heat from prolonged operation.

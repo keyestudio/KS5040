@@ -346,28 +346,39 @@ s.listen(1)
 ## Expected Results
 
 The serial port prints the IP address the board obtained.
+
 Once the phone is on the same Wi-Fi, entering that IP in a browser shows the control page.
+
 During the first 30-60 seconds after power-up the PIR is still warming up, so the Motion card keeps showing `Detected` and in AUTO mode the light stays on; do not rush to conclude the sensor is broken, wait for warm-up to finish.
-The page shows the `ESP32 Smart Home` title and four cards for Temp/Humidity/Motion/Light, with values refreshing every 2 seconds. Tap `ON` to light the LED and `OFF` to turn it off; after tapping `AUTO`, wave your hand in front of the PIR and cover the photoresistor, and the LED lights automatically; move your hand away or brighten the light and the LED goes out automatically, with the status line showing `(Auto)`. (Note: the page values and auto mode behaviour above are measured examples that change with the environment; the code is authoritative for the actual decision.)
+
+The page shows the `ESP32 Smart Home` title and four cards for Temp/Humidity/Motion/Light, with values refreshing every 2 seconds. Tap `ON` to light the LED and `OFF` to turn it off; after tapping `AUTO`, wave your hand in front of the PIR and cover the photoresistor, and the LED lights automatically; move your hand away or brighten the light and the LED goes out automatically, with the status line showing `(Auto)`. (Note: the page values and auto mode behaviour in the figures below are measured examples that change with the environment; the code is authoritative for the actual decision.)
 
 Demo Result:
-![Img](../../media/project28_result.gif)
-Serial Output:
-![Img](../../media/mp_serial-28.png)
 
+![Img](../../media/project28_result.gif)
+
+Serial Output:
+
+![Img](../../media/mp_serial-28.png)
 
 ## FAQ and Safety Tips
 
 **Problem: tapping a button on the page does nothing**
+
 Cause: the request path is not parsed correctly, or the LED is not connected to `LED_PIN` (IO13).
+
 Fix: first confirm the code takes `path` with `split(' ')[1]` and then tests `path == '/control?cmd=on'` / `'/control?cmd=off'` / `'/auto'`; then check whether the LED long leg goes through 220 ohm to IO13, and make sure the browser address starts with `http://`.
 
 **Problem: Temp / Humidity always show 0**
+
 Cause: the DHT11 read fails, usually because DATA is on the wrong pin or the supply is wrong.
+
 Fix: confirm DATA goes to IO47 and VDD is 3.3V rather than 5V; the module has its own pull-up so no extra resistor is needed; if OSError keeps appearing on the serial port, try another DHT11.
 
 **Problem: AUTO mode does not switch the light on by itself**
+
 Cause: the photoresistor divider midpoint is not connected, or the light reading does not fall below the 900 line.
+
 Fix: open `http://<board-ip>/data` and look at the `l` value; covering the photoresistor should drop it to around 300, while indoor light is about 1500. If it does not, connect the divider midpoint to IO2, or adjust `LIGHT_DARK` to the actual light level.
 
 Safety note: always power off before wiring to prevent a short damaging the board; use a resistor of the correct value to protect the LED from excessive current; disconnect power promptly after the experiment so it does not heat up from long energising.

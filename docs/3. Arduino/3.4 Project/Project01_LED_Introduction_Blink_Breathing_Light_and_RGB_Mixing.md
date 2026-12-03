@@ -121,6 +121,7 @@ The basic and breathing-light setups share the same wiring: GPIO12 drives the LE
 After wiring, check the LED orientation and resistor against the table before powering the board.
 
 **Basic wiring diagram**
+
 ![Img](../../media/shared_led_wiring.png)
 
 **Advanced wiring diagram (same as basic)**
@@ -363,21 +364,27 @@ Basic experiment: the LED turns on and off every 1 second at a steady rhythm. Th
 Advanced experiment (breathing light): the LED fades smoothly from off to full brightness and back, completing one breathing cycle in about 5 seconds with no visible jumps.
 
 Demo result:
+
 ![Img](../../media/project01_rgb_result.gif)
 
 RGB experiment: the common-cathode RGB LED cycles red, green, and blue for 1 second each.
 
 Demo result:
+
 ![Img](../../media/project01_result.gif)
 
 ## FAQ and Safety Tips
 
 **Problem: The LED does not light or is abnormally dim**
+
 Cause: reversed polarity, a wrong pin number, a missing 220Ω resistor, or the program was not uploaded. For the breathing light, the pin may not support PWM, `brightness` may be outside 0–255, or `delay(10)` may be unsuitable.
+
 Solution: connect the long lead through 220Ω to GPIO12 and the short lead to ground; check the pin number and re-upload. For the breathing light, use GPIO12, keep `brightness` within 0–255, and adjust `delay(10)` to 20–30. Reseat any loose wires.
 
 **Problem: RGB colours are wrong or one colour does not light**
+
 Cause: the common cathode is not grounded, a 220Ω resistor is missing on a channel, the R/G/B order differs from the batch assumption, or the basic LED still occupies IO12.
+
 Solution: connect the longest pin to G, put a 220Ω resistor in each channel, and test each colour by writing 255 to it alone. Remove the basic LED before doing the RGB part.
 
 Safety note: the LED and resistor must be connected in series correctly; each of the three RGB channels needs its own 220Ω resistor, and the common cathode connects only to GND, never to power.

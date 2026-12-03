@@ -147,19 +147,25 @@ If the picture looks right, try changing the text and running it again.
 ## Expected Results
 
 First the screen floods blue, then at once you see: a solid white rectangle, a solid yellow circle, a green horizontal line, a white outline box, a red triangle, and finally a line of `Hello` in black on white (scaled twice). The picture then stays unchanged.
+
 If you see all of this, the experiment worked; if the screen is completely black or unresponsive, check the wiring and power.
 
 Demo Result:
+
 ![Img](../../media/project14_result.jpeg)
 
 ## FAQ and Safety Tips
 
 **Problem: the screen is completely black with nothing shown**
+
 Cause: the TFT connector is not pushed all the way in, or G / V are reversed.
+
 Fix: power off and check whether VCC, GND, and the signal pins are aligned and seated per the table, then push it in again.
 
 **Problem: the picture is incomplete or garbled**
+
 Cause: wrong pin numbers, or wrong initialisation parameters.
+
 Fix: check the GPIO numbers, confirm the SPI pins are right, then upload the code again.
 
 Safety note: always power off before wiring to avoid a short damaging the module; the TFT VCC is 5V supplied by the TFT port silkscreen V (the TFT port provides it); avoid touching the module pins directly while handling, to prevent ESD damage.

@@ -176,6 +176,7 @@ After a successful upload, the serial monitor prints a number every 0.5 seconds.
 If the value stays stuck at 0 or 4095, the wiring may be wrong — power off and check.
 
 Serial Output:
+
 ![Img](../../media/arduino_serial-06.png)
 
 Under a different lighting condition, the same program prints different values:
@@ -185,15 +186,21 @@ Under a different lighting condition, the same program prints different values:
 ## FAQ and Safety Tips
 
 **Problem: turning the potentiometer does not change the value, or it jumps erratically**
+
 Cause: the wiper was connected to one of the end pins, or 3V3 / G is not properly connected.
+
 Solution: confirm the middle pin (pin 2) connects to `IO2` and the two ends to 3V3 and G; power off and reinsert once.
 
 **Problem: serial monitor shows no numbers**
+
 Cause: wrong baud rate, or the program was not successfully uploaded.
+
 Solution: confirm the serial monitor's bottom-right baud rate is `115200` and upload the program again.
 
 **Problem: value stays fixed at 0 or 4095**
+
 Cause: the divider node is not connected to `IO2`, or the supply is reversed or shorted.
+
 Solution: after powering off, recheck the wiring, confirm the middle node connects to `IO2`, and that 3V3 and G are not reversed.
 
 Safety note: disconnect power before wiring and plugging/unplugging; confirm 3V3 and G are not reversed to avoid a short circuit that could burn the board.

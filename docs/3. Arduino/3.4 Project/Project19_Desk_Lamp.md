@@ -162,20 +162,27 @@ void setup() {
 After uploading, the serial port keeps showing the photoresistor value (0-4095). Cover the photoresistor with your hand to darken it and the value rises clearly, lighting the LED once it passes `THRESHOLD`; move your hand away and the light returns, and when the value drops below `THRESHOLD` the LED goes dark - lamp on at nightfall, off at daybreak. The default `THRESHOLD` is 1500 (dark is about 1500), and since real classroom light differs, changing this one line according to the two numbers printed over serial tunes the sensitivity.
 
 Demo Result:
+
 ![Img](../../media/project19_result.gif)
 
 ## FAQ and Safety Tips
 
 **Problem: the LED is always on or always off**
+
 Cause: the photoresistor is wired wrong, or `THRESHOLD` does not suit the current environment.
+
 Fix: look at the readings printed over serial first - note one covered and one lit, set `THRESHOLD` between the two, and upload again; also check whether GPIO2 and GPIO12 are reversed.
 
 **Problem: no values on the serial monitor**
+
 Cause: wrong pin selected, or the program was not uploaded properly.
+
 Fix: confirm you are using GPIO2, upload again, and open the serial monitor.
 
 **Problem: the board gets hot or stops working**
+
 Cause: a short circuit, or the wrong supply connected.
+
 Fix: cut the power immediately, check whether all connections are correct, then power up again.
 
 Safety note: the LED and resistor must be oriented correctly, with the long leg to the signal side and the short leg to ground.

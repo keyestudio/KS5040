@@ -121,16 +121,21 @@ last_state = 1
 When the program runs, the serial port first prints `IR receiver started`, then stays quiet; only when a remote button causes the OUT pin to produce a high-to-low falling edge does it print `IR signal received` (7 consecutive lines in the screenshot), one line per falling edge, so holding a button will not flood the screen. Different buttons all trigger the same message, showing the module has successfully received a signal.
 
 Serial Output:
+
 ![Img](../../media/mp_serial-12.png)
 
 ## FAQ and Safety Tips
 
 **Problem: no serial output after pressing the remote**
+
 Cause: the module's signal line may be misconnected or power not properly connected, so the signal cannot get through.
+
 Solution: check that the module's OUT is on GPIO21 and VCC/GND are correct, then run the program again.
 
 **Problem: serial keeps printing `IR signal received`**
+
 Cause: ambient light interference or a poor module pin contact.
+
 Solution: point the remote close to the module when pressing, and check whether the jumper wires are loose.
 
 Safety note: always disconnect power before wiring to avoid damaging the module through live operation. Use original batteries in the remote to avoid leakage and corrosion.

@@ -145,14 +145,19 @@ void loop() {
 After uploading and opening the serial monitor, pressing a digit or letter key shows the matching character immediately; the screenshot shows `8`, `C`, `9`, `*`, `0`, `D`, `#` in turn. If a key does nothing, first check whether the row and column pins are reversed, then confirm the serial baud rate is correct.
 
 Serial Output:
+
 ![Img](../../media/arduino_serial-13.png)
 
 ## FAQ and Safety Tips
 
 **Problem: no key appears on the serial monitor**
+
 Cause: the row or column pins are wired wrong, or the keypad is not pressed down properly
+
 Fix: recheck the GPIO number of every wire against the table, and use a multimeter to test row-to-column continuity while pressing a key
 
 **Problem: characters are garbled or repeated**
+
 Cause: baud rate mismatch or poor key contact
+
 Fix: set the serial monitor baud rate to 115200, and press gently around the edge of the keypad for better contact

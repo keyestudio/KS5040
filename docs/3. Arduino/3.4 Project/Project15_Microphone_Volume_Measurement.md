@@ -45,9 +45,9 @@ First power off the board, then connect the I2S microphone module's pins directl
 | Module WS | Left blue header (silkscreened IO4, GPIO4) | Left/right channel select clock |
 | Module SCK | Left blue header (silkscreened IO5, GPIO5) | Serial clock |
 
-![Img](../../media/fritzing_15_mic.png)
-
 Note that if any one of the module's SCK, WS, and DIN signal wires is wrong, the serial monitor will only print 0.
+
+![Img](../../media/fritzing_15_mic.png)
 
 ## Example Code
 
@@ -189,20 +189,27 @@ const int I2S_DIN = 6; // DIN data input
 After uploading and opening the serial monitor you will see a line printed every 0.2 seconds with `Sound value:` followed by a number. When it is quiet the value jitters slightly between `394` and `8333`; speaking toward the module or clapping raises it noticeably (the screenshot reaches `72019` and `80552`), and it falls back once the sound stops.
 
 Serial Output:
+
 ![Img](../../media/arduino_serial-15.png)
 
 ## FAQ and Safety Tips
 
 **Problem: no values appear on the serial monitor**
+
 Cause: wrong serial baud rate, or the module VCC and GND are not connected properly.
+
 Fix: confirm the baud rate is 115200 and check whether the module power and ground are reversed.
 
 **Problem: the value never changes, or stays at 0**
+
 Cause: the SCK, WS, and DIN signal wires are wrong, or one is not seated.
+
 Fix: check that SCK goes to IO5, WS to IO4, and DIN to IO6, and reseat the jumper wires.
 
 **Problem: values fluctuate greatly but not due to sound**
+
 Cause: power-supply ripple interference or a poor pin contact.
+
 Solution: keep the module away from power wires and speakers, and reinsert the jumper wires firmly.
 
 Module VCC goes to 3.3V (the 3V3 pin on the left blue header).

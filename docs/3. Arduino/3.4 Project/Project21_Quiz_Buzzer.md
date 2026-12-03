@@ -606,25 +606,34 @@ After power-up the four digits show `0000` with even brightness and no flicker; 
 
 **Buzzer**: driven by the transistor, with the 2700Hz square wave from IO15 switched through the 1kΩ resistor, sounding for about 1.5 seconds and stopping, with a clear tone; timing uses `millis()`, so the display keeps lit while it beeps. Note that DC must not be applied, and the buzzer must not be connected straight to IO15.
 
-**Signs of success**: the four digits change correctly to `0001`/`0002` on a buzz and freeze, the serial port prints `WINNER=`, the buzzer sounds, and pressing BOOT resets it. (Note: the buzz numbers and serial output above are measured examples; actual results follow the order of the presses and the code logic.)
+**Signs of success**: the four digits change correctly to `0001`/`0002` on a buzz and freeze, the serial port prints `WINNER=`, the buzzer sounds, and pressing BOOT resets it. (Note: the buzz numbers and serial output in the figures below are measured examples; actual results follow the order of the presses and the code logic.)
+
 Demo Result:
+
 ![Img](../../media/project21_result.gif)
 
 Serial Output:
+
 ![Img](../../media/arduino_serial-21.png)
 
 ## FAQ and Safety Tips
 
 **Problem: the display is completely dark, or only one digit lights**
+
 Cause: wrong digit select wiring, wrong common terminal connection, or a segment resistor not properly in series.
+
 Fix: power off and check each of IO40, IO38, IO21, IO20 and IO12-IO10, IO48, IO47, IO42, IO41, and confirm all 8 220 ohm resistors are in series with the segment pins.
 
 **Problem: pressing a button does nothing and the last two digits stay at `00`**
+
 Cause: most often **it is not yet time to buzz** - buttons only work after BOOT's countdown reaches `00`, and presses during standby and at `03`/`02`/`01` are ignored; next, loose wiring, a press shorter than the 50ms debounce, or being already locked and needing BOOT to reset. Holding BOOT while powering up can also enter download mode, which looks like repeated resets.
+
 Fix: press BOOT once, wait for the first two digits to count from `03` to `00`, then press a player button, and release BOOT while powering up. If it still does not respond, open the serial port (115200) and see whether `WINNER=1/2` prints when you press: output means the signal is arriving, and no output at all means a wiring problem - confirm the button signal legs go to IO2/IO3 and the other legs go to the breadboard negative rail, and that the rail is connected to the board's G.
 
 **Problem: the buzzer does not sound, only clicks, or the chip restarts as soon as it sounds**
+
 Cause: the transistor drive circuit is wired wrong, or the buzzer/5V was connected straight to IO15; it may also be a voltage-driven active buzzer (this project supplies a passive one).
+
 Fix: power off and check IO15 -> 1kΩ -> transistor base, the 10kΩ from base to GND, the emitter to GND, the buzzer red wire to 5V, and the black wire to the collector. If it still restarts, measure the resistance across the buzzer's two pins with a multimeter; near 0 ohm means an internal short or wires touching, and it needs replacing.
 
 Safety note: every segment pin of the display must have a 220 ohm resistor, and the common terminals must not go to GND; the buzzer is transistor-driven, so do not connect 5V or the buzzer directly to IO15, do not sound it continuously for long periods, and disconnect power promptly after the experiment.

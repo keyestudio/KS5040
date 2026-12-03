@@ -314,27 +314,41 @@ If it does not respond, first check whether the status bar at the top shows `Lis
 ## Expected Results
 
 After successful provisioning the screen shows an expression animation, and the on-board LED stays lit to indicate the server connection.
+
 Press BOOT once, wait for Listening at the top of the screen, then say "turn on the red lights"; no button is needed afterwards, and about 2 seconds later the speaker answers "OK, the red lights are on" while the 1st and 2nd red LEDs light.
+
 Say "do a chase effect" and the 6 LEDs light from left to right like a marquee; say "breathing light, brightness 30" and all 6 dim and brighten slowly together at a low overall level.
+
 The serial monitor (115200) prints a line such as `on mcp tool call: self.leds.set_color, red, state 1`, showing the tool call really reached the board.
+
 Serial Output:
+
 ![Img](../../media/arduino_serial-29.png)
 
 ## FAQ and Safety Tips
 
 **Problem: an error after clicking upload, compilation failure, or a message about insufficient space**
+
 Cause: the Tools menu options in step 2 were not set per the tutorial - the board is not `ESP32S3 Dev Module`, or Flash Size is still `4MB`, Partition Scheme still `default`, PSRAM still `Disabled`, and the Xiaozhi project fails to compile or upload.
+
 Fix: go back to "Step 2: set the Tools menu options" and check each item: Tools -> Board -> esp32 and select `ESP32S3 Dev Module`; Flash Size `16MB (128Mb)`; Partition Scheme `Custom`; PSRAM `OPI PSRAM`; Erase All Flash Before Sketch Upload `Enabled` for the first Xiaozhi flash or when returning to Xiaozhi from another program, `Disabled` for a re-upload after a code change or switching between 29 and project 32. Click upload again after the changes; if it still errors, close the Arduino IDE, reopen the project, and upload once more, and paste the lines containing `error:` from the output at the bottom.
+
 **Problem: the screen stays black with only the on-board LED lit**
+
 Cause: the TFT screen is not aligned and fully seated in the TFT port, or the BL / SPI pins are not connected.
+
 Fix: first measure whether the TFT port silkscreen V has 5V (the TFT port provides it); then check whether BL is aligned with IO42 - with BL left unconnected the screen has a picture but is not lit at all, which is easily mistaken for not starting up.
 
 **Problem: the screen shows an expression but it ignores you when you speak**
+
 Cause: the microphone's I2S wires are in the wrong order, or it has not entered listening.
+
 Fix: the microphone is IO5 (SCK), IO4 (WS), IO6 (DIN), and all three must be in place; swapping SCK and WS gives no sound at all. Also confirm you press BOOT and wait for Listening at the top of the screen before speaking, and that no button is needed after speaking.
 
 **Problem: a voice command is given but the LEDs do not light**
+
 Cause: LED polarity is reversed, or a missing resistor holds the pin down.
+
 Fix: the LED long leg must face the board pin side (through the resistor) and the short leg to GND; test the 6 LEDs one at a time, starting with "turn on only the leftmost one" to verify index 0.
 
 Safety note: LEDs must always have a current-limiting resistor, since connecting one straight to 3.3V destroys it instantly; do not turn the speaker volume all the way up, both to protect your hearing and to protect the amplifier.

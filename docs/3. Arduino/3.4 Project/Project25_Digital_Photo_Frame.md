@@ -94,9 +94,10 @@ Power off the board first. The TFT screen plugs directly into the TFT screen por
 | Module DC | TFT port silkscreen 40 (GPIO40) | Data/command |
 | Module RESET | TFT port silkscreen 38 (GPIO38) | Reset |
 | Module BL | TFT port silkscreen 42 (GPIO42) | Backlight, PWM dimming |
-![Img](../../media/shared_tft_1_54_wiring.png)
 
-The figure shows a flat-cable adapter for reference; in practice just plug the TFT screen directly into the TFT screen port at the top right (silkscreen G V 20 21 38 40 41 42), with no jumper wires.
+The figure shows a flat-cable adapter for reference; in practice just plug the TFT screen directly into the TFT screen port at the top right (silkscreen G V 20 21 38 40 41 42), with no jumper wires. 
+
+![Img](../../media/shared_tft_1_54_wiring.png)
 
 ### SD Card (On-Board TF Slot)
 
@@ -449,23 +450,30 @@ show /p1.jpg
 slideshow every 5000 ms
 ```
 
-The screen first shows `SD mounting...` briefly, then the first photo covers it full screen with no text at the bottom. After that it changes every 5 seconds and the serial port prints `show /p2.bmp` each time; drawing one image usually takes tens to two hundred milliseconds, so the change feels crisp. After the three finish it returns to the first and continues. (Note: the change interval and serial file names above are measured examples; actual timing follows the code settings and the SD card contents.)
+The screen first shows `SD mounting...` briefly, then the first photo covers it full screen with no text at the bottom. After that it changes every 5 seconds and the serial port prints `show /p2.bmp` each time; drawing one image usually takes tens to two hundred milliseconds, so the change feels crisp. After the three finish it returns to the first and continues. (Note: the change interval and serial file names in the figures below are measured examples; actual timing follows the code settings and the SD card contents.)
 
 Demo Result:
+
 ![Img](../../media/project25_result.gif)
 
 ## FAQ and Safety Tips
 
 **Problem: the card will not mount, or is not detected and works only sometimes**
+
 Cause: PSRAM not disabled (35/36/37 taken), the card is not FAT32, or it is not fully inserted and the contacts are oxidised.
+
 Fix: set **Tools -> PSRAM -> Disabled** in the Arduino IDE, recompile and upload; reformat the card as FAT32; **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, power up and retry, two or three times usually giving stable detection. Always power off before inserting or removing the card.
 
 **Problem: the card mounts, but `found 0 image(s)`**
+
 Cause: the images are not in the root directory, the suffix is wrong, or the file names contain non-English characters.
+
 Fix: put the images at the outermost level of the card, use the suffixes `.bmp` `.jpg` `.png` `.jpeg`, and rename them to plain English letters and digits. This project supports BMP, PNG, and JPG, so no conversion is needed.
 
 **Problem: the screen is black or garbled, or the colours look like a negative**
+
 Cause: the TFT screen is not aligned and fully seated in the TFT port, the backlight pin is not connected, or the panel parameters do not match.
+
 Fix: check IO20 / IO21 / IO41 / IO40 / IO38 / IO42 against the wiring table; confirm BL is on IO42; if the colours are inverted, check whether `invert` is `true`.
 
 Safety note: always power off before wiring; the screen VCC is 5V from the TFT port silkscreen V; power off before inserting or removing the TF card; do not bend the screen flat cable sharply.
@@ -1202,15 +1210,21 @@ MicroPython can do a photo frame and a music player separately, but not both smo
 ### Troubleshooting and Safety Notes (Advanced)
 
 **Problem: the card will not mount, or is not detected and works only sometimes**
+
 Cause: PSRAM not disabled, the card is not FAT32, or the card is not fully inserted and oxidised contacts cause poor contact.
+
 Fix: set **Tools -> PSRAM -> Disabled** in the Arduino IDE, recompile and upload; reformat the card as FAT32; **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, power up and retry, two or three times usually giving stable detection. Always power off before inserting or removing the card.
 
 **Problem: the picture is fine but there is no sound, there is noise, or `found 0 wav`**
+
 Cause: the speaker is in the headphone jack and the amplifier wiring is misaligned; the WAV is not in the root or is not 16-bit PCM; the card is too slow to feed the audio.
+
 Fix: connect the speaker to the **SPK terminals** (`+ -`), not the headphone jack; check the amplifier VCC on 3V3 (left blue header) and IO15 (BCK), IO16 (WS), IO7 (DATA); re-export a 16-bit PCM WAV with Audacity and put it in the card root with a plain English name; switch the music to 16kHz mono, confirm the mount frequency is 10MHz, and use a genuine Class 10 card.
 
 **Problem: the music clicks at the moment the image changes**
+
 Cause: an image that is too large or decodes slowly, so card reading takes longer than the DMA queue's stock.
+
 Fix: scale photos to 240x240 and prefer BMP; change the music to 16kHz mono; confirm `kDmaDesc = 24` and `kDmaFrames = 1024` have not been reduced.
 
 Safety note: always power off before wiring; the screen VCC is 5V from the TFT port silkscreen V, the SD card is powered from inside the board, and the amplifier VCC goes to 3V3 (left blue header); SD cards do not tolerate 5V, so never connect one to a 5V header; start at volume 30 rather than maxing it out at once; power off before inserting or removing the TF card, since hot-plugging can corrupt its data; power off before removing the card after the experiment.

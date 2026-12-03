@@ -47,9 +47,10 @@ Power off and set it up: plug the TFT screen directly into the TFT screen port a
 | SD SCK / MISO / MOSI / CS | IO37 / IO36 / IO35 / IO39 | Onboard TF slot (SPI2, wired internally) |
 | TFT VCC | TFT port silkscreen V | 5V supply (provided by the TFT port) |
 | TFT GND | TFT port silkscreen G | Ground (provided by the TFT port) |
-![Img](../../media/shared_tft_1_54_wiring.png)
 
 The figure shows a flat-cable adapter for reference; in practice just plug the TFT screen directly into the TFT screen port at the top right (silkscreen G V 20 21 38 40 41 42), with no jumper wires.
+
+![Img](../../media/shared_tft_1_54_wiring.png)
 
 **Preparation**: the `st7789` and `sdcard` libraries are already frozen into the firmware, so nothing needs uploading; format the SD card as FAT32; convert photos on a computer to **24-bit BMP, no larger than 240x240**, and put them in the root directory; flash `NO_PSRAM.bin` (IO35-IO37 are taken by PSRAM, so PSRAM must be turned off).
 
@@ -312,20 +313,27 @@ tft.init()
 The serial port prints `SD mounted at 10000000 Hz`, `image conversion: viper`, `found 3 bmp, 0 jpg/png`; the screen goes black briefly and then shows the first photo, after which it prints `first image draw: 120 ms` and `Slideshow every 5000 ms`. After that it changes image every 5 seconds and prints `slide 1 draw: 110 ms` for each change; drawing one image takes a bit over a hundred milliseconds, so the change feels crisp.
 
 Demo Result:
+
 ![Img](../../media/project25_result.gif)
 
 ## FAQ and Safety Tips
 
 **Problem: SD mount failed, or the card is not detected and works only sometimes**
+
 Cause: firmware with PSRAM, a card that is not FAT32, oxidised contacts, or the card not pushed all the way in.
+
 Fix: flash `NO_PSRAM.bin`; reformat the card as FAT32; **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, and power up to retry; inserting and removing two or three times usually gets stable detection. Always power off before inserting or removing the card.
 
 **Problem: the screen says BMP only, or there is no image at all**
+
 Cause: the root directory holds only JPG/PNG, and the firmware has no matching decoder.
+
 Fix: save the photos as 24-bit BMP on a computer; anything larger than 240x240 is cropped, so scale it down before copying.
 
 **Problem: the picture is garbled, colours are wrong, or the screen is black**
+
 Cause: the TFT screen is not aligned and seated in the TFT port, or the photos are not 24-bit.
+
 Fix: check IO41 / IO40 / IO38 / IO20 / IO21 / IO42 against the wiring table; confirm the backlight BL lands on IO42; re-export the photos as 24-bit BMP.
 
 Safety note: always power off before wiring; TFT VCC is 5V from the TFT port silkscreen V; power off before inserting or removing the TF card; do not bend the screen flat cable sharply.

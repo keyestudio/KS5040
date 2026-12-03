@@ -307,24 +307,35 @@ Once the screen shows Listening, you can speak.
 ## Expected Results
 
 Say "what is the temperature now" and the speaker answers "the current temperature is 25 degrees Celsius"; say "what is the humidity" and it answers "the humidity is 60%".
+
 Say "report the indoor environment" and it reads out temperature, humidity, eCO2, TVOC, and the air quality level in turn, for example: "temperature 25 degrees, humidity 60%, equivalent CO2 550ppm, total volatile organic compounds 80ppb, air quality level 2, which is good."
+
 After breathing on the sensor, eCO2 rises clearly from the 400s and AQI goes from 1 to 2 or even 3; move the board to a ventilated place and the values fall back within a few minutes.
+
 The serial port (115200) prints records such as `on mcp tool call: self.air.read, eco2 406 ppm, tvoc 26 ppb, aqi 1`.
+
 Serial Output:
+
 ![Img](../../media/arduino_serial-32.png)
 
 ## FAQ and Safety Tips
 
 **Problem: an error after clicking upload, compilation failure, or a message about insufficient space**
+
 Cause: the Tools menu options in step 2 were not set per the tutorial - the board is not `ESP32S3 Dev Module`, or Flash Size is still `4MB`, Partition Scheme still `default`, PSRAM still `Disabled`, and the Xiaozhi project fails to compile or upload.
+
 Fix: go back to "Step 2: set the Tools menu options" and check each item: Tools -> Board -> esp32 and select `ESP32S3 Dev Module`; Flash Size `16MB (128Mb)`; Partition Scheme `Custom`; PSRAM `OPI PSRAM`; Erase All Flash Before Sketch Upload `Enabled` for the first Xiaozhi flash or when returning to Xiaozhi from another program, `Disabled` for a re-upload after a code change or switching between 29 and project 32. Click upload again after the changes; if it still errors, close the Arduino IDE, reopen the project, and upload once more, and paste the lines containing `error:` from the output at the bottom.
 
 **Problem: asked about temperature it answers "sensor read failed", or the value is always 0**
+
 Cause: DATA is not connected to IO47, or DHT11 is reversed or unpowered.
+
 Fix: check VCC to 3V3, GND to G, DATA to IO47, and NC unconnected; the DHT11 pin order is VCC-DATA-NC-GND, and reversing it means no response at all. A loose or overly long jumper wire also blocks reading, so try a short one and replug. This project adds no external pull-up, so do not look for the cause there.
 
 **Problem: the three air quality numbers stay at 400/0/1**
+
 Cause: the ENS160 is still warming up, or I2C is not working.
+
 Fix: wait 3 minutes first. If it never moves, check over serial for a message such as `ENS160 not found`; check whether the module's four pins are on the on-board I2C BUS in the order V-G-SDA-SCL, since reversed or misaligned pins give exactly this symptom.
 
 Safety note: the ENS160 is powered from 5V (on-board I2C BUS red V); do not pinch the sensing area of either sensor with your fingers, since body heat and oils distort the readings; unplug the power when unused for long periods, because the ENS160's internal heating element keeps working.

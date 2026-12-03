@@ -321,26 +321,34 @@ const char* password = "YOUR_WIFI_PASSWORD";
 *   **Manual switching**: tap `ON` and the LED on the breadboard lights, with the status showing `LED: ON (Manual)`; tap `OFF` and it goes dark.
 *   **Auto mode**: tap `AUTO` and the status becomes `LED: ... (Auto)`. Now in a dark place (or with the photoresistor covered) wave your hand and the light comes on by itself; move the photoresistor under a lamp and the light goes out automatically.
 
-**Signs of success**: all four values on the page follow the real environment, and `Detected` plus darkness (Light < 900) turns the light on automatically. (Note: the page values and the Light threshold above are measured examples that change with the environment; the code is authoritative for the actual decision.)
+**Signs of success**: all four values on the page follow the real environment, and `Detected` plus darkness (Light < 900) turns the light on automatically. (Note: the page values and the Light threshold in the figures below are measured examples that change with the environment; the code is authoritative for the actual decision.)
 
 Demo Result:
-![Img](../../media/project28_result.gif)
-Serial Output:
-![Img](../../media/arduino_serial-28.png)
 
+![Img](../../media/project28_result.gif)
+
+Serial Output:
+
+![Img](../../media/arduino_serial-28.png)
 
 ## FAQ and Safety Tips
 
 **Problem: WiFi connection times out**
+
 Cause: a wrong name or password, or the router only has 5GHz enabled.
+
 Fix: check `ssid` / `password`, confirm the router has the 2.4GHz band on, and retry near the router.
 
 **Problem: the phone cannot open the IP**
+
 Cause: the phone and the board are on different networks, or the IP was copied wrong.
+
 Fix: connect the phone to the same router and read the IP printed by the serial port again.
 
 **Problem: tapping the buttons does nothing**
+
 Cause: `server.handleClient()` is missing from `loop()`, or the page was not refreshed.
+
 Fix: add that call and upload again, then refresh the page and tap again.
 
 Safety note: DHT11 goes to 3.3V and PIR to 5V, so power off before plugging or unplugging; the DHT11 pin order must not be reversed; the photoresistor and the 10kΩ must be in the same vertical column.

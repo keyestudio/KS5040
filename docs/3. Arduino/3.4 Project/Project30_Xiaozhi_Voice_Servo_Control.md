@@ -272,24 +272,35 @@ The angle is an integer, so saying "turn to 90.5 degrees" gets truncated to 90 -
 ## Expected Results
 
 Say "turn the servo to 90 degrees" and the arm moves smoothly to the middle position and holds still, while the speaker answers "the servo is now at 90 degrees".
+
 Say "turn to 0 degrees" and "turn to 180 degrees" and the arm goes to the far left and far right ends respectively.
+
 Say "turn to 45 degrees, wait 3 seconds, then come back" and the servo first turns to 45 degrees, holds for about 3 seconds (a faint hum of holding can be heard), and then returns automatically to the angle it had before you spoke.
+
 The serial port (115200) prints records such as `on mcp tool call: self.servo.set_angle, angle: 180`.
+
 Serial Output:
+
 ![Img](../../media/arduino_serial-30.png)
 
 ## FAQ and Safety Tips
 
 **Problem: an error after clicking upload, compilation failure, or a message about insufficient space**
+
 Cause: the Tools menu options in step 2 were not set per the tutorial - the board is not `ESP32S3 Dev Module`, or Flash Size is still `4MB`, Partition Scheme still `default`, PSRAM still `Disabled`, and the Xiaozhi project fails to compile or upload.
+
 Fix: go back to "Step 2: set the Tools menu options" and check each item: Tools -> Board -> esp32 and select `ESP32S3 Dev Module`; Flash Size `16MB (128Mb)`; Partition Scheme `Custom`; PSRAM `OPI PSRAM`; Erase All Flash Before Sketch Upload `Enabled` for the first Xiaozhi flash or when returning to Xiaozhi from another program, `Disabled` for a re-upload after a code change or switching between 29 and project 32. Click upload again after the changes; if it still errors, close the Arduino IDE, reopen the project, and upload once more, and paste the lines containing `error:` from the output at the bottom.
 
 **Problem: the servo keeps twitching, or jams at a particular angle and stops**
+
 Cause: it has mechanically hit its limit, or the board's 5V supply has poor contact.
+
 Fix: confirm the servo arm is not hitting the desk or another structure - 0-180 degrees is the servo's mechanical range and going beyond it stalls it with a continuous high current; then check that the red V and black G wires are firmly connected.
 
 **Problem: saying "turn 90 degrees" produces no servo movement and no mcp output on the serial port**
+
 Cause: the board is still running the old light control project, which has no servo tools.
+
 Fix: upload this project again (`Project30_Xiaozhi_Voice_Servo_Control`). A way to tell: ask it "what can you control", and it will not claim tools the program does not have.
 
 **Safety note**: always power off before wiring or plugging/unplugging servo wires, since hot-plugging the signal wire can damage the IO; do not reverse the board's V and GND, as that immediately burns out the chip inside the servo; a stalled servo gets hot, so cut the power at once if it feels hot to the touch, and never force the arm of a powered servo by hand.

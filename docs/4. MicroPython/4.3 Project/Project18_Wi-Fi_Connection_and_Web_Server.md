@@ -24,7 +24,7 @@ The other end that opens the page is a browser on a phone or computer. It is on 
 
 ## How It Works
 
-Here the board plays the role of a **client (STA)** rather than a hotspot: like a phone, it connects to the home router, and once connected the router's DHCP service gives it a local IP such as `192.168.1.23`. That IP is what the phone will open later.
+Here the board plays the role of a **client (STA)** rather than a hotspot: like a phone, it connects to the home router, and once connected the router's DHCP service gives it a local IP such as `192.168.x.x`. That IP is what the phone will open later.
 
 With the IP in hand, the program opens a TCP service on **port 80** and starts listening. When you type the IP into the browser address bar, the browser sends an HTTP request to that port; the board replies with text per the HTTP protocol: first a status line (`HTTP/1.1 200 OK`) and a `Content-Type` header, then a blank line, and finally the HTML body. The browser renders the body, and that is the page you see.
 
@@ -154,7 +154,7 @@ print("WiFi connected! IP:", wlan.ifconfig()[0])
 
 *   `network.STA_IF` makes the board a **client** joining the router, not a hotspot.
 *   `while not wlan.isconnected()` usually waits **3-10 seconds**; a wrong password hangs forever.
-*   `ifconfig()[0]` is the assigned IP, for example `192.168.1.23`.
+*   `ifconfig()[0]` is the assigned IP, for example `192.168.x.x`.
 
 **3. The page content (html string)**
 
@@ -242,7 +242,7 @@ while True:
 
 When running, the serial area in Thonny first prints `WiFi connected! IP: 192.168.x.x`, then `Web server started. Open the IP address above in a phone browser`; that IP is the page address. Tapping ON/OFF only sends requests, and nothing more is appended to the serial output.
 
-The page has two buttons, ON and OFF: tapping ON lights the LED and tapping OFF turns it off, and refreshing leaves the content unchanged. Power off the board and the phone can no longer open it, which shows the page really comes from the board. (Note: the button behaviour and access described above are measured examples; the actual page follows the code.)
+The page has two buttons, ON and OFF: tapping ON lights the LED and tapping OFF turns it off, and refreshing leaves the content unchanged. Power off the board and the phone can no longer open it, which shows the page really comes from the board. (Note: the button behaviour and access described in the figures below are measured examples; the actual page follows the code.)
 
 Demo Result:
 
@@ -254,19 +254,24 @@ Serial Output:
 
 ![Img](../../media/mp_serial-18.png)
 
-
 ## FAQ and Safety Tips
 
 **Problem: the Wi-Fi connection keeps timing out**
+
 Cause: a wrong router name or password, the board out of range, or connecting to the 5GHz band.
+
 Fix: check the spelling of `ssid` and `password`, and confirm the router has 2.4GHz enabled and the board is within its coverage.
 
 **Problem: the phone cannot open that IP**
+
 Cause: the phone and board are not on the same Wi-Fi, or the address bar is missing `http://`.
+
 Fix: switch the phone to the same router and enter `http://192.168.x.x` in full, not https.
 
 **Problem: the page spins forever and never loads**
+
 Cause: the reply is missing the trailing `\r\n\r\n`, or `conn.close()` was forgotten.
+
 Fix: go through the "receiving the request and returning the page" block line by line, confirming that the status line and blank line go out before the body and that the connection is closed at the end.
 
 Safety note: always power off before wiring to prevent a short damaging the board; use a supply of the correct voltage and stay within what the board can take; disconnect power promptly after the experiment to protect the components and the battery.

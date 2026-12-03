@@ -427,6 +427,7 @@ The first two or three minutes are the warm-up period, when readings are **inval
 Signs of success are that both alarms can be triggered (red light at 2000 Hz, orange light at 1500 Hz), the phone receives complete state notifications, and sending `OFF` immediately turns it blue and silent.
 
 Demo Result:
+
 ![Img](../../media/project26_result.gif)
 
 ## FAQ and Safety Tips
@@ -434,14 +435,19 @@ Demo Result:
 **Problem: the phone cannot find the device, or writing ON / OFF / T35 does nothing**
 
 Cause: the program is not running, phone Bluetooth is off; or you wrote to TX (read-only) or sent in HEX; or the write type was Write without response (RX requires Write with response).
+
 Fix: first check whether the Shell area has a temperature line every 2 seconds, and run it again if not. Once connected, write commands to `400002` (any case, choosing Write with response). After sending, watch the Shell area: `Command received: ON` means the board got it, and if that line is missing you wrote to the wrong characteristic, used the wrong write type, or never really connected.
+
 **Problem: the Shell prints `ENS160 not found at 0x53` and AQI stays at 0**
 
 Cause: `i2c.scan()` found no ENS160 at 0x53 or 0x52, usually because IO8/IO9 are reversed, VCC is not on 5V, or the module's four pins are not fully inserted or are misaligned.
+
 Fix: check SDA=IO8, SCL=IO9, and VCC=red V against the wiring table; either 0x53 or 0x52 on the module silkscreen is fine, since the program recognises both. Once readings return to normal, AQI shows 1 during warm-up.
+
 **Problem: the light colour is wrong and orange and red are hard to tell apart**
 
 Cause: the common-cathode RGB longest leg is not connected to G, or the three colour pins are in the wrong order; orange is red plus green, so too little green looks reddish.
+
 Fix: connect the longest leg to G and test each colour with 3.3V through 220 ohms; if it looks too red, raise green to 500 (`show_color(700, 500, 0)`).
 Safety note: always power off before wiring so the supply positive and negative cannot touch; the board's GPIOs are 3.3V level, so do not connect 5V directly to signal pins; ENS160 VCC goes to 5V (on-board I2C BUS red V); the buzzer is transistor-driven, so do not connect 5V or the buzzer directly to IO10; do not hold the buzzer against your ear while it sounds, since 2kHz close up for long periods is uncomfortable; disconnect power and the Bluetooth link promptly after the experiment.
 

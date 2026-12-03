@@ -132,20 +132,27 @@ With the potentiometer, turning the knob changes the serial value smoothly betwe
 After switching to the photoresistor, every 0.5 seconds the serial port prints a line `Light value:` plus a number; in the screenshot the dark segment is `869`~`1188`, rising to `2826`~`3229` under a flashlight. Covering the photoresistor with your hand lowers the value noticeably; removing your hand or shining a flashlight raises it. If the value never changes, first check whether the wiring is loose.
 
 Serial Output:
+
 ![Img](../../media/mp_serial-06.png)
 
 ## FAQ and Safety Tips
 
 **Problem: serial always outputs 0 or 4095**
+
 Cause: pin wired incorrectly or the resistor is not connected properly, causing an abnormal voltage.
+
 Solution: power off and check that GPIO2 is correctly connected to the divider midpoint, and confirm the 10kΩ resistor's ground end is firmly connected.
 
 **Problem: turning the potentiometer does not change the value, or it jumps erratically**
+
 Cause: the wiper was connected to an end pin, or 3V3 / G is not properly connected.
+
 Solution: confirm the middle pin (pin 2) connects to IO2 and the two ends to 3V3 and G; power off and reinsert once, then retry.
 
 **Problem: value changes are not obvious**
+
 Cause: the photoresistor is exposed to direct strong light or the ambient light is too stable.
+
 Solution: test in a place with more obvious light changes, or slowly cover it with your hand and observe the change.
 
 Safety note: always disconnect power before wiring to avoid a short circuit that could burn the board; do not reverse the photoresistor and resistor positions, or correct readings may not be obtained; do not power the photoresistor directly with a supply above 3.3V during the experiment.

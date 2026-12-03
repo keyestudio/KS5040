@@ -771,23 +771,31 @@ After about 3 minutes the three lines become real data: `AQI 1 EXCELLENT` (level
 Breathe on the sensor or bring an alcohol swab close and TVOC climbs to several hundred ppb first, eCO2 follows, and AQI may jump to 2 or 3 with the number and level name turning yellow-green, yellow, or even orange; after you move it away they fall back over tens of seconds.
 
 If DHT11 is not connected properly, a red-framed `DHT11 ERROR` with troubleshooting hints appears where the two cards were, while the air area keeps refreshing normally.
-If the ENS160 is not connected properly, the three lines become `- NO SENSOR` plus two `--`, and temperature and humidity are unaffected. (Note: the sensor readings above are measured examples that change with the environment; an improperly connected ENS160 shows NO SENSOR, and actual output follows the code.)
+
+If the ENS160 is not connected properly, the three lines become `- NO SENSOR` plus two `--`, and temperature and humidity are unaffected. (Note: the sensor readings in the figures below are measured examples that change with the environment; an improperly connected ENS160 shows NO SENSOR, and actual output follows the code.)
 
 Demo Result:
+
 ![Img](../../media/project22_result.gif)
 
 ## FAQ and Safety Tips
 
 **Problem: the air area always shows `NO SENSOR`**
+
 Cause: the ENS160 is not connected properly, the two I2C wires are reversed, or the module has no power.
+
 Fix: confirm SDA goes to **IO8**, SCL to **IO9**, and VCC to **5V** (I2C BUS red V); these four pins are on the "I2C BUS" header near the USB port, so do not plug into the neighbouring digital pins. The program tries both 0x53 and 0x52, so if both fail it is almost certainly wiring.
 
 **Problem: the air area stays stuck at WARM UP**
+
 Cause: warm-up really does take 3 minutes, and a cold-started board starts counting from zero.
+
 Fix: wait the full 3 minutes patiently; if it is still on WARM UP after that, unplug and replug once and wait another 3 minutes. On its **first use** the sensor also needs 1 hour of continuous power to complete factory calibration, during which values are readable but optimistic.
 
 **Problem: AQI stays at 1 and TVOC only reads a few tens of ppb**
+
 Cause: indoor air really is clean, and this is a true reading.
+
 Fix: to check the sensor responds, use an alcohol swab, perfume, or your breath, and TVOC will rise clearly; if nothing changes at all, go back to the previous item and check the wiring.
 
 **Safety note**: both the ENS160 and the TFT are powered from 5V (the ENS160 from I2C BUS red V, the TFT from the TFT port silkscreen V); reversing the two I2C wires will not burn anything but the device will never be found; the sensor has a heating element inside, so it is normal for it to feel slightly warm in use; do not press it with your hand for a long time; power off before plugging or unplugging jumper wires or changing wiring.

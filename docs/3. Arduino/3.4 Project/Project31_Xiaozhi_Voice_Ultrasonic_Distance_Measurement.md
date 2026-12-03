@@ -209,6 +209,7 @@ Leave the other items in the figure at their defaults: `USB CDC On Boot: Disable
 Confirm that Tools -> Port has the serial port corresponding to the board selected, then click the two buttons at the top left of the toolbar: **1 verify/compile (tick)** and **2 upload (arrow)**. In daily use just click **2 (upload)** and the IDE compiles and downloads automatically; the first compile takes about 2-4 minutes, and `Hard resetting via RTS pin...` at the bottom means success. Finally press **RST** on the board, and the screen lights up into the Xiaozhi interface.
 
 ![Img](../../media/xiaozhi_step6_verify_and_upload.png)
+
 +
 > If it hangs at `Connecting...` or the serial port is not found: hold **BOOT** down, press **RST** once, release **RST**, then release **BOOT**; once in download mode, click upload again.
 
@@ -255,27 +256,41 @@ Once the screen shows Listening, you can speak.
 ## Expected Results
 
 At power-up you first hear 3 short self-test beeps; hold your palm at 20cm and say "how far ahead is it", the screen shows Listening at the top, and about 2 seconds later the speaker answers "about 20 centimetres".
+
 The closer the distance the shorter the answer, and at 30cm and 50cm the numbers grow accordingly, with the error usually within 1cm.
+
 Asked while pointing into open space, the answer is something like "no echo detected" or "no obstacle ahead" - because the program returned -1.
+
 The serial port (115200) prints records such as `on mcp tool call: self.sonar.read_distance, 1455 µs, 25 cm`, where the trailing 1455 µs is the echo duration and 25 cm the converted distance.
+
 Serial Output:
+
 ![Img](../../media/arduino_serial-31.png)
 
 ## FAQ and Safety Tips
 
 **Problem: an error after clicking upload, compilation failure, or a message about insufficient space**
+
 Cause: the Tools menu options in step 2 were not set per the tutorial - the board is not `ESP32S3 Dev Module`, or Flash Size is still `4MB`, Partition Scheme still `default`, PSRAM still `Disabled`, and the Xiaozhi project fails to compile or upload.
+
 Fix: go back to "Step 2: set the Tools menu options" and check each item: Tools -> Board -> esp32 and select `ESP32S3 Dev Module`; Flash Size `16MB (128Mb)`; Partition Scheme `Custom`; PSRAM `OPI PSRAM`; Erase All Flash Before Sketch Upload `Enabled` for the first Xiaozhi flash or when returning to Xiaozhi from another program, `Disabled` for a re-upload after a code change or switching between 29 and project 32. Click upload again after the changes; if it still errors, close the Arduino IDE, reopen the project, and upload once more, and paste the lines containing `error:` from the output at the bottom.
+
 **Problem: it always answers "cannot measure", whatever obstacle you put in front**
+
 Cause: the Trig/Echo wires are swapped, or Echo is not in IO13, or a jumper wire is not pushed in.
+
 Fix: check Trig to IO12 and Echo to IO13 against the wiring table, unplug and replug them once; measure IO13 with a multimeter - near 0V at rest, jumping to a 3.3V high level during a measurement (Trig/Echo are 3.3V signal pins, so do not connect 5V).
 
 **Problem: readings jump around, or occasionally stick at one or two fixed values**
+
 Cause: poor contact on Echo or GND, or an unstable module supply.
+
 Fix: power off and replug all four jumper wires, confirm VCC is on the **5V** header; replace a jumper wire that is too loose.
 
 **Problem: VCC is on 3.3V and it occasionally measures but is extremely unstable**
+
 Cause: the HC-SR04 needs a 5V supply.
+
 Fix: VCC must go to the board's **5V** header. At 3.3V the transmit power is insufficient and the echo is very weak, showing up as intermittent readings.
 
 **Safety note**: power off before wiring, and never reverse the HC-SR04's VCC and GND, as reversing them destroys the module immediately; with Echo connected straight to IO13 the wire must be firmly seated and **never plugged or unplugged while powered**; if a more power-hungry 5V module is used later, a divider on the signal line is still recommended; ultrasound is harmless to human ears, but do not transmit close to the ear for long periods.

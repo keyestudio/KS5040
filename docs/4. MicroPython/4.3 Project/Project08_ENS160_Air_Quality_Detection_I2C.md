@@ -167,24 +167,33 @@ for candidate in (0x53, 0x52):
 After power-on, the serial port outputs a line of three values every 2 seconds, e.g. `AQI: 1  TVOC: 22 ppb   eCO2: 400 ppm` (in the screenshot AQI is constantly `1`, TVOC between `18`~`35` ppb, eCO2 between `400`~`425` ppm). Values are low with fresh air; near alcohol or perfume, TVOC, eCO2, and AQI rise noticeably.
 
 Serial Output:
+
 ![Img](../../media/mp_serial-08.png)
 
 ## FAQ and Safety Tips
 
 **Problem: no data at all on the serial port**
+
 Cause: wrong I2C address or pins, so the module is not recognised.
+
 Solution: check SDA is on GPIO8 and SCL on GPIO9, confirm the module is powered, and upload the code again.
 
 **Problem: values stay at 0**
+
 Cause: OPMODE=0x02 was not written, so the module stays in deep sleep without measuring.
+
 Solution: confirm the code writes 0x02 to register 0x10; if still 0, check SDA=IO8, SCL=IO9 wiring and the 5V supply.
 
 **Problem: keeps printing `invalid output, check the sensor`, no data no matter how long you wait**
+
 Cause: wrong status bit or temperature/humidity written to the wrong register. In `DATA_STATUS`, bits 1:0 are the ready flag (always 3 in normal operation), while the validity flag is in bits 3:2 and requires `>> 2 & 0x03`; temperature must be written to 0x13 and humidity to 0x15 — writing the wrong registers leaves readings permanently invalid.
+
 Solution: check `(reg >> 2) & 0x03` and the `0x13`/`0x15` writes against this project's code; after fixing, upload again — the first 3 minutes will print `warm-up ... readings not stable yet`, then data appears normally.
 
 **Problem: values jump a lot or are unstable**
+
 Cause: the module has not warmed up or there is environmental interference.
+
 Solution: wait for the 3-minute warm-up to complete after power-on before observing, and stay away from strong airflow.
 
 Safety note: connect the ENS160 module to 5V power (red V on the onboard I2C BUS); disconnect power before wiring to avoid a short circuit; do not touch the sensor surface with bare hands and keep the module clean.

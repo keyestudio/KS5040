@@ -138,25 +138,34 @@ void setup() {
 
 ## Expected Results
 
-After uploading, the servo arm turns according to the angles printed over serial; in the screenshot `Current angle:` counts down from `100` to `40` (`100`, `90`, `80`, `70`, `60`, `50`, `40`), one step every 0.5 seconds. If you touch the arm lightly you can feel it holding its angle. (Note: the angle sequence above is a measured example; the actual angles and timing follow the code.)
+After uploading, the servo arm turns according to the angles printed over serial; in the screenshot `Current angle:` counts down from `100` to `40` (`100`, `90`, `80`, `70`, `60`, `50`, `40`), one step every 0.5 seconds. If you touch the arm lightly you can feel it holding its angle. (Note: the angle sequence in the figures below is a measured example; the actual angles and timing follow the code.)
+
 Demo Result:
+
 ![Img](../../media/project11_result.gif)
 
 Serial Output:
+
 ![Img](../../media/arduino_serial-11.png)
 
 ## FAQ and Safety Tips
 
 **Problem: the servo does not turn at all**
+
 Cause: the power wires are reversed, or the signal wire is not seated.
+
 Fix: power off and check that the three wire colours match red V, black G, and yellow S, then push the connector in firmly.
 
 **Problem: the servo jitters or makes a strange noise**
+
 Cause: unstable supply voltage, or a pulse interval that is too short.
+
 Fix: raise the delay to 1000 milliseconds, or confirm the V header outputs 5V.
 
 **Problem: no angle values on the serial monitor**
+
 Cause: wrong baud rate, or `Serial.begin` missing.
+
 Fix: set the serial monitor baud rate to 115200 and confirm the code contains `Serial.begin`.
 
 Safety note: do not force the arm by hand while the servo is powered, or you may strip the gears. The servo draws real current, so for long runs use an external supply.

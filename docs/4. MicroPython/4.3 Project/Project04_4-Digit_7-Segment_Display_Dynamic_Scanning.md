@@ -198,23 +198,31 @@ while True:
 ## Expected Results
 
 The display starts at "0000" and increments by 1 every second, showing "0001", "0002"… up to "9999", then returning to "0000". The four digits are stable without flicker and the strokes are complete.
+
 If only one digit lights, the delay may be too long or a digit-select pin is wired incorrectly.
 
 Demo Result:
+
 ![Img](../../media/project04_result.gif)
 
 ## FAQ and Safety Tips
 
 **Problem: only one digit lights, or the display is completely dark**
+
 Cause: digit-select or segment pins wired in the wrong order, or the common cathodes are not connected to the digit-select pins.
+
 Solution: after powering off, check each wire against the table and confirm each is inserted into the correct yellow S header.
 
 **Problem: displayed digits have wrong strokes**
+
 Cause: segment pin mapping reversed or a resistor is missing.
+
 Solution: re-verify the mapping from segment a through dp to GPIO12 through GPIO41.
 
 **Problem: count does not advance or skips numbers**
+
 Cause: `time.ticks_diff()` timing is affected by the scan delay, or `ticks_add` is used incorrectly.
+
 Solution: confirm you use `time.ticks_add(last_tick, 1000)` to advance the baseline time, not `last_tick = time.ticks_ms()`.
 
 Safety note: always disconnect power before wiring; all segment pins must have 220Ω resistors in series; do not leave the display fully lit for a long time to avoid excessive current.

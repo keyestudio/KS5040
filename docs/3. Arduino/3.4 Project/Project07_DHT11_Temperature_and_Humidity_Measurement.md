@@ -160,14 +160,19 @@ DHT dht(DHTPIN, DHTTYPE);
 After uploading, the serial monitor refreshes every 2 seconds, showing content like `Humidity: 54 %` and `Temperature: 24 °C`. The DHT11's resolution is 1% (temperature 1°C), so readings show only integers, no decimals. Cover the sensor with your hand or blow on it and the values change noticeably, indicating a successful read.
 
 Serial Output:
+
 ![Img](../../media/arduino_serial-07.png)
 
 ## FAQ and Safety Tips
 
 **Problem: serial keeps showing read failed**
+
 Cause: pin wired incorrectly, a loose connection, or insufficient DHT11 power.
+
 Solution: check that DATA is on IO47, VDD is on 3V3 in the bottom POWER area, and the jumper wires are firmly inserted, then upload the program again.
 
 **Problem: values never change or jump a lot**
+
 Cause: poor sensor contact or environmental interference.
+
 Solution: reinsert the jumper wires firmly and place the sensor in a well-ventilated spot, then try again.

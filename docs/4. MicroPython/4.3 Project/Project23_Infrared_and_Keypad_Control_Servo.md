@@ -368,20 +368,27 @@ _thread.start_new_thread(ir_thread, ())
 After uploading, the serial port first prints one line `angle: 0`. Pressing number keys prints a hint such as `input: 90` and the servo stays still; only pressing `#` calls `turn_to` once to turn to the target angle and prints `angle: 90`. Pressing `1`, `8`, `0` and then `#` turns it to 180 degrees, and entering 200 and pressing `#` also turns only to 180. After `*` the input resets and prints `clear`, while the servo holds position. Each press of left or right on the remote turns the servo 10 degrees and prints `angle: ...`, stopping at either end; OK recentres directly and prints `angle: 90`; unrecognised keys print `ir: 0x...`. Throughout, the servo moves smoothly with no jitter or random turning.
 
 Demo Result:
+
 ![Img](../../media/project23_result.gif)
 
 ## FAQ and Safety Tips
 
 **Problem: the servo does not move when number keys are pressed**
+
 Cause: this is by design - the number keys only enter, they do not execute.
+
 Fix: after entering the angle, press `#` to confirm; `*` clears for re-entry.
 
 **Problem: the servo jumps to 0 degrees as soon as `#` is pressed**
+
 Cause: no digits were entered before `#`, so the input area is still 0.
+
 Fix: press digits first and then `#`; the order is "digits, then confirm".
 
 **Problem: the angle after `#` differs from what was entered**
+
 Cause: the angle is limited to 0-180, so entering 200 only turns to 180.
+
 Fix: decide the target angle beforehand; this servo's travel is only 180 degrees.
 
 Safety note: do not block the servo with your hand while it turns, to avoid pinching your fingers; the board's GPIOs tolerate only 3.3V, so 5V may only go to the red V power pins and never to signal pins; always power off before wiring.

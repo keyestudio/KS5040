@@ -218,18 +218,25 @@ The ultrasonic ranging experiment writes `time_us / 58`, which is mathematically
 After uploading, at about 30 centimetres (say 29) it beeps roughly twice a second, at 20 centimetres about three times, and at 10 centimetres about 5-6 times, more urgent the closer you get; within 5 centimetres the sound stops breaking and becomes one long tone. Move the object back to 30 centimetres or more and the buzzer falls silent at once. The whole process feels like the "slow, fast, continuous" three-stage warning of a real parking radar.
 
 Demo Result:
+
 ![Img](../../media/project20_result.gif)
 
 ## FAQ and Safety Tips
 
 **Problem: the buzzer never sounds**
+
 Cause: wrong pins, a distance that stays at 30 centimetres or more, or Echo not connected - `pulseIn` times out and returns 0, `distance=0` is filtered out by `distance > 0`, and the else branch stays silent
+
 Fix: check whether IO11 is connected correctly and bring your hand close to the sensor to test; first check whether the Echo jumper wire on IO13 is seated (with Echo disconnected it stays silent rather than sounding continuously)
 
 **Problem: the buzzer sounds continuously and will not stop**
+
 Cause: the object is within 5 centimetres, so the program is in the continuous stage
+
 Fix: move the object back to around 20 centimetres and confirm it leaves the continuous stage; if it still will not stop when moved away, check the wiring and whether the program was rewritten correctly
 
 **Problem: the distance reading is inaccurate or jumps wildly**
+
 Cause: interference in front of the ultrasonic sensor, or loose wiring
+
 Fix: clear obstacles in front of it and reseat the jumper wires

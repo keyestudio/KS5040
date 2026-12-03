@@ -139,20 +139,27 @@ debounce_delay = 50
 Press the button once and the red LED lights up and stays on; after release it remains lit; press again and it goes off. Holding the button does not toggle repeatedly, and fast bouncing does not cause false triggers — this is the effect of 50ms software debouncing.
 
 Demo Result:
+
 ![Img](../../media/project02_result.gif)
 
 ## FAQ and Safety Tips
 
 **Problem: LED flickers repeatedly after one press**
+
 Cause: the mechanical contacts bounce (rapid on/off) at the moment of closing, or the debounce time is too short.
+
 Solution: confirm `debounce_delay = 50` (50ms), and check that both `last_button_state` and `button_state` are correctly updated at the end of the loop.
 
 **Problem: LED toggles continuously while the button is held**
+
 Cause: the program does not distinguish "newly pressed" from "still held", toggling once every loop.
+
 Solution: confirm the LED state is toggled only when `reading != button_state` and `button_state == 0`.
 
 **Problem: no response when the button is pressed**
+
 Cause: wrong button pins used or pull-up not enabled.
+
 Solution: confirm you are using two diagonal pins and that the Pin.IN and PULL_UP parameters are correct in the code.
 
 Safety note: always disconnect board power before wiring; never let a metal wire touch 3.3V and GND at the same time to avoid a short circuit; the LED must have a 220Ω resistor in series to prevent excessive current from damaging components.

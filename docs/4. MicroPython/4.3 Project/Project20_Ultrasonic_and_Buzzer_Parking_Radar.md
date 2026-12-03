@@ -214,20 +214,27 @@ buzzer.freq(2000)
 After the program runs, at about 30 centimetres (say 29) it beeps roughly twice a second, at 20 centimetres about three times, and at 10 centimetres about 5-6 times, more urgent the closer you get; within 5 centimetres the sound stops breaking and becomes one long tone. Move the object back to 30 centimetres or more and the buzzer falls silent at once. The pitch is always the same 2000Hz; what changes is the rhythm - this is the "slow, fast, continuous" three-stage warning of a parking radar.
 
 Demo Result:
+
 ![Img](../../media/project20_result.gif)
 
 ## FAQ and Safety Tips
 
 **Problem: the buzzer makes no sound**
+
 Cause: the measuring and alarming blocks are not connected, or the reading is invalid (the echo wait timed out and returned -1).
+
 Fix: the program does not print distance by default (there is no `print`), so run the buzzer part alone first to confirm GPIO11 and the `freq` value; both wait loops have a 30ms timeout and return `-1` (an invalid reading) on timeout, in which case the buzzer stays silent.
 
 **Problem: the buzzer sounds continuously and will not stop**
+
 Cause: the object is within 5 centimetres, so the program is in the continuous stage; if Echo is not connected the timeout returns -1, an invalid reading, which `dist > 0` filters out so the buzzer stays quiet rather than sounding forever.
+
 Fix: move the object back to around 20 centimetres and confirm it leaves the continuous stage; if it still will not stop when moved away, check the wiring and whether the program was rewritten correctly.
 
 **Problem: near and far sound about equally urgent**
+
 Cause: the `340` in the calculation was made smaller, compressing the difference in speed.
+
 Fix: put `340` back to 340 or even 500, and reduce `60` to 40 for a clearer contrast.
 
 Safety note: always power off before wiring to avoid a short damaging the module; HC-SR04 VCC must go to 5V (red V in the top digital area), since at 3.3V it cannot measure distance, and Trig/Echo are 3.3V signal pins, so do not connect them to 5V; do not touch the buzzer directly while it is working, to avoid its slight vibration.

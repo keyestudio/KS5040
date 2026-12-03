@@ -110,16 +110,21 @@ During the first 30~60 seconds after power-up the module is warming up and the S
 After uploading, the serial port continuously prints `No motion detected` (5 consecutive lines in the screenshot). When you approach within about 2-3 meters and move, the output changes to `Motion detected!` (6 consecutive lines in the screenshot), and returns to `No motion detected` a few seconds after you stop. Stable behaviour means the experiment succeeded.
 
 Serial Output:
+
 ![Img](../../media/mp_serial-10.png)
 
 ## FAQ and Safety Tips
 
 **Problem: Shell keeps showing `No motion detected`, no change even when walking**
+
 Cause: the PIR module has a warm-up period after power-on (about 30~60 seconds) during which output may be unstable; or the sensor pins are reversed or the signal line is not properly connected to GPIO48.
+
 Solution: power on and let it sit 30~60 seconds for warm-up before testing; if still no change, power off and check VCC to red V, GND to black G, OUT to yellow S (IO48), then power on and test again.
 
 **Problem: sensor occasionally triggers falsely**
+
 Cause: nearby heat sources or wind causing temperature changes.
+
 Solution: place the sensor away from heat sources, far from air-conditioner vents or direct sunlight.
 
 Safety note: always disconnect power before wiring to avoid a short circuit that could burn the board; connect the module's VCC to 5V (red V in the top digital area); disconnect power promptly after the experiment to preserve components.

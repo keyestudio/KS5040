@@ -138,20 +138,27 @@ while True:
 After running, Thonny's serial area prints a 0–4095 reading every 0.2 seconds: covering the photoresistor (darker) makes the number rise noticeably, and uncovering makes it fall. When the reading is below `THRESHOLD` the LED stays off; when covering makes it dark and the reading exceeds 1500, the LED lights within about 0.2 seconds — the lamp turns on at dusk and off at dawn, repeatedly. To tune sensitivity for your environment, just change `THRESHOLD` according to the two printed numbers.
 
 Demo Result:
+
 ![Img](../../media/project19_result.gif)
 
 ## FAQ and Safety Tips
 
 **Problem: environment gets dark but the LED does not light**
+
 Cause: `THRESHOLD` set too high (the dark reading never exceeds it), or the divider direction is reversed so the reading actually decreases in the dark.
+
 Solution: look at the printed readings and note one for covered (dark) and one for lit (bright); the dark reading should be larger; set `THRESHOLD` between the two; if the direction really is reversed, change the condition to `value < THRESHOLD`.
 
 **Problem: LED flickers repeatedly at the critical brightness**
+
 Cause: the reading jitters near the threshold, flipping back and forth with a single threshold.
+
 Solution: add hysteresis of 100~200 — use two different thresholds for turning on and off to avoid flicker at the boundary.
 
 **Problem: covering the sensor produces no change in the reading**
+
 Cause: the photoresistor is not connected between IO2 and GND, or the 10kΩ pull-up is not connected to 3V3, so no divider point exists.
+
 Solution: power off and check the divider circuit, confirming the middle node connects to IO2, the photoresistor's other end to GND, and the 10kΩ to 3V3.
 
 Safety note: always disconnect power before wiring to avoid a short circuit that could damage the board; the photoresistor and resistors have no polarity but the LED's long leg must connect to the signal side; do not power the module directly with a supply above 3.3V during the experiment.

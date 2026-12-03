@@ -530,24 +530,33 @@ Done. Press BOOT to record again.
 ```
 
 Once you see `Recording`, say something or clap in front of the microphone, and about 5 seconds later the speaker plays back what was just recorded.
+
 Press BOOT and the serial port repeats the same lines with the file name incrementing; the flow is "button -> record -> save -> play", with nothing to do in between.
+
 Put the card in a computer and the `recordings` folder holds several WAV files of about 160KB each, all playing normally when double-clicked.
 
 Serial Output:
+
 ![Img](../../media/arduino_serial-27.png)
 
 ## FAQ and Safety Tips
 
 **Problem: the recording is all hiss and the voice cannot be made out**
+
 Cause: the microphone's SCK and WS are reversed, or the 32-bit data is not shifted right.
+
 Fix: first confirm the microphone is on IO5 (SCK), IO4 (WS), and IO6 (DIN) - swapping SCK and WS gives no sound at all. If the wiring is right and there is still noise, check whether `MIC_SHIFT` in the code is 16.
 
 **Problem: playback has regular "clicking" breaks**
+
 Cause: the card write cannot keep up, or space was not reserved.
+
 Fix: confirm the code still contains the three lines `f.seek(44 + PCM_BYTES - 1); f.write((uint8_t)0); f.seek(44);`; try a genuine Class 10 card; the mount retry array is `{1000000, 4000000, 10000000}`, so the code tries from 1MHz upward and stops at the first success, and 1MHz is the most reliable.
 
 **Problem: the card will not mount (falls back to RAM mode), or is not detected and works only sometimes**
+
 Cause: PSRAM not disabled, the card not seated or not FAT32, or oxidised, dusty contacts not pushed all the way in.
+
 Fix: confirm PSRAM = Disabled; the card must be FAT32; push the card firmly into the back slot (the on-board pins 37/36/35/39 are fixed and need no wiring); **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, and power up to retry; inserting and removing two or three times usually gets stable detection. In RAM mode the program can still record and play, but files are not saved. Always power off before inserting or removing the card.
 
 **Safety note**: always power off before wiring and before inserting or removing the TF card from the back slot; do not reverse the microphone or amplifier VCC; do not shout into the microphone while recording, as that clips the waveform and distorts it; do not use headphones at high volume for long periods, to protect your hearing; confirm no write is in progress before removing the TF card from the back slot (no new save message on the serial port).

@@ -180,15 +180,21 @@ Serial output:
 ## FAQ and Safety Tips
 
 **Problem: The buzzer makes no sound at all**
+
 Cause: the control line, 5 V, or GND is connected incorrectly, or the program was not uploaded successfully.
+
 Solution: check IO12, POWER area V, and the black G; confirm the 1kΩ is between IO12 and the transistor's base and the 10kΩ is between the base and GND, then re-upload the program.
 
 **Problem: The sound is very quiet or intermittent**
+
 Cause: insufficient current at the transistor's control terminal, or a loose connection.
+
 Solution: confirm the 1kΩ and 10kΩ are not swapped, the buzzer's red lead connects to 5 V rather than 3V3, and reseat the jumper wires firmly.
 
 **Problem: The sound frequency is wrong**
+
 Cause: incorrect `tone()` arguments.
+
 Solution: check that the frequency numbers in the code are correct and re-upload to test.
 
 Safety note: disconnect power before wiring or rewiring. Never connect 5 V directly to IO12, and do not short the buzzer's two terminals.

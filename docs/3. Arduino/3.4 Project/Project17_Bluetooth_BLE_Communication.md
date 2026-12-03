@@ -233,25 +233,34 @@ Tap **Write New Value** to open the edit page and do three things in order (red 
 
 The serial monitor prints `BLE service started. Use a phone app to search for 'ESP32-BLE-Control' and connect` plus a suggested-app line. The phone app can find the `ESP32-BLE-Control` device and connect successfully, and `Bluetooth device connected!` appears on the serial monitor.
 
-After connecting, send `on` and the serial monitor prints `Command received: on` and `LED turned on`, and the LED lights; send `off` and it prints `Command received: off` and `LED turned off`, and the LED goes dark. On disconnect the serial monitor prints `Bluetooth device disconnected, restarting advertising...`. The phone app receives the LED state text pushed by the board every two seconds. (Note: the commands and serial text above are measured examples; actual output follows the BLE commands received and the code.)
+After connecting, send `on` and the serial monitor prints `Command received: on` and `LED turned on`, and the LED lights; send `off` and it prints `Command received: off` and `LED turned off`, and the LED goes dark. On disconnect the serial monitor prints `Bluetooth device disconnected, restarting advertising...`. The phone app receives the LED state text pushed by the board every two seconds. (Note: the commands and serial text in the figures below are measured examples; actual output follows the BLE commands received and the code.)
+
 Demo Result:
+
 ![Img](../../media/project17_result.gif)
 
 Serial Output:
+
 ![Img](../../media/arduino_serial-17.png)
 
 ## FAQ and Safety Tips
 
 **Problem: the phone cannot find the device**
+
 Cause: phone Bluetooth is off, the phone is too far away, or the board is not advertising.
+
 Fix: turn on Bluetooth and bring the phone within 2 metres, then restart the app and scan again; if it still fails, press RST once.
 
 **Problem: it connects and then disconnects quickly**
+
 Cause: insufficient USB power or an unstable supply.
+
 Fix: use a better quality USB cable or power source and avoid USB hubs.
 
 **Problem: the LED does not respond after sending a command**
+
 Cause: the UUIDs do not match, or the command has leading or trailing spaces or newlines (this project does no `trim()`).
+
 Fix: check the three UUIDs and make sure the sent content has no extra spaces.
 
 Safety note: power off before wiring or plugging anything in; GPIO12 outputs 3.3V and must not drive 5V devices.

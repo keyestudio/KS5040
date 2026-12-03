@@ -414,20 +414,27 @@ print("Press BOOT to record again.")
 After power-on, the serial port prints `MPY: soft reboot`, `SD mounted`, `Power-on record/play ...`, then `Recording 5 s @ 16000 Hz ...` — speak into the microphone at this point. After 5 seconds it shows `saved /sd/recordings/REC_0033.WAV`, then prints `Playing WAV @ 16000 Hz ...` and line by line `... 8 blocks written` up to `... 40 blocks written`, and finally `playback done, 40 blocks`, playing your recorded sound back through the speaker as it was. Thereafter each BOOT press records another segment with incrementing file names. If the SD card is not inserted properly or is not FAT32, the program falls back to in-memory recording: you still hear playback, but it is not saved after power-off — this is normal behaviour without an SD card.
 
 Serial Output:
+
 ![Img](../../media/mp_serial-27.png)
 
 ## FAQ and Safety Tips
 
 **Problem: card fails to mount, or is not recognised intermittently**
+
 Cause: card not fully inserted, not FAT32, or oxidized gold contacts.
+
 Solution: insert the card firmly into the back slot (SPI2's 37/36/35/39 are fixed onboard wiring); reformat the card to FAT32; **first disconnect power, remove the card from the back slot, gently wipe the gold contacts with an eraser, then reinsert it and press it fully in**, then power on and retry; two or three reinsertions usually make recognition stable. When mounting fails, the program automatically uses memory playback, so the experience is unaffected. Always disconnect power before inserting or removing the card.
 
 **Problem: playback is only noise or crackling, or there is constant hiss**
+
 Cause: first distinguish the path — with a card it is **16kHz**, memory fallback is **8kHz** with a Nyquist of only 4kHz and naturally heavy aliasing noise, so it is unfair to judge quality there. Three main causes: ① DC offset not filtered (`DC_SHIFT = 10`, 1024 samples ≈ 64ms); ② recording level too low, so raising playback volume amplifies the noise floor; ③ sample-rate mismatch — recording and playback must use the same value.
+
 Solution: only `Recording 5 s @ 16000 Hz` on the serial port means recording at 16kHz; `@ 8000 Hz` means the card did not mount; confirm the `dc` first-order filter is still present and move the microphone closer to your mouth and try again.
 
 **Problem: playback is choppy and not continuous**
+
 Cause: either end — dropped frames during recording (pure Python per-sample is too slow, or allocating FAT clusters during SD writes interrupts I2S), or playback underflow (speaker `ibuf` only holds one block).
+
 Solution: this version has four hardening measures — `seek` reserves the whole space before recording, the microphone `ibuf` is enlarged to 16384, per-sample processing uses `unpack_from`/`pack_into`, and the speaker `ibuf` is enlarged to **32768** (4-block buffer). If you copied old code, reopen this project's sample program.
 
 Safety note: always disconnect power before wiring; connect both the microphone's and amplifier's VCC to 3.3V (3V3 in the left blue header); do not mix up the BCK/WS of the two I2S groups; during recording avoid pointing the speaker directly at the microphone to prevent howling; after the experiment, disconnect power before removing the card from the back slot.

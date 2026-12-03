@@ -222,6 +222,7 @@ Serial Output:
 ## FAQ and Safety Tips
 
 **Problem: the serial monitor keeps printing `wrote 512 bytes` but the speaker is completely silent**
+
 Cause: the code side is fine (data really is reaching the DMA, since the serial output keeps refreshing, which means `install=0  set_pin=0`); the problem is the module or the speaker. Check in this order:
 1. **Where the speaker is connected**: the two speaker wires go to either of the two speaker connectors on the back of the module; either one is fine. Do not use the headphone jack.
 2. **Check the pin names**: this module has only 5 pins - VCC, GND, BCLK, LRCK, DOUT (data input) - with no separate SD/SHDN pin. Do not follow instructions for other amplifier modules and tie some pin to VCC; if you see `SD` in code, it means the I2S data line, not a shutdown pin.
@@ -230,11 +231,15 @@ Cause: the code side is fine (data really is reaching the DMA, since the serial 
 5. **Power**: the module VCC only needs 3.3V (3V3 on the left blue header); this module supports 3.0-5.5V.
 
 **Problem: `install=0  set_pin=0` does not appear on the serial monitor**
+
 Cause: I2S initialisation failed, or the serial baud rate is wrong.
+
 Fix: confirm the serial monitor is set to 115200; power-cycle the board and upload again - a non-zero error code is returned when `I2S_NUM_0` is already taken.
 
 **Problem: the sound is intermittent or very noisy**
+
 Cause: an unstable supply, or poor jumper wire contact.
+
 Fix: use shorter jumper wires, and make sure the module VCC contacts well and the board is properly powered.
 
 Safety note: do not turn the speaker up too loud, to protect your hearing; do not touch exposed pins while the module is powered, to prevent ESD damage.

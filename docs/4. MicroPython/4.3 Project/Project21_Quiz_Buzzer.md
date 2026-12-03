@@ -359,27 +359,39 @@ def read_key():
 ## Expected Results
 
 After power-up the four-digit display shows 0000 with even brightness across the digits and no obvious flicker.
+
 The Shell area in Thonny prints `Project21 ready. Press BOOT to start.`; after pressing BOOT it prints `BOOT -> COUNT`, then `secondsLeft= 2`, `secondsLeft= 1`, `secondsLeft= 0` line by line, and on a successful buzz it prints `WINNER= 1` (player 1 wins in the screenshot); once locked, pressing BOOT prints `BOOT -> RESET` and returns to 0000, and only then does pressing BOOT again print `BOOT -> COUNT` to start the next round.
+
 Press BOOT once and the first two digits count down from 03 to 00 while the last two stay 00. Once it reaches 00, press either button and the first two digits stay at the current second while the last digit becomes the winner's number (0001 for player 1, 0002 for player 2); the picture **freezes permanently** and the buzzer sounds for about 1.5 seconds.
-After locking, pressing other buttons has no effect, and only another press of BOOT resets it to 0000. Pressing before the countdown reaches 00 never works, which prevents jumping the gun. (Note: the locking behaviour above is a measured example; actual results follow the button presses and the code logic.)
+
+After locking, pressing other buttons has no effect, and only another press of BOOT resets it to 0000. Pressing before the countdown reaches 00 never works, which prevents jumping the gun. (Note: the locking behaviour in the figures below is a measured example; actual results follow the button presses and the code logic.)
+
 Demo Result:
+
 ![Img](../../media/project21_result.gif)
 
 Serial Output:
+
 ![Img](../../media/mp_serial-21.png)
 
 ## FAQ and Safety Tips
 
 **Problem: displayed digits are missing segments or misaligned**
+
 Cause: the segment pin order does not match the `SEGMENT_PINS` list, or one jumper wire is not seated.
+
 Fix: start from segment a per the wiring table and light one segment at a time, checking that wire whenever a segment fails.
 
 **Problem: the buttons do nothing, or pressing after 00 has no effect**
+
 Cause: the other end of the button is not on the common negative, or BOOT was never pressed to start and the countdown has not reached 00.
+
 Fix: confirm both buttons' other legs go to the breadboard negative rail and that the rail is connected to the board's G; press BOOT first and wait for the display to reach 00 before buzzing in.
 
 **Problem: the picture does not hold after buzzing and jumps back to 0000 by itself**
+
 Cause: the program was changed back to a 3-second auto-reset, or BOOT was touched by accident.
+
 Fix: confirm that in the locked state (`STATE_LOCKED`) `refresh_digits()` restores the `locked_digits` snapshot and that only BOOT resets `state`; do not touch BOOT after locking.
 
 **Safety note**: always disconnect the board's power before wiring to avoid a short damaging components; every segment pin of the display must have a 220 ohm resistor and the common terminals must not go to GND; the buzzer is transistor-driven, so do not connect 5V or the buzzer directly to IO15, do not sound it continuously for long periods, and disconnect power promptly after the experiment.

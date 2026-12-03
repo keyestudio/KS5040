@@ -34,9 +34,9 @@ First power off the board, then connect the I2S microphone module's pins directl
 | Module WS | Left blue header (silkscreened IO4, GPIO4) | Left/right channel select clock |
 | Module SCK | Left blue header (silkscreened IO5, GPIO5) | Serial clock |
 
-![Img](../../media/fritzing_15_mic.png)
-
 Note that if any of the three signal lines SCK, WS, DIN is misconnected, the serial port will print only 0.
+
+![Img](../../media/fritzing_15_mic.png)
 
 ## Example Code
 
@@ -143,12 +143,15 @@ for i in range(0, n, 4):
 After a successful run, open Thonny's Shell area and you will see `Sound value:` followed by a number printed every 0.2 seconds. In quiet conditions the value fluctuates slightly between `96`~`207`; speaking into the module or clapping raises it noticeably (`74795`~`76703` in the screenshot), and after the sound stops it falls back to `6943`, `876`, `128`.
 
 Serial Output:
+
 ![Img](../../media/mp_serial-15.png)
 
 ## FAQ and Safety Tips
 
 **Problem: values fluctuate greatly but not due to sound**
+
 Cause: power-supply ripple interference or a poor pin contact.
+
 Solution: keep the module away from power wires and speakers, and reinsert the jumper wires firmly.
 
 Safety note: always disconnect board power before wiring to avoid a short circuit that could damage the module; connect the module's VCC to 3.3V (3V3 in the left blue header); do not touch module pins with bare hands to avoid static damage to the chip.

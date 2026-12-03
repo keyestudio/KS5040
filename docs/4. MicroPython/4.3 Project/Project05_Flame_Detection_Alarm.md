@@ -135,25 +135,34 @@ led = Pin(12, Pin.OUT)
 
 ## Expected Results
 
-After running, the serial port continuously prints `No flame. Sensor value:` followed by a small value — in the screenshot `147`, `119`, `137`, about 0.1V, with the LED off. Bring a flame near the diode and the reading jumps to `3748` (about 3.0V), hitting full scale `4095` when the flame is very close; the LED lights and the serial port switches to `Flame detected! Sensor value:`. When the flame is removed the reading falls back to `136` and the LED goes off. It refreshes about every 200 ms. (Note: the ADC values above are measured examples, affected by ambient light and flame distance; actual output follows the code's threshold.)
+After running, the serial port continuously prints `No flame. Sensor value:` followed by a small value — in the screenshot `147`, `119`, `137`, about 0.1V, with the LED off. Bring a flame near the diode and the reading jumps to `3748` (about 3.0V), hitting full scale `4095` when the flame is very close; the LED lights and the serial port switches to `Flame detected! Sensor value:`. When the flame is removed the reading falls back to `136` and the LED goes off. It refreshes about every 200 ms. (Note: the ADC values in the figures below are measured examples, affected by ambient light and flame distance; actual output follows the code's threshold.)
+
 Demo Result:
+
 ![Img](../../media/project05_result.gif)
 
 Serial Output:
+
 ![Img](../../media/mp_serial-05.png)
 
 ## FAQ and Safety Tips
 
 **Problem: serial value stays small, no reaction as flame approaches**
+
 Cause: diode inserted backwards (cathode not connected to 3.3V), or the signal line is not on IO2.
+
 Solution: after powering off, confirm cathode (short leg, white-marked side) connects to 3.3V and anode (long leg) to the divider midpoint leading to IO2, then power on and test again.
 
 **Problem: reading stays large, LED always on**
+
 Cause: diode inserted backwards, ambient light too strong, or the threshold too low.
+
 Solution: record the no-flame reading and raise the 1500 in the code above that value before running again.
 
 **Problem: LED off but serial shows flame detected**
+
 Cause: LED pin wired incorrectly or the 220Ω resistor missing.
+
 Solution: confirm the LED anode connects through 220Ω to IO12 and the cathode to ground.
 
 Safety note: always disconnect power before wiring; the LED must have a 220Ω resistor in series; never let a flame touch components or the circuit board directly — keep a safe distance during the experiment and conduct it under adult supervision.

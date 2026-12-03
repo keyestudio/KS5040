@@ -193,24 +193,33 @@ DFRobot_ENS160_I2C *ens = nullptr; // the one that responded
 ## Expected Results
 
 After uploading, the serial port outputs one line of three values every 2 seconds, for example `AQI: 1   TVOC: 28 ppb   eCO2: 410 ppm` (in the screenshot AQI stays at `1`, TVOC moves between `23` and `33` ppb, and eCO2 between `400` and `421` ppm).
+
 Breathe on the module or bring an alcohol swab close and TVOC climbs first (hundreds of ppb), eCO2 follows, and AQI jumps from 1 to 2 or 3; after you move it away everything slowly falls back.
+
 If it keeps printing `invalid output`, the module has not entered measurement mode or is underpowered.
 
 Serial Output:
+
 ![Img](../../media/arduino_serial-08.png)
 
 ## FAQ and Safety Tips
 
 **Problem: it keeps printing `ENS160 not found`**
+
 Cause: the I2C wires are wrong, the module has no power, or the address version does not match the program.
+
 Fix: confirm SDA goes to **IO8** and SCL to **IO9** (reversed means no answer at all), and VCC to 5V (I2C BUS red V); the program tries both addresses, so if both fail it is almost certainly wiring. The on-board I2C BUS header has four pins in a group, so do not plug into the neighbouring wrong pins.
 
 **Problem: the module is found, but the data is 0 all day**
+
 Cause: `setPWRMode(ENS160_STANDARD_MODE)` was missed and the chip is still in DEEP SLEEP; or the code reads status register 0x20 instead of AQI at 0x21.
+
 Fix: confirm both lines are present; if you cannot see why, print the value of `getENS160Status()` first - it should be 1 within 3 minutes and 0 afterwards.
 
 **Problem: values slowly improve but are never accurate**
+
 Cause: warm-up has not finished, or the temperature/humidity compensation uses default values.
+
 Fix: wait at least 3 minutes after power-up; a sensor used for the first time needs 1 hour of continuous power to finish factory calibration; if possible, replace the values in `setTempAndHum()` with measured room temperature and humidity (which is what happens once DHT11 is connected).
 
 **Safety note**: the module runs at 5V (I2C BUS red V); do not reverse the SDA/SCL wires; the sensor contains a heating element, so it is normal for it to feel slightly warm in use; do not press it with your hand for a long time; power off before plugging or unplugging jumper wires.

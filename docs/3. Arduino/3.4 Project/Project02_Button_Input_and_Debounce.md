@@ -181,14 +181,19 @@ const unsigned long debounceDelay = 50;
 After uploading, press the tactile switch once and the LED turns from off to on; press again and it turns from on to off. Each press produces a clean transition with no rapid flicker, showing that debouncing works. If you hold the button down, the LED changes state only once.
 
 Demo result:
+
 ![Img](../../media/project02_result.gif)
 
 ## FAQ and Safety Tips
 
 **Problem: Pressing the button produces no LED response**
+
 Cause: adjacent pins of the switch were used instead of diagonally opposite ones, or a switch pin is wired incorrectly.
+
 Solution: with power off, check that the diagonal pins connect to GPIO12 and ground respectively, and reseat the jumper wires.
 
 **Problem: One press makes the LED flicker several times**
+
 Cause: the debounce delay is too short to filter out mechanical bounce.
+
 Solution: change `debounceDelay` to 100 ms and upload again to test.

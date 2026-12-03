@@ -306,20 +306,27 @@ void updateDigits(int n) {
 After uploading and powering on, the four-digit display first shows 0000, then increments by 1 each second: 0001, 0002… after 0059 it does not jump to 0100 but goes 0060, 0061 in proper decimal order, and only after 0099 does it reach 0100. It counts up to 9999 this way, then jumps back to 0000 after one more second to restart. The four digits appear lit simultaneously with no obvious flicker. Press RESET and the count immediately returns to 0000; to verify its accuracy, compare against a phone stopwatch for a minute to see whether it has added exactly 60. If a digit is dark, ghosted, or flickering, first check whether that digit's common pin is wired correctly and whether its segment resistors are missing.
 
 Demo Result:
+
 ![Img](../../media/project04_result.gif)
 
 ## FAQ and Safety Tips
 
 **Problem: only one digit lights, or the display is completely dark**
+
 Cause: common pins connected incorrectly or segment resistors not seated, so current cannot form a circuit.
+
 Solution: after powering off, check each common pin is connected to GPIO40, 38, 21, 20, and confirm resistors are in series with the segment pins.
 
 **Problem: all four digits light together, numbers blur into one**
+
 Cause: the four common pins were also connected to GND, selecting all four digits at once.
+
 Solution: connect the common pins only to the four digit-select lines IO40, IO38, IO21, IO20, not to GND; check whether an extra ground wire was inserted on the breadboard.
 
 **Problem: displayed numbers do not match expectations**
+
 Cause: segment pin definitions do not match the actual wiring, or the 0s and 1s in the digitPattern array are reversed.
+
 Solution: re-verify the GPIO number for each segment against the wiring table, and swap the pin numbers in the code if necessary.
 
 Safety note: all segment pins must have 220Ω resistors in series to prevent excessive current from burning out the display. The display heats up during operation; disconnect power promptly after the experiment and avoid running continuously for more than 30 minutes.

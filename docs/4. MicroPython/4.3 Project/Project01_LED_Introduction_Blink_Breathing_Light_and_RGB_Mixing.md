@@ -336,21 +336,27 @@ Each save as `main.py` overwrites the previous program on the board; the three `
 After running the basic program `Project01_LED_Resistor.py` (or its twin `Project01_LED_Breathing.py`), the red LED fades smoothly from off to brightest and back down, completing one cycle in about 5 seconds with no visible jumps. It is normal for the LED to feel slightly warm but not hot; if the change seems too fast or slow, adjust the step `4` or the delay `0.01` in the loop.
 
 Demo Result:
+
 ![Img](../../media/project01_rgb_result.gif)
 
 After running the RGB program, the common-cathode RGB LED cycles red, green, and blue for 1 second each; change the `set_color()` arguments to `(1023, 1023, 0)`, `(0, 1023, 1023)`, `(1023, 0, 1023)`, and `(1023, 1023, 1023)` to see yellow, cyan, magenta, and white respectively.
 
 Demo Result:
+
 ![Img](../../media/project01_result.gif)
 
 ## FAQ and Safety Tips
 
 **Problem: the LED does not light or the brightness is wrong**
+
 Cause: reversed polarity, a wrong pin number, the 220 ohm resistor missing or too large, or a short in the wiring; for the breathing light it may also be an old `main.py`, a wrong `duty()` or PWM pin, or a step of `4` / `time.sleep(0.01)` that looks steppy.
+
 Fix: long leg through 220 ohms to IO12, short leg to ground and pushed in firmly; try another 220 ohm resistor and clear any shorts; confirm `PWM(Pin(12), freq=1000)` and `led.duty(duty)` with `duty` between `0` and `1023`, save as `main.py`, and rerun; for stepping, change the step to `2` or the delay to `0.02`.
 
 **Problem: the RGB colour is wrong or one colour does not light**
+
 Cause: the common-cathode leg is not grounded, a 220 ohm resistor is missing on one channel, the pin order differs by batch, or the basic LED still occupies IO12.
+
 Fix: longest leg to GND, 220 ohms on all three channels, write `1023` to one channel to test or change `set_color()`; unplug the basic LED before the RGB experiment.
 
 Safety note: power off before wiring, put 220 ohms in series with the LED and each RGB channel, and remember all GPIOs are 3.3V - never connect 5V.

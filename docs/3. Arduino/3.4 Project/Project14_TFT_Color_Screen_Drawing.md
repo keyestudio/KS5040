@@ -221,20 +221,27 @@ This program first sets up the screen's data path and backlight, then draws a bl
 After uploading, the screen flashes once and then shows a blue background: a white rectangle at the top left with "Hello" written in black inside it, a solid yellow circle at the top right, a green line across the middle of the screen, an outlined white box at the bottom left, and a solid red triangle at the bottom right. You can clearly see the picture holding steady with no flicker or garbling, which proves the drawing worked.
 
 Demo Result:
+
 ![Img](../../media/project14_result.jpeg)
 
 ## FAQ and Safety Tips
 
 **Problem: the screen is black with nothing shown**
+
 Cause: the TFT connector is not pushed all the way in, G / V are reversed, or the library is configured with the wrong pins.
+
 Fix: power off and check whether the TFT screen is aligned with the TFT port silkscreen (G to G, V to V, BL on IO42), then confirm the pin numbers in the code match the real pins.
 
 **Problem: the picture is garbled or the colours are wrong**
+
 Cause: the 6 SPI signal pins of the TFT port are not fully seated, or the initialisation order is wrong.
+
 Fix: recheck whether CS, DC, CLK, and MOSI are aligned, and upload the code again.
 
 **Problem: the screen lights up but shows no content**
+
 Cause: the RST reset pin is not aligned, or the library version does not match.
+
 Fix: confirm RST is aligned with IO38 (GPIO38), then try restarting the board.
 
 Safety note: while handling the TFT module, do not let metal wires touch other pins on the board and cause an accidental short.

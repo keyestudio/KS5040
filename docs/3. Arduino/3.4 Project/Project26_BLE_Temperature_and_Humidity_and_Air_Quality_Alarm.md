@@ -466,16 +466,21 @@ For the first two or three minutes AQI stays at 1 and TVOC and eCO2 are 0; that 
 **Signs of success**: both alarms can be triggered (red light at 2000 Hz, orange light at 1500 Hz), the phone receives complete state notifications, and sending `OFF` immediately turns it blue and silent.
 
 Demo Result:
+
 ![Img](../../media/project26_result.gif)
 
 ## FAQ and Safety Tips
 
 **Problem: the phone cannot find the device, or writing ON / OFF / T35 does nothing**
+
 Cause: the program is not running, phone Bluetooth is off; or you wrote to TX (read-only) or sent in HEX.
+
 Fix: first check whether the serial port shows `BLE service started` and a temperature line every 2 seconds; if not, reflash. Once connected, write commands to `400002` (any case). After sending, watch the serial port: `Command received: ON` means the board got it, and if that line is missing you wrote to the wrong characteristic or never really connected.
 
 **Problem: the light colour is wrong and orange and red are hard to tell apart**
+
 Cause: the common-cathode RGB longest leg is not connected to G, or the three colour pins are in the wrong order; orange is red plus green, so too little green looks reddish.
+
 Fix: connect the longest leg to G and test each colour with 3.3V through 220 ohms; if it looks too red, raise green to 160 (`showColor(255, 160, 0)`).
 
 Safety note: ENS160 VCC goes to 5V (on-board I2C BUS red V); the buzzer is transistor-driven, so do not connect 5V or the buzzer directly to IO10; do not hold it against your ear while it sounds, since 2kHz close up for long periods is uncomfortable.

@@ -135,14 +135,19 @@ void loop() {
 After a successful upload, pressing any remote button makes the serial port print `IR signal received` (6 consecutive lines in the screenshot), once per press, showing the module is receiving signals normally.
 
 Serial Output:
+
 ![Img](../../media/arduino_serial-12.png)
 
 ## FAQ and Safety Tips
 
 **Problem: nothing prints on the serial port**
+
 Cause: the module's signal line is misconnected or power is not properly connected.
+
 Solution: check whether the module's OUT is on GPIO21 and whether VCC and GND are connected to the correct colour headers.
 
 **Problem: keeps printing "signal received"**
+
 Cause: ambient light interference or a poor module pin contact.
+
 Solution: move to a location away from strong light and reinsert the jumper wires firmly.

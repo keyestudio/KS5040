@@ -110,20 +110,27 @@ sensor = dht.DHT11(Pin(DHTPIN))
 After running, the serial port prints a line `Humidity: 53 % Temperature: 24 C` every 2 seconds (in the screenshot humidity is between `53`~`54` and temperature is constantly `24`). Cover the sensor with your hand for a few seconds and the temperature reading rises slowly while humidity increases markedly; after releasing, they gradually return to ambient values over tens of seconds. If it keeps printing `Read failed, check wiring`, there is a problem with the DATA connection.
 
 Serial Output:
+
 ![Img](../../media/mp_serial-07.png)
 
 ## FAQ and Safety Tips
 
 **Problem: keeps printing Read failed**
+
 Cause: DATA connected to the wrong pin or a poor contact.
+
 Solution: confirm DATA is on IO47 and check that the jumper wire is firmly inserted.
 
 **Problem: readings do not change for a long time**
+
 Cause: interval between reads too short, returning cached values.
+
 Solution: keep `time.sleep(2)` and do not reduce it below 2 seconds.
 
 **Problem: temperature noticeably too high**
+
 Cause: finger held against the sensor for a long time or near a heat source.
+
 Solution: move the sensor to a ventilated area and wait for readings to stabilize before observing.
 
 Safety note: always disconnect power before wiring; the DHT11 must be connected to 3.3V only — 5V will damage it; do not touch sensor pins with bare hands to avoid electrostatic damage.

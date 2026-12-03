@@ -148,11 +148,15 @@ Serial Output:
 ## FAQ and Safety Tips
 
 **Problem: no sound at all from the speaker**
+
 Cause: pins wired incorrectly or the module is not powered.
+
 Solution: after powering off, recheck that VCC, GND, and signal lines match the table, and confirm the speaker wires are firmly inserted in either of the two back connectors.
 
 **Problem: board cannot recognise the module**
+
 Cause: wrong pin number selected or a poor module contact.
+
 Solution: confirm VCC connects to 3V3 in the left blue header, GND to G, and BCK / WS / DOUT to IO15 / IO16 / IO7 in the left blue header; reinsert the jumper wires and test.
 
 Safety note: always disconnect power before wiring to avoid a short circuit that could burn the module. Connect the speaker to one of the two back connectors, not the headphone jack, and keep the volume moderate to protect your hearing. Connect the module's VCC to 3.3V (3V3 in the left blue header); this module supports 3.0~5.5V.

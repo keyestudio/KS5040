@@ -148,20 +148,27 @@ const int echoPin = 13;
 After uploading and opening the serial monitor you will see distance values refreshing continuously, in a format like `Distance: 4.62 cm` (the screenshot varies between `3.64 cm` and `23.29 cm`). Moving your hand closer makes the value smaller and moving away makes it larger, updating every half second. If the value stays at 0 or looks wrong, first check the Trig and Echo wiring.
 
 Serial Output:
+
 ![Img](../../media/arduino_serial-09.png)
 
 ## FAQ and Safety Tips
 
 **Problem: the distance stays at 0 on the serial monitor**
+
 Cause: the Trig or Echo pin is wired wrong, or the sensor is underpowered.
+
 Fix: check the yellow S header connections at IO12 and IO13 in the top digital area, confirm VCC goes to red V and GND to black G, then upload again.
 
 **Problem: the distance value jumps around or is unstable**
+
 Cause: an obstacle in front of the sensor, or poor pin contact.
+
 Fix: put the sensor in an open area, move your hand slowly directly in front of it to test, and check that the jumper wires are seated firmly.
 
 **Problem: the board does not work after uploading**
+
 Cause: a wrong pin number, or a serial baud-rate mismatch.
+
 Fix: confirm that `trigPin` and `echoPin` in the code map to GPIO12 and GPIO13, and set the serial monitor baud rate to 115200.
 
 Safety note: HC-SR04 VCC must go to 5V (red V in the top digital area); at 3.3V it cannot measure distance. Trig/Echo are 3.3V signal pins - do not connect them to 5V. Do not point the sensor directly at your eyes while measuring; ultrasound is harmless to human eyes, but avoid long, close exposure.

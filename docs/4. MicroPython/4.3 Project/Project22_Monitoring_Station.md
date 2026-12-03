@@ -315,12 +315,15 @@ Interface sketch (rendered 1:1 from the coordinates and font in the program):
 ![Img](../../media/project21_ui_preview.png)
 
 Demo Result:
+
 ![Img](../../media/project22_result.gif)
 
 ## FAQ and Safety Tips
 
 **Problem: the DHT11 read fails or shows wrong values**
+
 Cause: a loose signal wire, or too short an interval between reads.
+
 Fix: reseat the signal wire and set the delay to 2 seconds or more.
 
 Safety note: always power off before wiring to prevent a short damaging the board. Do not reverse the module pins, especially the power wires. During the experiment, do not let metal wires touch other pins on the board and cause an accidental short.
