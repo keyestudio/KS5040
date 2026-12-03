@@ -43,9 +43,11 @@ Below is an NPN transistor:
 
 **In this kit the NPN transistor is the 8050.** It is commonly used as a switch in digital circuits. Because a microcontroller can supply only a weak output current, a transistor is the ideal choice for amplifying current and driving high-current components.
 
-Driving a buzzer with an NPN transistor: when the GPIO outputs high, current flows through the 1kΩ resistor, the transistor conducts, and the buzzer sounds; when the GPIO outputs low, no current flows through the 1kΩ resistor, the transistor does not conduct, and the buzzer is silent.
+Driving a buzzer with an NPN transistor: when the GPIO outputs high, current flows through the 1kΩ resistor, the transistor conducts, and the buzzer sounds; when the GPIO outputs low, the 10kΩ resistor pulls the base down to GND, no current flows through the 1kΩ resistor, the transistor does not conduct, and the buzzer is silent.
 
 ![Img](../../media/img-20240826084922_npn.png)
+
+R2 (10kΩ) in the figure pulls the transistor base down to GND to prevent false turn-on at power-up.
 
 - [S8050 transistor datasheet](https://datasheet4u.com/datasheet-pdf/WeitronTechnology/S8050/pdf.php?id=576670)
 

@@ -23,7 +23,7 @@ The Keyestudio 9G servo is a motor module that turns to a precise angle. It look
 | --- | --- |
 | Type | 9G micro servo (small motor + reduction gears + potentiometer + control chip) |
 | Pin | 3 wires: brown = GND, red = VCC, orange = signal |
-| Power Supply | 4.8-6V; a single unloaded servo can plug straight into the on-board 5V (red V); with a pan-tilt load or stall, switch to 4 AA batteries and share ground with the board |
+| Power Supply | 4.8-6V. A single unloaded 9G servo can be plugged into the board's red V (5 V) for a demo; with a load, at stall, or during long runs, use an external supply and connect the grounds together. |
 | Operating Mode | 50Hz PWM (20ms period); pulse width sets the angle |
 | Angle | 500 µs to 0 degrees, 2500 µs to 180 degrees |
 | Current | About 200mA unloaded, 600-750mA when stalled |
@@ -168,4 +168,4 @@ Cause: wrong baud rate, or `Serial.begin` missing.
 
 Fix: set the serial monitor baud rate to 115200 and confirm the code contains `Serial.begin`.
 
-Safety note: do not force the arm by hand while the servo is powered, or you may strip the gears. The servo draws real current, so for long runs use an external supply.
+Safety note: do not force the arm by hand while the servo is powered, or you may strip the gears. A single unloaded 9G servo can be plugged into the board's red V (5 V) for a demo; with a load, at stall, or during long runs, use an external supply and connect the grounds together.

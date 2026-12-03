@@ -63,7 +63,7 @@ Power off the board first so nothing goes wrong while wiring. DHT11 connects to 
 
 Note that the order of the DHT11's four pins must not be reversed, and pin 3 is left unconnected; every black G must share a common ground. After wiring, check once more against the hardware before powering up.
 
-**Note**: GPIO20 is also USB D+. Connecting to the computer through the **USB PROG port** (CH340) at the top left of the board is unaffected; if you switch to the **OTG port** for REPL debugging, the serial link may drop or the screen may misbehave, so always use the USB PROG port (see section 2-1-4 of the main tutorial).
+**Note**: GPIO20 is also USB D+. Connecting to the computer through the **USB PROG port** (CH340) at the top left of the board is unaffected; if you switch to the **OTG port** for REPL debugging, the serial link may drop or the screen may misbehave, so always use the USB PROG port (see section 4.2.1.4 of the main tutorial).
 
 ![Img](../../media/fritzing_22_dht11_tft_ens160.png)
 

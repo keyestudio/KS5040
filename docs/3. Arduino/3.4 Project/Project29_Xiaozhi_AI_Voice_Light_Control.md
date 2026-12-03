@@ -25,7 +25,7 @@ Build the Xiaozhi AI voice assistant base and connect 6 LEDs, then control the o
 ## Getting to Know the Components
 
 The **Xiaozhi AI voice assistant** is not a separate module but a whole set of programs running on the board (one Arduino project). It chains four things together: the microphone listens, the screen shows expressions and status, the amplifier speaks, and Wi-Fi carries the audio to the cloud large model.
-The **TFT display**, **ICS microphone**, and **I2S amplifier** were each used on their own in projects 15, 16, and 17; this project simply connects them all to one board to form the hardware base of "Xiaozhi".
+The **TFT display**, **ICS microphone**, and **I2S amplifier** were each used on their own in projects 14, 15, and 16; this project simply connects them all to one board to form the hardware base of "Xiaozhi".
 The **6 LEDs** are split into three colour groups, two each of red, yellow, and blue, each with a 220 ohm current-limiting resistor on 6 spare pins, acting as the peripherals the voice assistant can control.
 
 **F5 through-hole LED (red / yellow / blue)**

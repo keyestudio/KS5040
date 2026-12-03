@@ -42,7 +42,7 @@ Connect as in the table below:
 
 Note the module pin polarity: line up the screen GND with the TFT port silkscreen G and VCC with the silkscreen V, then plug the whole row straight in the order of the table - do not reverse it; all signal pins must be in the 3.3V level area. It is a good idea to check against the table once more after seating it before powering up.
 
-**Note**: GPIO20 is also USB D+. Connecting to the computer through the **USB PROG port** (CH340) at the top left of the board is unaffected; if you switch to the **OTG port** for REPL debugging, the serial link may drop or the screen may misbehave, so always use the USB PROG port (see section 2-1-4 of the main tutorial).
+**Note**: GPIO20 is also USB D+. Connecting to the computer through the **USB PROG port** (CH340) at the top left of the board is unaffected; if you switch to the **OTG port** for REPL debugging, the serial link may drop or the screen may misbehave, so always use the USB PROG port (see section 4.2.1.4 of the main tutorial).
 
 ![Img](../../media/shared_tft_1_54_wiring.png)
 
@@ -52,7 +52,7 @@ The figure shows a flat-cable adapter for reference; in practice just plug the T
 
 This code fills the screen blue, then draws a rectangle, circle, horizontal line, outline box, and triangle on top, and finally writes a line of Hello.
 
-Section 2-1-8 of the main tutorial is only an upload demonstration; the example for this project runs directly and does not need `lib/st7789.py` uploaded separately.
+Section 4.2.1.8 of the main tutorial is only an upload demonstration; the example for this project runs directly and does not need `lib/st7789.py` uploaded separately.
 
 ```python
 # Filename    : Project14_TFT_Color_Screen_Drawing

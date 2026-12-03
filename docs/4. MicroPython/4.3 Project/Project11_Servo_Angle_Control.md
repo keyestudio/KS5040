@@ -33,6 +33,8 @@ First power off the board to avoid mistakes while wiring. The servo has a built-
 
 Be careful that the servo signal wire must connect to GPIO12 and power uses red V and black G. After wiring, check the colours and positions once more before powering on. (Project 23's remote pan-tilt moves the servo signal to IO21 and the infrared to IO12 — exactly swapped relative to this project; when doing Project 23, follow that project's wiring table, do not copy this one.)
 
+> **Servo power**: A single unloaded 9G servo can be plugged into the board's red V (5 V) for a demo; with a load, at stall, or during long runs, use an external supply and connect the grounds together.
+
 ![Img](../../media/fritzing_11_servo.png)
 
 ## Example Code
@@ -148,4 +150,4 @@ Cause: loop interval too short or a pin conflict.
 
 Solution: increase the time.sleep duration and confirm GPIO12 is not used by another function.
 
-Safety note: do not forcibly turn the servo gears by hand while it is operating, to avoid damaging the internal structure. When using a 5V supply, make sure the signal wire does not touch high-voltage pins such as VIN. Disconnect power promptly after the experiment to avoid heat from prolonged operation.
+Safety note: do not forcibly turn the servo gears by hand while it is operating, to avoid damaging the internal structure. A single unloaded 9G servo can be plugged into the board's red V (5 V) for a demo; with a load, at stall, or during long runs, use an external supply and connect the grounds together. When using a 5V supply, make sure the signal wire does not touch high-voltage pins such as VIN. Disconnect power promptly after the experiment to avoid heat from prolonged operation.

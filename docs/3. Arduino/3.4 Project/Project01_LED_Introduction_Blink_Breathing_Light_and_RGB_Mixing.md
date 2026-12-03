@@ -87,7 +87,7 @@ If you have no datasheet at hand, use a multimeter's **diode test mode** on each
 | Pin markings | In the top digital area, yellow S = signal, red V = power, black G = ground |
 | Logic level | All GPIOs are 3.3 V; never connect a signal pin to 5 V |
 | Interfaces | Type-C (power / programming), TF card slot, onboard I2C (SDA = IO8, SCL = IO9) |
-| Power supply | 5 V via USB |
+| Power supply | 5V via USB (USB PROG); 7–12V via DC jack / VIN |
 | Dimensions | 69 × 54 mm |
 
 ## How It Works
