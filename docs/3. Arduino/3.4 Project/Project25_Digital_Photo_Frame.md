@@ -64,11 +64,11 @@ The ESP32-S3 has several SPI controllers inside. The screen is pinned to **SPI3_
 | TFT screen | SPI3_HOST (GPSPI) | SCLK=20, MOSI=21, DC=40, CS=41, RST=38, BL=42 |
 | SD card (on-board TF slot) | SPI2_HOST (FSPI, Arduino's global SPI) | SCK=37, MISO=36, MOSI=35, CS=39 |
 
-> PSRAM must be off: the SD card's 35/36/37 are shared with eight-line PSRAM, so in the Arduino IDE set **Tools -> PSRAM -> Disabled**, or the card will not mount.
+> PSRAM must be off: the SD card's 35/36/37 are shared with eight-line PSRAM, so in the Arduino IDE set **Tools → PSRAM → Disabled**, or the card will not mount.
 
 ### Layer Two: The Image Does Not Go into Memory, It Is Decoded and Drawn as It Goes
 
-A 240x240 24-bit BMP is about 172KB of raw pixels, and reading a whole one into memory is wasteful. Interfaces such as `drawPngFile(SD, path)` work as "read a small block of compressed data -> decode a small band of pixels -> write it to the screen at once -> read the next block", so only one band of pixels exists in memory at a time.
+A 240x240 24-bit BMP is about 172KB of raw pixels, and reading a whole one into memory is wasteful. Interfaces such as `drawPngFile(SD, path)` work as "read a small block of compressed data → decode a small band of pixels → write it to the screen at once → read the next block", so only one band of pixels exists in memory at a time.
 
 BMP is even simpler, needing no decoding at all since it is literally pixels, which makes it the fastest of the three formats in this project.
 
@@ -429,7 +429,7 @@ Before looking at the picture, work through this table step by step:
 
 1. Prepare the FAT32 card per "Preparing the material" and put the photos in the root directory.
 2. Power off, plug the TFT screen directly into the TFT screen port at the top right (silkscreen G V 20 21 38 40 41 42) - VCC is 5V from the port's silkscreen V, and GND / SCL / SDA / CS / DC / RESET / BL map to G / IO20 / IO21 / IO41 / IO40 / IO38 / IO42 - with no jumper wires.
-3. Open `Project25_Photo_Frame` from the downloaded resource package in the Arduino IDE, set **Tools -> PSRAM -> Disabled**, select the right board and port, and upload.
+3. Open `Project25_Photo_Frame` from the downloaded resource package in the Arduino IDE, set **Tools → PSRAM → Disabled**, select the right board and port, and upload.
 4. After uploading, open the serial monitor (115200) and first check the mount and the image count.
 5. Once the first photo appears, no action is needed; wait 5 seconds and watch it change automatically.
 
@@ -462,7 +462,7 @@ Demo Result:
 
 Cause: PSRAM not disabled (35/36/37 taken), the card is not FAT32, or it is not fully inserted and the contacts are oxidised.
 
-Fix: set **Tools -> PSRAM -> Disabled** in the Arduino IDE, recompile and upload; reformat the card as FAT32; **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, power up and retry, two or three times usually giving stable detection. Always power off before inserting or removing the card.
+Fix: set **Tools → PSRAM → Disabled** in the Arduino IDE, recompile and upload; reformat the card as FAT32; **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, power up and retry, two or three times usually giving stable detection. Always power off before inserting or removing the card.
 
 **Problem: the card mounts, but `found 0 image(s)`**
 
@@ -524,7 +524,7 @@ The three peripherals run on three separate buses and do not contend in hardware
 | SD card (on-board TF slot) | SPI2_HOST (FSPI, Arduino's global SPI) | SCK=37, MISO=36, MOSI=35, CS=39 |
 | I2S amplifier | I2S0 | BCK=15, WS=16, DATA=7 |
 
-> PSRAM must be off: 35/36/37 are shared with eight-line PSRAM, so set **Tools -> PSRAM -> Disabled**, or the card will not mount.
+> PSRAM must be off: 35/36/37 are shared with eight-line PSRAM, so set **Tools → PSRAM → Disabled**, or the card will not mount.
 
 Neither music nor images go into memory whole; each is read a block, used, and then the next block is read, at the cost of constantly going back to the SD card for data. The three concurrency difficulties each have an answer:
 
@@ -552,7 +552,7 @@ The two parallel paths are shown in the figure below: the two blue boxes on top 
 
 ### Full Program (Advanced)
 
-The advanced project lives in `Project25_Photo_Frame_Music`, with the file names matching the project name. Before uploading, again set **Tools -> PSRAM -> Disabled**.
+The advanced project lives in `Project25_Photo_Frame_Music`, with the file names matching the project name. Before uploading, again set **Tools → PSRAM → Disabled**.
 
 ```cpp
 /*
@@ -1157,7 +1157,7 @@ If step 4 is fine and step 5 has sound but no recognisable melody, it is probabl
 
 1. Power off, plug the TFT screen directly into the TFT screen port at the top right (silkscreen G V 20 21 38 40 41 42) (no jumper wires), insert the TF card into the back slot, and connect the amplifier and speaker per the table above; the speaker connects to the amplifier's SPK terminals.
 2. Put 1-2 16-bit PCM WAV files (`music1.wav`, `music2.wav`...) and 2-3 240x240 images (`p1.jpg`, `p2.jpg`...) in the FAT32 card's root directory.
-3. Open `Project25_Photo_Frame_Music` from the downloaded resource package in the Arduino IDE, set **Tools -> PSRAM -> Disabled**, select the right board and port, and upload.
+3. Open `Project25_Photo_Frame_Music` from the downloaded resource package in the Arduino IDE, set **Tools → PSRAM → Disabled**, select the right board and port, and upload.
 4. Open the serial monitor (115200) and first follow "Step-by-step self-check" to confirm mount, file count, first image, and sound.
 5. Once the screen starts cycling and the speaker loops the music, type `30` and press Enter in the serial port to hear the volume change, and type `n` and press Enter to skip to the next track, noting that the picture is unaffected and keeps changing.
 
@@ -1213,18 +1213,18 @@ MicroPython can do a photo frame and a music player separately, but not both smo
 
 Cause: PSRAM not disabled, the card is not FAT32, or the card is not fully inserted and oxidised contacts cause poor contact.
 
-Fix: set **Tools -> PSRAM -> Disabled** in the Arduino IDE, recompile and upload; reformat the card as FAT32; **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, power up and retry, two or three times usually giving stable detection. Always power off before inserting or removing the card.
+Solution: set **Tools → PSRAM → Disabled** in the Arduino IDE, recompile and upload; reformat the card as FAT32; **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, power up and retry, two or three times usually giving stable detection. Always power off before inserting or removing the card.
 
 **Problem: the picture is fine but there is no sound, there is noise, or `found 0 wav`**
 
 Cause: the speaker is in the headphone jack and the amplifier wiring is misaligned; the WAV is not in the root or is not 16-bit PCM; the card is too slow to feed the audio.
 
-Fix: connect the speaker to the **SPK terminals** (`+ -`), not the headphone jack; check the amplifier VCC on 3V3 (left blue header) and IO15 (BCK), IO16 (WS), IO7 (DATA); re-export a 16-bit PCM WAV with Audacity and put it in the card root with a plain English name; switch the music to 16kHz mono, confirm the mount frequency is 10MHz, and use a genuine Class 10 card.
+Solution: connect the speaker to the **SPK terminals** (`+ -`), not the headphone jack; check the amplifier VCC on 3V3 (left blue header) and IO15 (BCK), IO16 (WS), IO7 (DATA); re-export a 16-bit PCM WAV with Audacity and put it in the card root with a plain English name; switch the music to 16kHz mono, confirm the mount frequency is 10MHz, and use a genuine Class 10 card.
 
 **Problem: the music clicks at the moment the image changes**
 
 Cause: an image that is too large or decodes slowly, so card reading takes longer than the DMA queue's stock.
 
-Fix: scale photos to 240x240 and prefer BMP; change the music to 16kHz mono; confirm `kDmaDesc = 24` and `kDmaFrames = 1024` have not been reduced.
+Solution: scale photos to 240x240 and prefer BMP; change the music to 16kHz mono; confirm `kDmaDesc = 24` and `kDmaFrames = 1024` have not been reduced.
 
 Safety note: always power off before wiring; the screen VCC is 5V from the TFT port silkscreen V, the SD card is powered from inside the board, and the amplifier VCC goes to 3V3 (left blue header); SD cards do not tolerate 5V, so never connect one to a 5V header; start at volume 30 rather than maxing it out at once; power off before inserting or removing the TF card, since hot-plugging can corrupt its data; power off before removing the card after the experiment.

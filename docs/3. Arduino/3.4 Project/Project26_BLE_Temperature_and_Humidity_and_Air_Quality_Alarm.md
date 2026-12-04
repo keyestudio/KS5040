@@ -45,11 +45,11 @@ The DHT11 reading is displayed and also fed to the ENS160 for compensation, and 
 | Order | State | When it occurs | RGB light colour | Buzzer | End of the phone status string |
 |:--:|------|----------------|-----------|--------|----------------|
 | (1) | Disarmed OFF | The phone has sent `OFF` and the alarm is switched off - after that, no matter how hot or how bad the air, nothing happens | **Blue** `(0, 0, 255)` | No sound | `OFF` |
-| (2) | Over-temperature HOT | Armed, and temperature >= `tempLimit` (default 28 °C) | **Red** `(255, 0, 0)` | 2000 Hz continuous | `HOT` |
-| (3) | Bad air AIR | Armed and temperature normal, but AQI >= `AQI_LIMIT` (default 3) | **Orange** `(255, 110, 0)` | 1500 Hz continuous | `AIR` |
+| (2) | Over-temperature HOT | Armed, and temperature ≥ `tempLimit` (default 28 °C) | **Red** `(255, 0, 0)` | 2000 Hz continuous | `HOT` |
+| (3) | Bad air AIR | Armed and temperature normal, but AQI ≥ `AQI_LIMIT` (default 3) | **Orange** `(255, 110, 0)` | 1500 Hz continuous | `AIR` |
 | (4) | Normal ARM | Armed, with both temperature and air in range | **Green** `(0, 255, 0)` | No sound | `ARM` |
 
-The decision asks (1) -> (2) -> (3) in order and **the first one that holds wins**: when disarmed it shows blue even if limits are exceeded; when temperature and air are both out of range it stops at (2) showing red (over-temperature takes priority), never "half red, half orange". The colour is mixed from three PWM channels, red, green, and blue, with `analogWrite()` taking 0-255, so red 255 with green 110 gives orange and all three at once give white, which is why normal only lights green.
+The decision asks (1) → (2) → (3) in order and **the first one that holds wins**: when disarmed it shows blue even if limits are exceeded; when temperature and air are both out of range it stops at (2) showing red (over-temperature takes priority), never "half red, half orange". The colour is mixed from three PWM channels, red, green, and blue, with `analogWrite()` taking 0-255, so red 255 with green 110 gives orange and all three at once give white, which is why normal only lights green.
 
 BLE handles arming, disarming, and changing thresholds, and pushes the same round's state to the phone. The status string `T:26 H:57 AQI:1 ARM` has each field as "label:value": `T:` temperature, `H:` humidity, `AQI:` the air level, and the last field is the state (one to one with the light colour); a BLE notification carries 20 bytes and this line is 19, so TVOC and eCO2 go in a second line `TVOC:49 eCO2:455` (49 ppb and 455 ppm), and both lines together make one complete round of data.
 
@@ -65,11 +65,11 @@ Power off first, insert DHT11, ENS160, the buzzer, and the RGB LED into the brea
 | DHT11 DATA (pin 2) | Top digital area yellow S header (silkscreen IO47, GPIO47) | Single-bus data |
 | DHT11 NC (pin 3) | - | NC pin, leave unconnected |
 | DHT11 GND (pin 4) | Black G header in the top digital area | Ground |
-| IO10 -> 1kΩ resistor -> transistor base | Top digital area yellow S header (silkscreen IO10, GPIO10) | Buzzer PWM control signal, current-limited by the 1kΩ resistor |
-| Transistor base -> 10kΩ resistor -> GND | Black G header in the top digital area | Base pull-down, prevents false triggering |
+| IO10 → 1kΩ resistor → transistor base | Top digital area yellow S header (silkscreen IO10, GPIO10) | Buzzer PWM control signal, current-limited by the 1kΩ resistor |
+| Transistor base → 10kΩ resistor → GND | Black G header in the top digital area | Base pull-down, prevents false triggering |
 | Transistor emitter | Black G header in the top digital area | Ground |
 | Buzzer positive (long leg) | V in the POWER area (5V) | 5V supplies the operating current |
-| Buzzer negative (short leg) -> transistor collector | - | Switched on and off by the transistor |
+| Buzzer negative (short leg) → transistor collector | - | Switched on and off by the transistor |
 | RGB LED longest leg (common cathode) | Black G header in the top digital area | Common negative |
 | RGB LED R pin | Through a 220 ohm resistor to yellow S header (silkscreen IO12, GPIO12) | Red channel |
 | RGB LED G pin | Through a 220 ohm resistor to yellow S header (silkscreen IO13, GPIO13) | Green channel |
@@ -414,8 +414,8 @@ Use **LightBlue** (the same app as project 17): **just search for LightBlue (by 
 
 | Tail number | Property | Function |
 |---|---|---|
-| `6e400003` TX | receive / Notify | The board pushes text out -> watch the state |
-| `6e400002` RX | send / Write | The phone writes text in -> send commands |
+| `6e400003` TX | receive / Notify | The board pushes text out → watch the state |
+| `6e400002` RX | send / Write | The phone writes text in → send commands |
 
 ![Img](../../media/ble_config_02.jpg)
 
@@ -453,11 +453,11 @@ The serial port prints temperature, humidity, AQI, TVOC, and eCO2 every 2 second
 | What you do | RGB light | Buzzer | Phone status string |
 |---|---|---|---|
 | Power up (armed by default) | Dim blue `showColor(0, 0, 80)` first, then **green** after the first round of sampling | No sound | `T:26 H:57 AQI:1 ARM` |
-| Cover the DHT11 and breathe on it until the temperature is 28 degrees or more | Green -> **red**, returning to green once it cools | 2000 Hz continuous | Last field becomes `HOT` |
-| Breathe on the ENS160, or bring an alcohol swab close, until AQI is 3 or more | Green -> **orange**, returning to green after a few seconds | 1500 Hz continuous | Last field becomes `AIR` |
-| Write `OFF` in the app | Any colour -> **blue** | Completely silent | Last field becomes `OFF` |
+| Cover the DHT11 and breathe on it until the temperature is 28 degrees or more | Green → **red**, returning to green once it cools | 2000 Hz continuous | Last field becomes `HOT` |
+| Breathe on the ENS160, or bring an alcohol swab close, until AQI is 3 or more | Green → **orange**, returning to green after a few seconds | 1500 Hz continuous | Last field becomes `AIR` |
+| Write `OFF` in the app | Any colour → **blue** | Completely silent | Last field becomes `OFF` |
 | Write `ON` in the app | Back to green (or straight to red/orange if the environment is bad) | Depends on the current state | Last field restored |
-| Write `T35` in the app (`T:35` also works) | Red -> **green**, alarm cleared | Stops | An `LIM=35` first, then `ARM` |
+| Write `T35` in the app (`T:35` also works) | Red → **green**, alarm cleared | Stops | An `LIM=35` first, then `ARM` |
 
 On the phone there are **two** lines every 2 seconds: first `T:25 H:56 AQI:1 ARM`, immediately followed by `TVOC:56 eCO2:470`.
 
@@ -475,12 +475,12 @@ Demo Result:
 
 Cause: the program is not running, phone Bluetooth is off; or you wrote to TX (read-only) or sent in HEX.
 
-Fix: first check whether the serial port shows `BLE service started` and a temperature line every 2 seconds; if not, reflash. Once connected, write commands to `400002` (any case). After sending, watch the serial port: `Command received: ON` means the board got it, and if that line is missing you wrote to the wrong characteristic or never really connected.
+Solution: first check whether the serial port shows `BLE service started` and a temperature line every 2 seconds; if not, reflash. Once connected, write commands to `400002` (any case). After sending, watch the serial port: `Command received: ON` means the board got it, and if that line is missing you wrote to the wrong characteristic or never really connected.
 
 **Problem: the light colour is wrong and orange and red are hard to tell apart**
 
 Cause: the common-cathode RGB longest leg is not connected to G, or the three colour pins are in the wrong order; orange is red plus green, so too little green looks reddish.
 
-Fix: connect the longest leg to G and test each colour with 3.3V through 220 ohms; if it looks too red, raise green to 160 (`showColor(255, 160, 0)`).
+Solution: connect the longest leg to G and test each colour with 3.3V through 220 ohms; if it looks too red, raise green to 160 (`showColor(255, 160, 0)`).
 
 Safety note: ENS160 VCC goes to 5V (on-board I2C BUS red V); the buzzer is transistor-driven, so do not connect 5V or the buzzer directly to IO10; do not hold it against your ear while it sounds, since 2kHz close up for long periods is uncomfortable.

@@ -25,7 +25,9 @@ Build the Xiaozhi AI voice assistant base and connect 6 LEDs, then control the o
 ## Getting to Know the Components
 
 The **Xiaozhi AI voice assistant** is not a separate module but a whole set of programs running on the board (one Arduino project). It chains four things together: the microphone listens, the screen shows expressions and status, the amplifier speaks, and Wi-Fi carries the audio to the cloud large model.
+
 The **TFT display**, **ICS microphone**, and **I2S amplifier** were each used on their own in projects 14, 15, and 16; this project simply connects them all to one board to form the hardware base of "Xiaozhi".
+
 The **6 LEDs** are split into three colour groups, two each of red, yellow, and blue, each with a 220 ohm current-limiting resistor on 6 spare pins, acting as the peripherals the voice assistant can control.
 
 **F5 through-hole LED (red / yellow / blue)**
@@ -212,12 +214,12 @@ The program for this project is the project in the code package, and **it just n
 ### Preparation
 
 1. Install **Arduino IDE 2.x** and **ESP32 board support package 3.2.0** per the [Arduino IDE Tutorial](<../3.2 Arduino_IDE_Tutorial.md>) (the Xiaozhi library is precompiled and tends to fail linking across major versions).
-2. Import two libraries from the course resource package: in the IDE use Sketch -> Include Library -> Add .ZIP Library and select `AI_Chatbot.zip` and `lvgl_slim.zip`, then restart the IDE. Both libraries are in the package, so there is no need to fetch them from the library manager.
-3. Connect the board with the USB cable and note the serial port that appears under Tools -> Port (for example `COM20`).
+2. Import two libraries from the course resource package: in the IDE use Sketch → Include Library → Add .ZIP Library and select `AI_Chatbot.zip` and `lvgl_slim.zip`, then restart the IDE. Both libraries are in the package, so there is no need to fetch them from the library manager.
+3. Connect the board with the USB cable and note the serial port that appears under Tools → Port (for example `COM20`).
 
 ### Step 1: Open the Project's .ino
 
-Double-click `Project29_Xiaozhi_AI_Voice_Light_Control.ino` (or choose it with File -> Open in the IDE) to open the project.
+Double-click `Project29_Xiaozhi_AI_Voice_Light_Control.ino` (or choose it with File → Open in the IDE) to open the project.
 
 ![Img](../../media/xiaozhi_step1_open_project_ino_project29.png)
 
@@ -225,7 +227,7 @@ Double-click `Project29_Xiaozhi_AI_Voice_Light_Control.ino` (or choose it with F
 
 ### Step 2: Set the Tools Menu Options
 
-First select `ESP32S3 Dev Module` under Tools -> Board -> esp32 (red boxes 1 to 4 in the screenshot):
+First select `ESP32S3 Dev Module` under Tools → Board → esp32:
 
 ![Img](../../media/xiaozhi_step2_select_esp32s3_dev_module.png)
 
@@ -255,7 +257,7 @@ Leave the other items in the figure at their defaults: `USB CDC On Boot: Disable
 
 ### Step 3: Compile and Upload
 
-Confirm that Tools -> Port has the serial port corresponding to the board: if the dropdown only shows `COM1` or an unknown device, click "Select other board and port...", choose `COM20 Serial Port (USB)` in the dialog (your actual port number will differ), and confirm.
+Confirm that Tools → Port has the serial port corresponding to the board: if the dropdown only shows `COM1` or an unknown device, click "Select other board and port...", choose `COM20 Serial Port (USB)` in the dialog (your actual port number will differ), and confirm.
 
 ![Img](../../media/xiaozhi_step4_open_board_port_selector.png)
 
@@ -331,24 +333,24 @@ Serial Output:
 
 Cause: the Tools menu options in step 2 were not set per the tutorial - the board is not `ESP32S3 Dev Module`, or Flash Size is still `4MB`, Partition Scheme still `default`, PSRAM still `Disabled`, and the Xiaozhi project fails to compile or upload.
 
-Fix: go back to "Step 2: set the Tools menu options" and check each item: Tools -> Board -> esp32 and select `ESP32S3 Dev Module`; Flash Size `16MB (128Mb)`; Partition Scheme `Custom`; PSRAM `OPI PSRAM`; Erase All Flash Before Sketch Upload `Enabled` for the first Xiaozhi flash or when returning to Xiaozhi from another program, `Disabled` for a re-upload after a code change or switching between 29 and project 32. Click upload again after the changes; if it still errors, close the Arduino IDE, reopen the project, and upload once more, and paste the lines containing `error:` from the output at the bottom.
+Solution: go back to "Step 2: set the Tools menu options" and check each item: Tools → Board → esp32 and select `ESP32S3 Dev Module`; Flash Size `16MB (128Mb)`; Partition Scheme `Custom`; PSRAM `OPI PSRAM`; Erase All Flash Before Sketch Upload `Enabled` for the first Xiaozhi flash or when returning to Xiaozhi from another program, `Disabled` for a re-upload after a code change or switching between 29 and project 32. Click upload again after the changes; if it still errors, close the Arduino IDE, reopen the project, and upload once more, and paste the lines containing `error:` from the output at the bottom.
 
 **Problem: the screen stays black with only the on-board LED lit**
 
 Cause: the TFT screen is not aligned and fully seated in the TFT port, or the BL / SPI pins are not connected.
 
-Fix: first measure whether the TFT port silkscreen V has 5V (the TFT port provides it); then check whether BL is aligned with IO42 - with BL left unconnected the screen has a picture but is not lit at all, which is easily mistaken for not starting up.
+Solution: first measure whether the TFT port silkscreen V has 5V (the TFT port provides it); then check whether BL is aligned with IO42 - with BL left unconnected the screen has a picture but is not lit at all, which is easily mistaken for not starting up.
 
 **Problem: the screen shows an expression but it ignores you when you speak**
 
 Cause: the microphone's I2S wires are in the wrong order, or it has not entered listening.
 
-Fix: the microphone is IO5 (SCK), IO4 (WS), IO6 (DIN), and all three must be in place; swapping SCK and WS gives no sound at all. Also confirm you press BOOT and wait for Listening at the top of the screen before speaking, and that no button is needed after speaking.
+Solution: the microphone is IO5 (SCK), IO4 (WS), IO6 (DIN), and all three must be in place; swapping SCK and WS gives no sound at all. Also confirm you press BOOT and wait for Listening at the top of the screen before speaking, and that no button is needed after speaking.
 
 **Problem: a voice command is given but the LEDs do not light**
 
 Cause: LED polarity is reversed, or a missing resistor holds the pin down.
 
-Fix: the LED long leg must face the board pin side (through the resistor) and the short leg to GND; test the 6 LEDs one at a time, starting with "turn on only the leftmost one" to verify index 0.
+Solution: the LED long leg must face the board pin side (through the resistor) and the short leg to GND; test the 6 LEDs one at a time, starting with "turn on only the leftmost one" to verify index 0.
 
 Safety note: LEDs must always have a current-limiting resistor, since connecting one straight to 3.3V destroys it instantly; do not turn the speaker volume all the way up, both to protect your hearing and to protect the amplifier.

@@ -198,13 +198,13 @@ Serial Output:
 
 Cause: wrong serial baud rate, or the module VCC and GND are not connected properly.
 
-Fix: confirm the baud rate is 115200 and check whether the module power and ground are reversed.
+Solution: confirm the baud rate is 115200 and check whether the module power and ground are reversed.
 
 **Problem: the value never changes, or stays at 0**
 
 Cause: the SCK, WS, and DIN signal wires are wrong, or one is not seated.
 
-Fix: check that SCK goes to IO5, WS to IO4, and DIN to IO6, and reseat the jumper wires.
+Solution: check that SCK goes to IO5, WS to IO4, and DIN to IO6, and reseat the jumper wires.
 
 **Problem: values fluctuate greatly but not due to sound**
 

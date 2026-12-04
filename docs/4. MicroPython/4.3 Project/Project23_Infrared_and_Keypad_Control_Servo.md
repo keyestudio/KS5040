@@ -377,18 +377,18 @@ Demo Result:
 
 Cause: this is by design - the number keys only enter, they do not execute.
 
-Fix: after entering the angle, press `#` to confirm; `*` clears for re-entry.
+Solution: after entering the angle, press `#` to confirm; `*` clears for re-entry.
 
 **Problem: the servo jumps to 0 degrees as soon as `#` is pressed**
 
 Cause: no digits were entered before `#`, so the input area is still 0.
 
-Fix: press digits first and then `#`; the order is "digits, then confirm".
+Solution: press digits first and then `#`; the order is "digits, then confirm".
 
 **Problem: the angle after `#` differs from what was entered**
 
 Cause: the angle is limited to 0-180, so entering 200 only turns to 180.
 
-Fix: decide the target angle beforehand; this servo's travel is only 180 degrees.
+Solution: decide the target angle beforehand; this servo's travel is only 180 degrees.
 
 Safety note: do not block the servo with your hand while it turns, to avoid pinching your fingers; the board's GPIOs tolerate only 3.3V, so 5V may only go to the red V power pins and never to signal pins; always power off before wiring.

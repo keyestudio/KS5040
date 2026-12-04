@@ -171,18 +171,18 @@ Serial Output:
 
 Cause: pins are reversed or contact is poor, so the scan sees no signal.
 
-Fix: power off and recheck where each wire is connected, and use a multimeter to confirm continuity.
+Solution: power off and recheck where each wire is connected, and use a multimeter to confirm continuity.
 
 **Problem: the same key keeps printing**
 
 Cause: the contact does not fully reset after release, or the delay is too short.
 
-Fix: increase the delay after release, or press gently so the key springs back fully.
+Solution: increase the delay after release, or press gently so the key springs back fully.
 
 **Problem: the output is confused when several keys are pressed at once**
 
 Cause: row-column scanning does not handle simultaneous presses.
 
-Fix: test one key at a time; complex multi-key features are left for later projects.
+Solution: test one key at a time; complex multi-key features are left for later projects.
 
 Safety note: always power off while wiring to prevent a short from damaging the board; all pins are 3.3V level, so do not connect 5V; do not bend the keypad pins sharply or the internal traces may break.

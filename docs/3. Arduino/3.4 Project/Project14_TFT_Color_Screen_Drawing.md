@@ -230,18 +230,18 @@ Demo Result:
 
 Cause: the TFT connector is not pushed all the way in, G / V are reversed, or the library is configured with the wrong pins.
 
-Fix: power off and check whether the TFT screen is aligned with the TFT port silkscreen (G to G, V to V, BL on IO42), then confirm the pin numbers in the code match the real pins.
+Solution: power off and check whether the TFT screen is aligned with the TFT port silkscreen (G to G, V to V, BL on IO42), then confirm the pin numbers in the code match the real pins.
 
 **Problem: the picture is garbled or the colours are wrong**
 
 Cause: the 6 SPI signal pins of the TFT port are not fully seated, or the initialisation order is wrong.
 
-Fix: recheck whether CS, DC, CLK, and MOSI are aligned, and upload the code again.
+Solution: recheck whether CS, DC, CLK, and MOSI are aligned, and upload the code again.
 
 **Problem: the screen lights up but shows no content**
 
 Cause: the RST reset pin is not aligned, or the library version does not match.
 
-Fix: confirm RST is aligned with IO38 (GPIO38), then try restarting the board.
+Solution: confirm RST is aligned with IO38 (GPIO38), then try restarting the board.
 
 Safety note: while handling the TFT module, do not let metal wires touch other pins on the board and cause an accidental short.

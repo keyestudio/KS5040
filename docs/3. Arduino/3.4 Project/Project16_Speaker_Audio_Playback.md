@@ -142,7 +142,7 @@ This program is like giving the speaker a tireless drummer, pouring a 1kHz squar
 
 *   `I2S_BCK 15`: the bit clock, one bit of data per beat, connected to the module's BCK.
 *   `I2S_WS 16`: the word select, marking whether the current sample is left or right, connected to the module's WS (also called LRCK).
-*   `I2S_DATA 7`: the data line, sending samples out one bit at a time, connected to the module's DOUT (data input pin).
+*   `I2S_DATA 7`: the data line, sending samples out one bit at a time, connected to the module's DOUT.
 
 **2. Configuring the I2S transmit channel (setup function)**
 
@@ -234,12 +234,12 @@ Cause: the code side is fine (data really is reaching the DMA, since the serial 
 
 Cause: I2S initialisation failed, or the serial baud rate is wrong.
 
-Fix: confirm the serial monitor is set to 115200; power-cycle the board and upload again - a non-zero error code is returned when `I2S_NUM_0` is already taken.
+Solution: confirm the serial monitor is set to 115200; power-cycle the board and upload again - a non-zero error code is returned when `I2S_NUM_0` is already taken.
 
 **Problem: the sound is intermittent or very noisy**
 
 Cause: an unstable supply, or poor jumper wire contact.
 
-Fix: use shorter jumper wires, and make sure the module VCC contacts well and the board is properly powered.
+Solution: use shorter jumper wires, and make sure the module VCC contacts well and the board is properly powered.
 
 Safety note: do not turn the speaker up too loud, to protect your hearing; do not touch exposed pins while the module is powered, to prevent ESD damage.

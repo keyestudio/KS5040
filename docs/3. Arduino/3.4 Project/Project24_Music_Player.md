@@ -4,7 +4,7 @@
 
 Put a few WAV files on a FAT32 SD card and they play one after another automatically at power-up, with volume and track skipping adjustable over serial in real time. In this project we use the ESP32S3 Pro board, its on-board TF card slot, an I2S amplifier, and a speaker to build a small speaker box that needs no network.
 
-The recording and playback experiment has just been done, with the focus on microphone capture; this project only plays back, taking the chain of "read PCM from a file -> send to I2S -> make sound" through on its own. The speaker experiment already made a speaker sound, and the difference here is that the audio is no longer a square wave computed by the program but real music read from the SD card.
+The recording and playback experiment has just been done, with the focus on microphone capture; this project only plays back, taking the chain of "read PCM from a file → send to I2S → make sound" through on its own. The speaker experiment already made a speaker sound, and the difference here is that the audio is no longer a square wave computed by the program but real music read from the SD card.
 
 > <span style="color: rgb(255, 76, 65);">**Import the library this project needs**: this project uses `SD.zip` from the [3.1 Resources Download](<../3.1 Resource_Download.md>) page. (If you are not sure how to import a library, see [Arduino IDE Tutorial](<../3.2 Arduino_IDE_Tutorial.md>))</span>
 
@@ -81,7 +81,7 @@ The two channels are completely independent: reading the card uses SPI and makin
 
 ### Layer Two: A Song Does Not Go into Memory, It Is Read and Played as It Goes
 
-A 3-minute song at 44.1kHz/16-bit/stereo is about 30MB, which the ESP32-S3 cannot hold. The program loops with a very small buffer: read 4KB -> scale the volume -> expand mono to stereo -> push into the I2S DMA -> read the next block.
+A 3-minute song at 44.1kHz/16-bit/stereo is about 30MB, which the ESP32-S3 cannot hold. The program loops with a very small buffer: read 4KB → scale the volume → expand mono to stereo → push into the I2S DMA → read the next block.
 
 DMA is a hardware buffer, 16 segments x 512 frames, about 32KB, which at 44.1kHz buffers roughly 8192/44100 = 186ms of audio (the lower the sample rate the longer, for example about 512ms at 16kHz). It feeds the amplifier on its own sample clock, and the CPU only has to keep the supply from running dry. Note that this is a different quantity from "each 4KB read (2048 frames) is about 46ms" - do not confuse the two.
 
@@ -581,18 +581,18 @@ Serial Output:
 
 Cause: PSRAM not disabled (35/36/37 taken), the card is not FAT32, it is not pushed all the way in, or the contacts are oxidised or dusty.
 
-Fix: set **Tools -> PSRAM -> Disabled** in the Arduino IDE, then recompile and upload; reformat the card as FAT32; **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, and power up to retry; inserting and removing two or three times usually gets stable detection. Always power off before inserting or removing the card.
+Solution: set **Tools -> PSRAM -> Disabled** in the Arduino IDE, then recompile and upload; reformat the card as FAT32; **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, and power up to retry; inserting and removing two or three times usually gets stable detection. Always power off before inserting or removing the card.
 
 **Problem: the card mounts, but `found 0 wav`**
 
 Cause: the files are not in the root directory, the extension is not `.wav`, or the file names contain non-English characters.
 
-Fix: put all music in the outermost level of the card, not in a folder; confirm on a computer that the files really are WAV; rename them to plain English letters and digits.
+Solution: put all music in the outermost level of the card, not in a folder; confirm on a computer that the files really are WAV; rename them to plain English letters and digits.
 
 **Problem: no sound at all, or nothing but hiss and stuttering**
 
 Cause: the amplifier's three wires are wrong or there is no common ground; the WAV is not 16-bit; the card is too slow to supply 176KB/s.
 
-Fix: check IO15 / IO16 / IO7 and GND; re-export as 16-bit PCM with Audacity; check whether `SD read` over serial is below 200KB/s, and if so switch to 16kHz mono.
+Solution: check IO15 / IO16 / IO7 and GND; re-export as 16-bit PCM with Audacity; check whether `SD read` over serial is below 200KB/s, and if so switch to 16kHz mono.
 
 Safety note: always power off before wiring; amplifier module VCC goes to 3.3V (3V3 on the left blue header); start at volume 30 rather than maxing it out immediately; power off before inserting or removing the TF card or the speaker wires.

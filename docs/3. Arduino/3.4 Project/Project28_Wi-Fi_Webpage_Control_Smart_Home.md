@@ -312,7 +312,7 @@ const char* password = "YOUR_WIFI_PASSWORD";
 
 ## Expected Results
 
-> The web interface is **all in English** (the project document explains in Chinese; the two do not conflict): the title is `ESP32 Smart Home`; the four cards are `Temp` / `Humidity` / `Motion` / `Light`; the status line is `LED: ON/OFF (Auto/Manual)`; the three buttons are `ON` / `OFF` / `AUTO`; motion shows `Detected` / `Clear`.
+> The title is `ESP32 Smart Home`; the four cards are `Temp` / `Humidity` / `Motion` / `Light`; the status line is `LED: ON/OFF (Auto/Manual)`; the three buttons are `ON` / `OFF` / `AUTO`; motion shows `Detected` / `Clear`.
 
 *   **Watch the serial port**: it prints the board's IP address, then `WiFi connected! IP: ...` and `Web server ready. Open: http://...`.
 *   **The first 30-60 seconds after power-up**: the PIR is still warming up, so the Motion card keeps showing `Detected` and in AUTO mode the light stays on; do not rush to conclude the sensor is broken, wait for warm-up to finish.
@@ -337,18 +337,18 @@ Serial Output:
 
 Cause: a wrong name or password, or the router only has 5GHz enabled.
 
-Fix: check `ssid` / `password`, confirm the router has the 2.4GHz band on, and retry near the router.
+Solution: check `ssid` / `password`, confirm the router has the 2.4GHz band on, and retry near the router.
 
 **Problem: the phone cannot open the IP**
 
 Cause: the phone and the board are on different networks, or the IP was copied wrong.
 
-Fix: connect the phone to the same router and read the IP printed by the serial port again.
+Solution: connect the phone to the same router and read the IP printed by the serial port again.
 
 **Problem: tapping the buttons does nothing**
 
 Cause: `server.handleClient()` is missing from `loop()`, or the page was not refreshed.
 
-Fix: add that call and upload again, then refresh the page and tap again.
+Solution: add that call and upload again, then refresh the page and tap again.
 
 Safety note: DHT11 goes to 3.3V and PIR to 5V, so power off before plugging or unplugging; the DHT11 pin order must not be reversed; the photoresistor and the 10kΩ must be in the same vertical column.

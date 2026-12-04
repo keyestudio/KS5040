@@ -21,7 +21,9 @@ Connect an HC-SR04 to the Xiaozhi AI and just ask "how far ahead is it" to measu
 ## Getting to Know the Components
 
 The **HC-SR04 ultrasonic module** has four pins: VCC, Trig, Echo, and GND, and the two silver cylinders on the front are the ultrasonic transducers - one transmits (the T end) and one receives (the R end).
+
 It has the transmit driver and receive amplifier built in, exposing only the "trigger" and "echo" signal lines, which makes it as simple to use as a switch: give Trig a 10 microsecond high level and it sends eight 40kHz pulses itself, then waits for the echo.
+
 **Key specifications**: VCC is **5V** (it works from 4.5-5.5V, and at 3.3V it cannot measure distance), and with insufficient power the echo is very weak and readings come and go; Trig/Echo are 3.3V signal pins, so do not connect 5V - Trig counts anything above 2V as high, so 3.3V drives it fine.
 
 **HC-SR04 Ultrasonic Module (MD0487)**
@@ -45,7 +47,7 @@ The principle is echolocation, the same method bats use:
 1. Trig receives a high level of at least 10 µs, and the module emits eight 40kHz ultrasonic pulses.
 2. The sound travels through the air and reflects off an obstacle.
 3. The Echo pin stays **high** from the moment of transmission to the moment of reception, and the width of that high level is how far the sound travelled round trip.
-4. The speed of sound is about 340m/s = 0.034cm/us. Distance = high level duration (us) x 0.034 / 2.
+4. The speed of sound is about 340m/s = 0.034cm/us. Distance = high level duration (us) × 0.034 / 2.
 
 The division by 2 is because the sound makes both the outbound and return trip. So a 1000 µs high level corresponds to about 17cm.
 
@@ -175,7 +177,7 @@ In this project, Trig/Echo on IO12 and IO13 are hard-coded in `main.cpp`, so the
 
 ### Step 1: Open the Project's .ino
 
-Double-click `Project31_Xiaozhi_Voice_Ultrasonic_Distance_Measurement.ino` (or choose it with File -> Open in the IDE) to open the project.
+Double-click `Project31_Xiaozhi_Voice_Ultrasonic_Distance_Measurement.ino` (or choose it with File → Open in the IDE) to open the project.
 
 ![Img](../../media/xiaozhi_step1_open_project_ino_project31.png)
 
@@ -184,7 +186,7 @@ Double-click `Project31_Xiaozhi_Voice_Ultrasonic_Distance_Measurement.ino` (or c
 
 ### Step 2: Set the Tools Menu Options
 
-First select `ESP32S3 Dev Module` under Tools -> Board -> esp32, then set the four items marked 1-4 with red boxes in the screenshot:
+First select `ESP32S3 Dev Module` under Tools → Board → esp32, then set the four items marked 1-4 with red boxes in the screenshot:
 
 | Project | Value |
 |---|---|
@@ -206,7 +208,7 @@ Leave the other items in the figure at their defaults: `USB CDC On Boot: Disable
 
 ### Step 3: Compile and Upload
 
-Confirm that Tools -> Port has the serial port corresponding to the board selected, then click the two buttons at the top left of the toolbar: **1 verify/compile (tick)** and **2 upload (arrow)**. In daily use just click **2 (upload)** and the IDE compiles and downloads automatically; the first compile takes about 2-4 minutes, and `Hard resetting via RTS pin...` at the bottom means success. Finally press **RST** on the board, and the screen lights up into the Xiaozhi interface.
+Confirm that Tools → Port has the serial port corresponding to the board selected, then click the two buttons at the top left of the toolbar: **1 verify/compile (tick)** and **2 upload (arrow)**. In daily use just click **2 (upload)** and the IDE compiles and downloads automatically; the first compile takes about 2-4 minutes, and `Hard resetting via RTS pin...` at the bottom means success. Finally press **RST** on the board, and the screen lights up into the Xiaozhi interface.
 
 ![Img](../../media/xiaozhi_step6_verify_and_upload.png)
 
@@ -273,24 +275,24 @@ Serial Output:
 
 Cause: the Tools menu options in step 2 were not set per the tutorial - the board is not `ESP32S3 Dev Module`, or Flash Size is still `4MB`, Partition Scheme still `default`, PSRAM still `Disabled`, and the Xiaozhi project fails to compile or upload.
 
-Fix: go back to "Step 2: set the Tools menu options" and check each item: Tools -> Board -> esp32 and select `ESP32S3 Dev Module`; Flash Size `16MB (128Mb)`; Partition Scheme `Custom`; PSRAM `OPI PSRAM`; Erase All Flash Before Sketch Upload `Enabled` for the first Xiaozhi flash or when returning to Xiaozhi from another program, `Disabled` for a re-upload after a code change or switching between 29 and project 32. Click upload again after the changes; if it still errors, close the Arduino IDE, reopen the project, and upload once more, and paste the lines containing `error:` from the output at the bottom.
+Solution: go back to "Step 2: set the Tools menu options" and check each item: Tools → Board → esp32 and select `ESP32S3 Dev Module`; Flash Size `16MB (128Mb)`; Partition Scheme `Custom`; PSRAM `OPI PSRAM`; Erase All Flash Before Sketch Upload `Enabled` for the first Xiaozhi flash or when returning to Xiaozhi from another program, `Disabled` for a re-upload after a code change or switching between 29 and project 32. Click upload again after the changes; if it still errors, close the Arduino IDE, reopen the project, and upload once more, and paste the lines containing `error:` from the output at the bottom.
 
 **Problem: it always answers "cannot measure", whatever obstacle you put in front**
 
 Cause: the Trig/Echo wires are swapped, or Echo is not in IO13, or a jumper wire is not pushed in.
 
-Fix: check Trig to IO12 and Echo to IO13 against the wiring table, unplug and replug them once; measure IO13 with a multimeter - near 0V at rest, jumping to a 3.3V high level during a measurement (Trig/Echo are 3.3V signal pins, so do not connect 5V).
+Solution: check Trig to IO12 and Echo to IO13 against the wiring table, unplug and replug them once; measure IO13 with a multimeter - near 0V at rest, jumping to a 3.3V high level during a measurement (Trig/Echo are 3.3V signal pins, so do not connect 5V).
 
 **Problem: readings jump around, or occasionally stick at one or two fixed values**
 
 Cause: poor contact on Echo or GND, or an unstable module supply.
 
-Fix: power off and replug all four jumper wires, confirm VCC is on the **5V** header; replace a jumper wire that is too loose.
+Solution: power off and replug all four jumper wires, confirm VCC is on the **5V** header; replace a jumper wire that is too loose.
 
 **Problem: VCC is on 3.3V and it occasionally measures but is extremely unstable**
 
 Cause: the HC-SR04 needs a 5V supply.
 
-Fix: VCC must go to the board's **5V** header. At 3.3V the transmit power is insufficient and the echo is very weak, showing up as intermittent readings.
+Solution: VCC must go to the board's **5V** header. At 3.3V the transmit power is insufficient and the echo is very weak, showing up as intermittent readings.
 
 **Safety note**: power off before wiring, and never reverse the HC-SR04's VCC and GND, as reversing them destroys the module immediately; with Echo connected straight to IO13 the wire must be firmly seated and **never plugged or unplugged while powered**; if a more power-hungry 5V module is used later, a divider on the signal line is still recommended; ultrasound is harmless to human ears, but do not transmit close to the ear for long periods.

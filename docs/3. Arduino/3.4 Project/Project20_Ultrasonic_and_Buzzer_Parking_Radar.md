@@ -2,7 +2,7 @@
 
 ## Overview
 
-Measure distance with an HC-SR04 and control a buzzer in stages by distance: it starts alarming within 30 centimetres, gets more urgent as you approach, and turns into a continuous tone within 5 centimetres.
+Measure distance with an HC-SR04 and control a buzzer in stages by distance: it starts alarming within 30 cm, gets more urgent as you approach, and turns into a continuous tone within 5 cm.
 
 ## Required Components
 
@@ -51,9 +51,9 @@ A passive buzzer is a component that makes sound and needs a signal at a given f
 
 The ultrasonic module sends a burst of ultrasound from Trig, an object reflects it and Echo catches it, and the board works out the distance from the round-trip time.
 
-The alarm rule has three stages: **silent at 30 centimetres and above** (the code tests strictly `< 30`, so exactly 30 is silent too); between **5 and 30 centimetres (30 excluded)** each beep is followed by a pause that shortens linearly with distance - at about 30 centimetres (say 29) the pause is about 386 milliseconds (roughly twice a second), and at 10 centimetres only 128 milliseconds (about 5.6 times a second), more urgent the closer it gets; **within 5 centimetres** the pause disappears and it sounds continuously, the final warning that a collision is imminent.
+The alarm rule has three stages: **silent at 30 cm and above** (the code tests strictly `< 30`, so exactly 30 is silent too); within **5~30 cm (30 excluded)** each beep is followed by a pause that shortens linearly with distance - at about 30 cm (say 29) the pause is about 386 milliseconds (roughly twice a second), and at 10 cm only 128 milliseconds (about 5.6 times a second), more urgent the closer it gets; **within 5 cm** the pause disappears and it sounds continuously, the final warning that a collision is imminent.
 
-"How long to pause" uses `map()` to convert 5-30 centimetres linearly into 60-400 milliseconds: one function replaces a string of `if`s, and changing the alarm distances means changing four numbers. The program cycles "beep -> pause -> measure again", so the closer it is, the shorter the cycle and the faster the distance refresh.
+"How long to pause" uses `map()` to convert 5-30 cm linearly into 60-400 milliseconds: one function replaces a string of `if`s, and changing the alarm distances means changing four numbers. The program cycles "beep -> pause -> measure again", so the closer it is, the shorter the cycle and the faster the distance refresh.
 
 ![Img](../../media/diagram_20_radar.png)
 
@@ -69,10 +69,10 @@ Connect the pins as in the table below:
 | Ultrasonic Trig | Yellow S header in the top digital area (silkscreen IO12, GPIO12) | Sends the ultrasonic signal |
 | Ultrasonic Echo | Yellow S header in the top digital area (silkscreen IO13, GPIO13) | Receives the echo signal |
 | Transistor base (through a 1kΩ resistor) | Top digital area yellow S header (silkscreen IO11, GPIO11) | PWM control signal, current-limited by the 1kΩ resistor |
-| Transistor base -> 10kΩ resistor -> GND | Black G header in the top digital area | Base pull-down, prevents false triggering |
+| Transistor base → 10kΩ resistor → GND | Black G header in the top digital area | Base pull-down, prevents false triggering |
 | Transistor emitter | Black G header in the top digital area | Ground |
 | Buzzer red wire | V in the POWER area (5V) | 5V supplies the operating current |
-| Buzzer blue wire -> transistor collector | - | Switched on and off by the transistor |
+| Buzzer blue wire → transistor collector | - | Switched on and off by the transistor |
 
 Note that the ultrasonic sensor's four pins must not be reversed, the buzzer red wire goes to 5V and the blue wire to the transistor, and the transistor's three legs must not be reversed. After wiring, check once more against the table before powering up.
 
@@ -80,7 +80,7 @@ Note that the ultrasonic sensor's four pins must not be reversed, the buzzer red
 
 ## Example Code
 
-This code makes the board measure distance continuously and control the buzzer in three stages by distance: silent at 30 centimetres and above, more urgent between 5 and 30 centimetres (30 excluded), and continuous within 5 centimetres.
+This code makes the board measure distance continuously and control the buzzer in three stages by distance: silent at 30 cm and above, more urgent when getting closer to within 5~30 cm (30 excluded), and continuous at shorter than 5 cm.
 
 ```cpp
 /*
@@ -165,7 +165,7 @@ const int buzzerPin = 11;
 
 *   `digitalWrite(trigPin, HIGH)` with `delayMicroseconds(10)`: gives Trig a **10 microsecond** high "call" and then pulls it low, with `delayMicroseconds(2)` before it holding the low level steady.
 *   `pulseIn(echoPin, HIGH)`: counts the microseconds `duration` that Echo stays high, which records the **round-trip time** of the sound.
-*   `duration * 0.034 / 2`: this is the heart of the project! The speed of sound is about **340 metres per second**, that is **0.034 centimetres per microsecond**; multiply by the round-trip time and divide by **2** to get one-way centimetres.
+*   `duration * 0.034 / 2`: this is the heart of the project! The speed of sound is about **340 metres per second**, that is **0.034 cm per microsecond**; multiply by the round-trip time and divide by **2** to get one-way cm.
 
 The ultrasonic ranging experiment writes `time_us / 58`, which is mathematically equivalent: 0.034 / 2 = 0.017, and 1 / 0.017 is about 58.8.
 
@@ -188,8 +188,8 @@ The ultrasonic ranging experiment writes `time_us / 58`, which is mathematically
   }
 ```
 
-*   The outer `distance > 0 && distance < 30`: **30 centimetres or more, or an invalid reading**, takes the `else` branch and stays silent, with `distance > 0` specifically filtering out the 0 that `pulseIn` returns on timeout.
-*   The inner `distance <= 5`: **within 5 centimetres** it only calls `tone()` and never `noTone()`, so the sound is unbroken - the last long tone of a parking radar.
+*   The outer `distance > 0 && distance < 30`: **30 cm or more, or an invalid reading**, takes the `else` branch and stays silent, with `distance > 0` specifically filtering out the 0 that `pulseIn` returns on timeout.
+*   The inner `distance <= 5`: **within 5 cm** it only calls `tone()` and never `noTone()`, so the sound is unbroken - the last long tone of a parking radar.
 *   The middle stage is the "more urgent up close" one: `tone()` for **50 milliseconds**, `noTone()` to switch off, then `delay()` for a pause; how long that pause is comes from `map()` by distance, so **the closer it is the shorter the pause and the more urgent it sounds**.
 *   The sounding time is fixed at 50 milliseconds and only the pause changes, so the whole rhythm is set by distance and never varies on its own.
 
@@ -200,22 +200,22 @@ The ultrasonic ranging experiment writes `time_us / 58`, which is mathematically
 ```
 
 *   `map(value, fromLow, fromHigh, toLow, toHigh)` is Arduino's built-in **linear mapping** function, so you need not write the proportion yourself.
-*   Here it means: distance **5 centimetres -> 60 millisecond pause**, distance **about 30 centimetres (say 29) -> about 386 millisecond pause**, blending proportionally in between, for example about 264 milliseconds at 20 centimetres and about 128 milliseconds at 10.
-*   So the whole cycle is 50 milliseconds of sound plus the pause, shrinking from about **436 milliseconds per beep** near 30 centimetres to **123 milliseconds** at 6 centimetres - nearly a 4 times difference, so the ear can tell the distance at once.
-*   `map()` **does not clamp**, and values outside 5-30 keep extrapolating (30 centimetres would compute to more than 400), so the outer `distance < 30` test must catch it first.
+*   Here it means: distance **5 cm -> 60 millisecond pause**, distance **about 30 cm (say 29) -> about 386 millisecond pause**, blending proportionally in between, for example about 264 milliseconds at 20 cm and about 128 milliseconds at 10.
+*   So the whole cycle is 50 milliseconds of sound plus the pause, shrinking from about **436 milliseconds per beep** near 30 cm to **123 milliseconds** at 6 cm - nearly a 4 times difference, so the ear can tell the distance at once.
+*   `map()` **does not clamp**, and values outside 5-30 keep extrapolating (30 cm would compute to more than 400), so the outer `distance < 30` test must catch it first.
 
 ## Experiment Steps
 
 1. Per the wiring table, connect the ultrasonic sensor and buzzer to the top digital area of the board.
 2. Connect the ESP32S3 Pro board to the computer with the USB cable, open the Arduino IDE, and select the right board and port.
 3. Copy the whole example program in and click the upload button.
-4. After uploading, hold a book or your palm at **about 30 centimetres (say 29), then 20, then 10 centimetres**, listen to how the beeping speeds up, and note roughly how many beeps per second you hear.
-5. Move closer to **within 5 centimetres** and confirm the sound becomes a continuous tone.
-6. Move the object slowly away and confirm the buzzer stops once it reaches 30 centimetres or more.
+4. After uploading, hold a book or your palm at **about 30 cm (say 29), then 20, then 10 cm**, listen to how the beeping speeds up, and note roughly how many beeps per second you hear.
+5. Move closer to **within 5 cm** and confirm the sound becomes a continuous tone.
+6. Move the object slowly away and confirm the buzzer stops once it reaches 30 cm or more.
 
 ## Expected Results
 
-After uploading, at about 30 centimetres (say 29) it beeps roughly twice a second, at 20 centimetres about three times, and at 10 centimetres about 5-6 times, more urgent the closer you get; within 5 centimetres the sound stops breaking and becomes one long tone. Move the object back to 30 centimetres or more and the buzzer falls silent at once. The whole process feels like the "slow, fast, continuous" three-stage warning of a real parking radar.
+After uploading, at about 30 cm (say 29) it beeps roughly twice a second, at 20 cm about three times, and at 10 cm about 5-6 times, more urgent the closer you get; within 5 cm the sound stops breaking and becomes one long tone. Move the object back to 30 cm or more and the buzzer falls silent at once. The whole process feels like the "slow, fast, continuous" three-stage warning of a real parking radar.
 
 Demo Result:
 
@@ -225,18 +225,18 @@ Demo Result:
 
 **Problem: the buzzer never sounds**
 
-Cause: wrong pins, a distance that stays at 30 centimetres or more, or Echo not connected - `pulseIn` times out and returns 0, `distance=0` is filtered out by `distance > 0`, and the else branch stays silent
+Cause: wrong pins, a distance that stays at 30 cm or more, or Echo not connected - `pulseIn` times out and returns 0, `distance=0` is filtered out by `distance > 0`, and the else branch stays silent
 
-Fix: check whether IO11 is connected correctly and bring your hand close to the sensor to test; first check whether the Echo jumper wire on IO13 is seated (with Echo disconnected it stays silent rather than sounding continuously)
+Solution: check whether IO11 is connected correctly and bring your hand close to the sensor to test; first check whether the Echo jumper wire on IO13 is seated (with Echo disconnected it stays silent rather than sounding continuously)
 
 **Problem: the buzzer sounds continuously and will not stop**
 
-Cause: the object is within 5 centimetres, so the program is in the continuous stage
+Cause: the object is within 5 cm, so the program is in the continuous stage
 
-Fix: move the object back to around 20 centimetres and confirm it leaves the continuous stage; if it still will not stop when moved away, check the wiring and whether the program was rewritten correctly
+Solution: move the object back to around 20 cm and confirm it leaves the continuous stage; if it still will not stop when moved away, check the wiring and whether the program was rewritten correctly
 
 **Problem: the distance reading is inaccurate or jumps wildly**
 
 Cause: interference in front of the ultrasonic sensor, or loose wiring
 
-Fix: clear obstacles in front of it and reseat the jumper wires
+Solution: clear obstacles in front of it and reseat the jumper wires

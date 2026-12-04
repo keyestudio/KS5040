@@ -224,7 +224,7 @@ In this project DHT11 uses IO47 and the ENS160 uses the on-board I2C bus, with t
 
 ### Step 1: Open the Project's .ino
 
-Double-click `Project32_Xiaozhi_Voice_Environment_Broadcast.ino` (or choose it with File -> Open in the IDE) to open the project.
+Double-click `Project32_Xiaozhi_Voice_Environment_Broadcast.ino` (or choose it with File → Open in the IDE) to open the project.
 
 ![Img](../../media/xiaozhi_step1_open_project_ino_project32.png)
 
@@ -233,7 +233,7 @@ Double-click `Project32_Xiaozhi_Voice_Environment_Broadcast.ino` (or choose it w
 
 ### Step 2: Set the Tools Menu Options
 
-First select `ESP32S3 Dev Module` under Tools -> Board -> esp32, then set the four items marked 1-4 with red boxes in the screenshot:
+First select `ESP32S3 Dev Module` under Tools → Board → esp32, then set the four items marked 1-4 with red boxes in the screenshot:
 
 | Project | Value |
 |---|---|
@@ -255,7 +255,7 @@ Leave the other items in the figure at their defaults: `USB CDC On Boot: Disable
 
 ### Step 3: Compile and Upload
 
-Confirm that Tools -> Port has the serial port corresponding to the board selected, then click the two buttons at the top left of the toolbar: **1 verify/compile (tick)** and **2 upload (arrow)**. In daily use just click **2 (upload)** and the IDE compiles and downloads automatically; the first compile takes about 2-4 minutes, and `Hard resetting via RTS pin...` at the bottom means success. Finally press **RST** on the board, and the screen lights up into the Xiaozhi interface.
+Confirm that Tools → Port has the serial port corresponding to the board selected, then click the two buttons at the top left of the toolbar: **1 verify/compile (tick)** and **2 upload (arrow)**. In daily use just click **2 (upload)** and the IDE compiles and downloads automatically; the first compile takes about 2-4 minutes, and `Hard resetting via RTS pin...` at the bottom means success. Finally press **RST** on the board, and the screen lights up into the Xiaozhi interface.
 
 ![Img](../../media/xiaozhi_step6_verify_and_upload.png)
 
@@ -324,18 +324,18 @@ Serial Output:
 
 Cause: the Tools menu options in step 2 were not set per the tutorial - the board is not `ESP32S3 Dev Module`, or Flash Size is still `4MB`, Partition Scheme still `default`, PSRAM still `Disabled`, and the Xiaozhi project fails to compile or upload.
 
-Fix: go back to "Step 2: set the Tools menu options" and check each item: Tools -> Board -> esp32 and select `ESP32S3 Dev Module`; Flash Size `16MB (128Mb)`; Partition Scheme `Custom`; PSRAM `OPI PSRAM`; Erase All Flash Before Sketch Upload `Enabled` for the first Xiaozhi flash or when returning to Xiaozhi from another program, `Disabled` for a re-upload after a code change or switching between 29 and project 32. Click upload again after the changes; if it still errors, close the Arduino IDE, reopen the project, and upload once more, and paste the lines containing `error:` from the output at the bottom.
+Solution: go back to "Step 2: set the Tools menu options" and check each item: Tools → Board → esp32 and select `ESP32S3 Dev Module`; Flash Size `16MB (128Mb)`; Partition Scheme `Custom`; PSRAM `OPI PSRAM`; Erase All Flash Before Sketch Upload `Enabled` for the first Xiaozhi flash or when returning to Xiaozhi from another program, `Disabled` for a re-upload after a code change or switching between 29 and project 32. Click upload again after the changes; if it still errors, close the Arduino IDE, reopen the project, and upload once more, and paste the lines containing `error:` from the output at the bottom.
 
 **Problem: asked about temperature it answers "sensor read failed", or the value is always 0**
 
 Cause: DATA is not connected to IO47, or DHT11 is reversed or unpowered.
 
-Fix: check VCC to 3V3, GND to G, DATA to IO47, and NC unconnected; the DHT11 pin order is VCC-DATA-NC-GND, and reversing it means no response at all. A loose or overly long jumper wire also blocks reading, so try a short one and replug. This project adds no external pull-up, so do not look for the cause there.
+Solution: check VCC to 3V3, GND to G, DATA to IO47, and NC unconnected; the DHT11 pin order is VCC-DATA-NC-GND, and reversing it means no response at all. A loose or overly long jumper wire also blocks reading, so try a short one and replug. This project adds no external pull-up, so do not look for the cause there.
 
 **Problem: the three air quality numbers stay at 400/0/1**
 
 Cause: the ENS160 is still warming up, or I2C is not working.
 
-Fix: wait 3 minutes first. If it never moves, check over serial for a message such as `ENS160 not found`; check whether the module's four pins are on the on-board I2C BUS in the order V-G-SDA-SCL, since reversed or misaligned pins give exactly this symptom.
+Solution: wait 3 minutes first. If it never moves, check over serial for a message such as `ENS160 not found`; check whether the module's four pins are on the on-board I2C BUS in the order V-G-SDA-SCL, since reversed or misaligned pins give exactly this symptom.
 
 Safety note: the ENS160 is powered from 5V (on-board I2C BUS red V); do not pinch the sensing area of either sensor with your fingers, since body heat and oils distort the readings; unplug the power when unused for long periods, because the ENS160's internal heating element keeps working.

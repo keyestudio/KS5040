@@ -160,12 +160,12 @@ Demo Result:
 
 Cause: the TFT connector is not pushed all the way in, or G / V are reversed.
 
-Fix: power off and check whether VCC, GND, and the signal pins are aligned and seated per the table, then push it in again.
+Solution: power off and check whether VCC, GND, and the signal pins are aligned and seated per the table, then push it in again.
 
 **Problem: the picture is incomplete or garbled**
 
 Cause: wrong pin numbers, or wrong initialisation parameters.
 
-Fix: check the GPIO numbers, confirm the SPI pins are right, then upload the code again.
+Solution: check the GPIO numbers, confirm the SPI pins are right, then upload the code again.
 
 Safety note: always power off before wiring to avoid a short damaging the module; the TFT VCC is 5V supplied by the TFT port silkscreen V (the TFT port provides it); avoid touching the module pins directly while handling, to prevent ESD damage.

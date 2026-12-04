@@ -20,9 +20,11 @@ This project brings a microphone, an SD card, and a speaker together: press BOOT
 ## Getting to Know the Components
 
 The **ICS microphone module** is an I2S digital microphone (used in project 15, "microphone volume measurement"); it does the analog-to-digital conversion internally and outputs a 0/1 data stream directly.
+
 The **I2S amplifier module** turns digital audio back into sound (used in project 16, "speaker audio playback").
+
 The **Micro SD/TF card** sits in the slot on the back of the board and holds the files (used in project 24, "music player", and project 25, "digital photo frame").
-This project strings the three together into a complete "input -> storage -> output" loop, which is also the basic structure of every recording device.
+This project strings the three together into a complete "input → storage → output" loop, which is also the basic structure of every recording device.
 
 ![Img](../../media/board_tf_slot.png)
 
@@ -66,16 +68,16 @@ This project strings the three together into a complete "input -> storage -> out
 
 Recording and playback have three stages, each using different hardware resources:
 
-**Stage one, recording (microphone -> memory)**: I2S0's receive channel takes in audio. The microphone outputs 32-bit data with the useful information in the high 16 bits, so the code shifts right with `raw[i] >> MIC_SHIFT` to compress it to 16 bits - without the shift, truncating to the low bits leaves nothing but noise and the sound becomes silence. The raw data also carries a DC offset (wobbling around about 12000), and storing it directly makes playback go "pop" and then hum continuously; the code tracks it with a moving average and subtracts it:
+**Stage one, recording (microphone → memory)**: I2S0's receive channel takes in audio. The microphone outputs 32-bit data with the useful information in the high 16 bits, so the code shifts right with `raw[i] >> MIC_SHIFT` to compress it to 16 bits - without the shift, truncating to the low bits leaves nothing but noise and the sound becomes silence. The raw data also carries a DC offset (wobbling around about 12000), and storing it directly makes playback go "pop" and then hum continuously; the code tracks it with a moving average and subtracts it:
 
 ```
 sDc += (s - sDc) >> 10; // slowly track the DC component
 s -= sDc; // subtract the offset so the waveform centers on 0
 ```
 
-**Stage two, storage (memory -> WAV on the SD card)**: 2 bytes per sample, so 5 seconds at 16kHz is 160000 bytes. Before writing, it "reserves" those 160KB at the end of the file (`f.seek(44 + PCM_BYTES - 1); f.write(0);`) and then seeks back to byte 44 to write - without the reservation the file system keeps allocating new clusters while writing, taking tens of milliseconds each time, and the I2S buffer overflows so the audio is cut short; with the reservation it becomes one steady continuous write. The 44-byte WAV header is written by hand and is a fixed format, so it is written once.
+**Stage two, storage (memory → WAV on the SD card)**: 2 bytes per sample, so 5 seconds at 16kHz is 160000 bytes. Before writing, it "reserves" those 160KB at the end of the file (`f.seek(44 + PCM_BYTES - 1); f.write(0);`) and then seeks back to byte 44 to write - without the reservation the file system keeps allocating new clusters while writing, taking tens of milliseconds each time, and the I2S buffer overflows so the audio is cut short; with the reservation it becomes one steady continuous write. The 44-byte WAV header is written by hand and is a fixed format, so it is written once.
 
-**Stage three, playback (SD card -> amplifier)**: 16-bit **mono** is expanded to **stereo** by writing the same sample value twice, once for each channel; `I2S_SLOT_MODE_STEREO` requires frame-based sending, and writing only mono misaligns left and right and sounds like fast-forward.
+**Stage three, playback (SD card → amplifier)**: 16-bit **mono** is expanded to **stereo** by writing the same sample value twice, once for each channel; `I2S_SLOT_MODE_STEREO` requires frame-based sending, and writing only mono misaligns left and right and sounds like fast-forward.
 
 The three buses and their roles:
 
@@ -509,7 +511,7 @@ This program chains recording, saving to the card, and playback into one pipelin
 
 1. Power off, connect the microphone and amplifier per the wiring table (two external groups), connect the speaker to the amplifier's speaker terminals, and insert the TF card into the slot on the back of the board.
 2. Prepare a FAT32-formatted TF card and insert it into the back slot (you should hear a click when it seats).
-3. Open the program in the Arduino IDE and set **Tools -> PSRAM -> Disabled**, **Partition Scheme -> Huge APP**, and **Flash Size -> 4MB**.
+3. Open the program in the Arduino IDE and set **Tools → PSRAM → Disabled**, **Partition Scheme → Huge APP**, and **Flash Size → 4MB**.
 4. Upload, then open the serial monitor (115200).
 5. At power-up the program records 5 seconds automatically (announced over serial) and plays it back when done.
 6. Say something or clap in front of the microphone and you will hear your own voice on playback.
@@ -531,7 +533,7 @@ Done. Press BOOT to record again.
 
 Once you see `Recording`, say something or clap in front of the microphone, and about 5 seconds later the speaker plays back what was just recorded.
 
-Press BOOT and the serial port repeats the same lines with the file name incrementing; the flow is "button -> record -> save -> play", with nothing to do in between.
+Press BOOT and the serial port repeats the same lines with the file name incrementing; the flow is "button → record → save → play", with nothing to do in between.
 
 Put the card in a computer and the `recordings` folder holds several WAV files of about 160KB each, all playing normally when double-clicked.
 
@@ -545,18 +547,18 @@ Serial Output:
 
 Cause: the microphone's SCK and WS are reversed, or the 32-bit data is not shifted right.
 
-Fix: first confirm the microphone is on IO5 (SCK), IO4 (WS), and IO6 (DIN) - swapping SCK and WS gives no sound at all. If the wiring is right and there is still noise, check whether `MIC_SHIFT` in the code is 16.
+Solution: first confirm the microphone is on IO5 (SCK), IO4 (WS), and IO6 (DIN) - swapping SCK and WS gives no sound at all. If the wiring is right and there is still noise, check whether `MIC_SHIFT` in the code is 16.
 
 **Problem: playback has regular "clicking" breaks**
 
 Cause: the card write cannot keep up, or space was not reserved.
 
-Fix: confirm the code still contains the three lines `f.seek(44 + PCM_BYTES - 1); f.write((uint8_t)0); f.seek(44);`; try a genuine Class 10 card; the mount retry array is `{1000000, 4000000, 10000000}`, so the code tries from 1MHz upward and stops at the first success, and 1MHz is the most reliable.
+Solution: confirm the code still contains the three lines `f.seek(44 + PCM_BYTES - 1); f.write((uint8_t)0); f.seek(44);`; try a genuine Class 10 card; the mount retry array is `{1000000, 4000000, 10000000}`, so the code tries from 1MHz upward and stops at the first success, and 1MHz is the most reliable.
 
 **Problem: the card will not mount (falls back to RAM mode), or is not detected and works only sometimes**
 
 Cause: PSRAM not disabled, the card not seated or not FAT32, or oxidised, dusty contacts not pushed all the way in.
 
-Fix: confirm PSRAM = Disabled; the card must be FAT32; push the card firmly into the back slot (the on-board pins 37/36/35/39 are fixed and need no wiring); **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, and power up to retry; inserting and removing two or three times usually gets stable detection. In RAM mode the program can still record and play, but files are not saved. Always power off before inserting or removing the card.
+Solution: confirm PSRAM = Disabled; the card must be FAT32; push the card firmly into the back slot (the on-board pins 37/36/35/39 are fixed and need no wiring); **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, and power up to retry; inserting and removing two or three times usually gets stable detection. In RAM mode the program can still record and play, but files are not saved. Always power off before inserting or removing the card.
 
 **Safety note**: always power off before wiring and before inserting or removing the TF card from the back slot; do not reverse the microphone or amplifier VCC; do not shout into the microphone while recording, as that clips the waveform and distorts it; do not use headphones at high volume for long periods, to protect your hearing; confirm no write is in progress before removing the TF card from the back slot (no new save message on the serial port).

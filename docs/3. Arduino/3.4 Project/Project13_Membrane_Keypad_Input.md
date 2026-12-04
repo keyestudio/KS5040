@@ -154,10 +154,10 @@ Serial Output:
 
 Cause: the row or column pins are wired wrong, or the keypad is not pressed down properly
 
-Fix: recheck the GPIO number of every wire against the table, and use a multimeter to test row-to-column continuity while pressing a key
+Solution: recheck the GPIO number of every wire against the table, and use a multimeter to test row-to-column continuity while pressing a key
 
 **Problem: characters are garbled or repeated**
 
 Cause: baud rate mismatch or poor key contact
 
-Fix: set the serial monitor baud rate to 115200, and press gently around the edge of the keypad for better contact
+Solution: set the serial monitor baud rate to 115200, and press gently around the edge of the keypad for better contact

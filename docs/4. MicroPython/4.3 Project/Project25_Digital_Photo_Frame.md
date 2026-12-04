@@ -322,18 +322,18 @@ Demo Result:
 
 Cause: firmware with PSRAM, a card that is not FAT32, oxidised contacts, or the card not pushed all the way in.
 
-Fix: flash `NO_PSRAM.bin`; reformat the card as FAT32; **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, and power up to retry; inserting and removing two or three times usually gets stable detection. Always power off before inserting or removing the card.
+Solution: flash `NO_PSRAM.bin`; reformat the card as FAT32; **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, and power up to retry; inserting and removing two or three times usually gets stable detection. Always power off before inserting or removing the card.
 
 **Problem: the screen says BMP only, or there is no image at all**
 
 Cause: the root directory holds only JPG/PNG, and the firmware has no matching decoder.
 
-Fix: save the photos as 24-bit BMP on a computer; anything larger than 240x240 is cropped, so scale it down before copying.
+Solution: save the photos as 24-bit BMP on a computer; anything larger than 240x240 is cropped, so scale it down before copying.
 
 **Problem: the picture is garbled, colours are wrong, or the screen is black**
 
 Cause: the TFT screen is not aligned and seated in the TFT port, or the photos are not 24-bit.
 
-Fix: check IO41 / IO40 / IO38 / IO20 / IO21 / IO42 against the wiring table; confirm the backlight BL lands on IO42; re-export the photos as 24-bit BMP.
+Solution: check IO41 / IO40 / IO38 / IO20 / IO21 / IO42 against the wiring table; confirm the backlight BL lands on IO42; re-export the photos as 24-bit BMP.
 
 Safety note: always power off before wiring; TFT VCC is 5V from the TFT port silkscreen V; power off before inserting or removing the TF card; do not bend the screen flat cable sharply.

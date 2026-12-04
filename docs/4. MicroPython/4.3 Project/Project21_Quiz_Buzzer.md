@@ -380,18 +380,18 @@ Serial Output:
 
 Cause: the segment pin order does not match the `SEGMENT_PINS` list, or one jumper wire is not seated.
 
-Fix: start from segment a per the wiring table and light one segment at a time, checking that wire whenever a segment fails.
+Solution: start from segment a per the wiring table and light one segment at a time, checking that wire whenever a segment fails.
 
 **Problem: the buttons do nothing, or pressing after 00 has no effect**
 
 Cause: the other end of the button is not on the common negative, or BOOT was never pressed to start and the countdown has not reached 00.
 
-Fix: confirm both buttons' other legs go to the breadboard negative rail and that the rail is connected to the board's G; press BOOT first and wait for the display to reach 00 before buzzing in.
+Solution: confirm both buttons' other legs go to the breadboard negative rail and that the rail is connected to the board's G; press BOOT first and wait for the display to reach 00 before buzzing in.
 
 **Problem: the picture does not hold after buzzing and jumps back to 0000 by itself**
 
 Cause: the program was changed back to a 3-second auto-reset, or BOOT was touched by accident.
 
-Fix: confirm that in the locked state (`STATE_LOCKED`) `refresh_digits()` restores the `locked_digits` snapshot and that only BOOT resets `state`; do not touch BOOT after locking.
+Solution: confirm that in the locked state (`STATE_LOCKED`) `refresh_digits()` restores the `locked_digits` snapshot and that only BOOT resets `state`; do not touch BOOT after locking.
 
 **Safety note**: always disconnect the board's power before wiring to avoid a short damaging components; every segment pin of the display must have a 220 ohm resistor and the common terminals must not go to GND; the buzzer is transistor-driven, so do not connect 5V or the buzzer directly to IO15, do not sound it continuously for long periods, and disconnect power promptly after the experiment.

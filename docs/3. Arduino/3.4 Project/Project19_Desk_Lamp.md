@@ -171,18 +171,18 @@ Demo Result:
 
 Cause: the photoresistor is wired wrong, or `THRESHOLD` does not suit the current environment.
 
-Fix: look at the readings printed over serial first - note one covered and one lit, set `THRESHOLD` between the two, and upload again; also check whether GPIO2 and GPIO12 are reversed.
+Solution: look at the readings printed over serial first - note one covered and one lit, set `THRESHOLD` between the two, and upload again; also check whether GPIO2 and GPIO12 are reversed.
 
 **Problem: no values on the serial monitor**
 
 Cause: wrong pin selected, or the program was not uploaded properly.
 
-Fix: confirm you are using GPIO2, upload again, and open the serial monitor.
+Solution: confirm you are using GPIO2, upload again, and open the serial monitor.
 
 **Problem: the board gets hot or stops working**
 
 Cause: a short circuit, or the wrong supply connected.
 
-Fix: cut the power immediately, check whether all connections are correct, then power up again.
+Solution: cut the power immediately, check whether all connections are correct, then power up again.
 
 Safety note: the LED and resistor must be oriented correctly, with the long leg to the signal side and the short leg to ground.

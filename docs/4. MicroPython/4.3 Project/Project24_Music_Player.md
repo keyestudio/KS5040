@@ -432,18 +432,18 @@ Serial Output:
 
 Cause: firmware with PSRAM, a card that is not FAT32, oxidised contacts, or the card not pushed all the way in.
 
-Fix: flash `NO_PSRAM.bin`; reformat the card as FAT32; **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, and power up to retry; inserting and removing two or three times usually gets stable detection. Always power off before inserting or removing the card.
+Solution: flash `NO_PSRAM.bin`; reformat the card as FAT32; **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, and power up to retry; inserting and removing two or three times usually gets stable detection. Always power off before inserting or removing the card.
 
 **Problem: no sound at all, or only hiss**
 
 Cause: the amplifier's three wires are wrong, there is no common ground, or the WAV is not 16-bit.
 
-Fix: check IO15 / IO16 / IO7 and GND; convert the song to 16-bit PCM on a computer; if `audio conversion: viper` does not appear on serial, viper is not active.
+Solution: check IO15 / IO16 / IO7 and GND; convert the song to 16-bit PCM on a computer; if `audio conversion: viper` does not appear on serial, viper is not active.
 
 **Problem: it plays only one track and stops, or stutters**
 
 Cause: there is only one track on the card, or the card is too slow to supply 176KB/s.
 
-Fix: put several tracks in to confirm looping; convert the WAV to 16kHz mono, and the smaller file keeps up naturally.
+Solution: put several tracks in to confirm looping; convert the WAV to 16kHz mono, and the smaller file keeps up naturally.
 
 Safety note: always power off before wiring; amplifier VCC goes to 3.3V (3V3 on the left blue header); start at volume 30 and do not max it out straight away; power off before removing the card.

@@ -14,9 +14,21 @@ Connect an ESP32S3 Pro to Wi-Fi and start a web server, then use a phone browser
 | 220Ω Resistor ×1 | ![Img](../../media/thumb_resistor_220r.png) |
 | M-M Jumper Wire ×2 | ![Img](../../media/thumb_dupont_mm.png) |
 
+## Getting to Know the Components
+
+The ESP32S3 Pro board has Wi-Fi inside the chip and the antenna printed on the board, so wireless communication takes no IO pins and needs no external wireless module. It supports 802.11 b/g/n but **only the 2.4GHz band** - this matters: with a dual-band router at home, connect to the network whose name does not contain "5G".
+
+This project also needs an external LED and a 220 ohm current-limiting resistor on the breadboard, with IO12 switching the LED; the USB cable powers the board and carries serial messages back to the computer so you can read the IP address the board was assigned.
+
+The other end that opens the page is a browser on a phone or computer. It is on the same router as the board, which makes them two devices on the same local network that can reach each other directly by IP.
+
 ## How It Works
 
-The ESP32S3 Pro board has a built-in WiFi module, like the small chip inside your home router, that can search for nearby wireless networks and connect to them. Once connected, it gets an IP address from the router, just as every device at home has its own door number. A Web Server uses the HTTP protocol — a set of rules for browsers and servers to exchange web-page content: the phone browser sends a request and the board replies with a web page, like a host opening the door after you knock. In real life this feature can be used to check home device status remotely, letting you operate things by phone without buying an extra controller.
+Here the board plays the role of a **client (STA)** rather than a hotspot: like a phone, it connects to the home router, and once connected the router's DHCP service gives it a local IP such as `192.168.x.x`. That IP is what the phone will open later.
+
+With the IP in hand, the program opens a TCP service on **port 80** and starts listening. When you type the IP into the browser address bar, the browser sends an HTTP request to that port; the board replies with text per the HTTP protocol: first a status line (`HTTP/1.1 200 OK`) and a `Content-Type` header, then a blank line, and finally the HTML body. The browser renders the body, and that is the page you see.
+
+The whole process is question and answer: `accept()` waits for a connection, the request is read, and after the page is sent `close()` drops the connection. So it serves one visitor at a time, which is plenty for your own debugging; all page content is hard-coded in the `html` string in the code, so changing the page means changing that string, with no server or database needed.
 
 ![Img](../../media/diagram_18_wifi_web.png)
 
@@ -30,7 +42,7 @@ This project uses one LED as a visual indicator: the ON/OFF buttons on the web p
 | LED short leg (negative) | Black G header in the top digital area |Grounded to complete the circuit|
 | 220Ω resistor | In series between the LED's long leg and IO12 |Current-Limiting Protection|
 
-Only one group is needed: the LED's short leg to ground, the long leg through 220Ω to IO12. After wiring, check the polarity before powering on.
+Watch the LED polarity, put the 220 ohm resistor on the positive side, and do not connect 5V. Check once after wiring before powering up. Also change the two lines of account details at the top of the code to your own router name and password; the phone and the board must be on the same Wi-Fi.
 
 ![Img](../../media/shared_led_wiring.png)
 

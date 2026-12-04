@@ -14,9 +14,21 @@ Talk to a phone over the board's built-in BLE, receive ON/OFF commands from a ph
 | 220Ω Resistor ×1 | ![Img](../../media/thumb_resistor_220r.png) |
 | M-M Jumper Wire x3 | ![Img](../../media/thumb_dupont_mm.png) |
 
+## Getting to Know the Components
+
+The chip on the ESP32S3 Pro board has Bluetooth Low Energy (BLE) built in, with the antenna made right on the board, so no external Bluetooth module is needed and no IO pin is taken. It supports BLE 5.0 with a theoretical line-of-sight range of a dozen metres, and indoors it still connects through a wall.
+
+A red LED has just two pins, the long one positive and the short one negative, and it lights only when powered; the current-limiting resistor keeps the current in a safe range, and this project uses 220 ohms. The LED anode goes through the resistor to **IO12** and the cathode to G, so IO12 high lights it and IO12 low turns it off.
+
+The phone side needs only a BLE-capable serial debugging app (this tutorial uses **LightBlue** throughout, which is easy to find in the app store; other similar apps work too). It can scan for devices, connect, write strings to a given characteristic, and show notifications pushed back by the board.
+
 ## How It Works
 
-The ESP32S3 Pro board has a built-in Bluetooth module that can talk wirelessly to a phone over short distances at low power, much like the cable-free link between a doorbell and its remote. BLE organises data into services and characteristics, and each service and characteristic has a unique UUID, like the room number on every door at home; the phone and the board use these numbers to find each other and exchange commands. The phone app sends text commands such as "ON" or "OFF"; the board receives them and turns the LED on or off, and every two seconds the board also pushes its current state back to the phone. In real life this feature can switch the lights at home remotely and works reliably without Wi-Fi.
+BLE communication has two roles: the **peripheral** (here the board) and the **central** (here the phone). The peripheral keeps advertising its name, the central scans and initiates a connection, and once connected the two exchange data through a structure of service -> characteristic, with each layer uniquely marked by a UUID.
+
+This project uses the Nordic UART service common in Bluetooth serial links: the service UUID is `6e400001`, and inside it are two characteristics - `6e400002` for receiving (the phone writes in) and `6e400003` for sending (the board pushes out, that is, Notify). The board registers both and starts advertising, and the name the phone sees is **ESP32-BLE-Control** as written in the code.
+
+The command flow is like this: the phone writes `ON` into the receive characteristic, the library fires the `on_write` callback, `on_rx` decodes the bytes into a string and compares it, and on a match it drives IO12 high to light the LED. In the other direction the main loop checks the connection every 2 seconds and pushes `LED:ON` or `LED:OFF` into the send characteristic, so the phone can see the current state. As soon as the phone disconnects, the library restarts advertising by itself, so the board can be reconnected without a reset.
 
 ![Img](../../media/diagram_17_ble.png)
 
@@ -249,18 +261,18 @@ Serial Output:
 
 Cause: phone Bluetooth is off, the phone is too far away, or the board is not advertising.
 
-Fix: turn on Bluetooth and bring the phone within 2 metres, then restart the app and scan again; if it still fails, press RST once.
+Solution: turn on Bluetooth and bring the phone within 2 metres, then restart the app and scan again; if it still fails, press RST once.
 
 **Problem: it connects and then disconnects quickly**
 
 Cause: insufficient USB power or an unstable supply.
 
-Fix: use a better quality USB cable or power source and avoid USB hubs.
+Solution: use a better quality USB cable or power source and avoid USB hubs.
 
 **Problem: the LED does not respond after sending a command**
 
 Cause: the UUIDs do not match, or the command has leading or trailing spaces or newlines (this project does no `trim()`).
 
-Fix: check the three UUIDs and make sure the sent content has no extra spaces.
+Solution: check the three UUIDs and make sure the sent content has no extra spaces.
 
 Safety note: power off before wiring or plugging anything in; GPIO12 outputs 3.3V and must not drive 5V devices.

@@ -54,7 +54,7 @@ While wiring, make sure the ultrasonic module's VCC and GND are not reversed, th
 
 ## Example Code
 
-This code measures distance with ultrasound and controls the buzzer in three stages by distance: silent at 30 centimetres and above, more urgent the closer it gets between 5 and 30 centimetres (30 excluded), and continuous at 5 centimetres or less.
+This code measures distance with ultrasound and controls the buzzer in three stages by distance: silent at 30 cm and above, more urgent when getting closer to within 5~30 cm (30 excluded), and continuous at shorter than 5 cm.
 
 ```python
 # Filename    : Project20_Ultrasonic_and_Buzzer_Parking_Radar
@@ -223,18 +223,18 @@ Demo Result:
 
 Cause: the measuring and alarming blocks are not connected, or the reading is invalid (the echo wait timed out and returned -1).
 
-Fix: the program does not print distance by default (there is no `print`), so run the buzzer part alone first to confirm GPIO11 and the `freq` value; both wait loops have a 30ms timeout and return `-1` (an invalid reading) on timeout, in which case the buzzer stays silent.
+Solution: the program does not print distance by default (there is no `print`), so run the buzzer part alone first to confirm GPIO11 and the `freq` value; both wait loops have a 30ms timeout and return `-1` (an invalid reading) on timeout, in which case the buzzer stays silent.
 
 **Problem: the buzzer sounds continuously and will not stop**
 
 Cause: the object is within 5 centimetres, so the program is in the continuous stage; if Echo is not connected the timeout returns -1, an invalid reading, which `dist > 0` filters out so the buzzer stays quiet rather than sounding forever.
 
-Fix: move the object back to around 20 centimetres and confirm it leaves the continuous stage; if it still will not stop when moved away, check the wiring and whether the program was rewritten correctly.
+Solution: move the object back to around 20 centimetres and confirm it leaves the continuous stage; if it still will not stop when moved away, check the wiring and whether the program was rewritten correctly.
 
 **Problem: near and far sound about equally urgent**
 
 Cause: the `340` in the calculation was made smaller, compressing the difference in speed.
 
-Fix: put `340` back to 340 or even 500, and reduce `60` to 40 for a clearer contrast.
+Solution: put `340` back to 340 or even 500, and reduce `60` to 40 for a clearer contrast.
 
 Safety note: always power off before wiring to avoid a short damaging the module; HC-SR04 VCC must go to 5V (red V in the top digital area), since at 3.3V it cannot measure distance, and Trig/Echo are 3.3V signal pins, so do not connect them to 5V; do not touch the buzzer directly while it is working, to avoid its slight vibration.

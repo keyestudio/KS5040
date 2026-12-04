@@ -260,18 +260,18 @@ Serial Output:
 
 Cause: a wrong router name or password, the board out of range, or connecting to the 5GHz band.
 
-Fix: check the spelling of `ssid` and `password`, and confirm the router has 2.4GHz enabled and the board is within its coverage.
+Solution: check the spelling of `ssid` and `password`, and confirm the router has 2.4GHz enabled and the board is within its coverage.
 
 **Problem: the phone cannot open that IP**
 
 Cause: the phone and board are not on the same Wi-Fi, or the address bar is missing `http://`.
 
-Fix: switch the phone to the same router and enter `http://192.168.x.x` in full, not https.
+Solution: switch the phone to the same router and enter `http://192.168.x.x` in full, not https.
 
 **Problem: the page spins forever and never loads**
 
 Cause: the reply is missing the trailing `\r\n\r\n`, or `conn.close()` was forgotten.
 
-Fix: go through the "receiving the request and returning the page" block line by line, confirming that the status line and blank line go out before the body and that the connection is closed at the end.
+Solution: go through the "receiving the request and returning the page" block line by line, confirming that the status line and blank line go out before the body and that the connection is closed at the end.
 
 Safety note: always power off before wiring to prevent a short damaging the board; use a supply of the correct voltage and stay within what the board can take; disconnect power promptly after the experiment to protect the components and the battery.

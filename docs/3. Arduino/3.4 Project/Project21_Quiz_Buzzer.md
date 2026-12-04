@@ -107,11 +107,11 @@ Power off the board first so nothing goes wrong while wiring. All 12 yellow sign
 | One end of button 1 | Bottom ANALOG area yellow S (silkscreen IO2, GPIO2) | Other end to the common negative |
 | One end of button 2 | Bottom ANALOG area yellow S (silkscreen IO3, GPIO3) | Other end to the common negative |
 | Other ends of both buttons | Common negative rail on the breadboard, one wire to the board's black G | Common ground |
-| IO15 -> 1kΩ resistor -> transistor base | Left blue header pin (silkscreen IO15, GPIO15), brought out with a blue jumper wire | PWM control signal, current-limited by the 1kΩ resistor |
-| Transistor base -> 10kΩ resistor -> GND | Breadboard negative rail, to the board's G | Base pull-down, prevents false triggering |
+| IO15→ 1kΩ resistor → transistor base | Left blue header pin (silkscreen IO15, GPIO15), brought out with a blue jumper wire | PWM control signal, current-limited by the 1kΩ resistor |
+| Transistor base →10kΩ resistor →GND | Breadboard negative rail, to the board's G | Base pull-down, prevents false triggering |
 | Transistor emitter | Breadboard negative rail, to the board's G | Ground |
 | Buzzer red wire | Top digital area red header V (5V) | 5V supplies the operating current |
-| Buzzer black wire -> transistor collector | - | Switched on and off by the transistor |
+| Buzzer black wire → transistor collector | - | Switched on and off by the transistor |
 
 **The BOOT button needs no wiring**: it is the small button on the board labelled BOOT, already connected to GPIO0 with a pull-up, and the program only reads it. Do not hold it down while powering up or downloading, or it may be taken as a signal to enter download mode.
 
@@ -634,6 +634,6 @@ Fix: press BOOT once, wait for the first two digits to count from `03` to `00`, 
 
 Cause: the transistor drive circuit is wired wrong, or the buzzer/5V was connected straight to IO15; it may also be a voltage-driven active buzzer (this project supplies a passive one).
 
-Fix: power off and check IO15 -> 1kΩ -> transistor base, the 10kΩ from base to GND, the emitter to GND, the buzzer red wire to 5V, and the black wire to the collector. If it still restarts, measure the resistance across the buzzer's two pins with a multimeter; near 0 ohm means an internal short or wires touching, and it needs replacing.
+Solution: power off and check IO15 -> 1kΩ -> transistor base, the 10kΩ from base to GND, the emitter to GND, the buzzer red wire to 5V, and the black wire to the collector. If it still restarts, measure the resistance across the buzzer's two pins with a multimeter; near 0 ohm means an internal short or wires touching, and it needs replacing.
 
 Safety note: every segment pin of the display must have a 220 ohm resistor, and the common terminals must not go to GND; the buzzer is transistor-driven, so do not connect 5V or the buzzer directly to IO15, do not sound it continuously for long periods, and disconnect power promptly after the experiment.

@@ -21,7 +21,9 @@ Have the Xiaozhi AI voice assistant turn a servo to a given angle, focusing on t
 ## Getting to Know the Components
 
 The **9G servo** is a "motor that holds a position": give it an angle and its output shaft turns there and stays locked, unlike an ordinary motor that only keeps spinning. Inside are a small DC motor, a set of reduction gears, a potentiometer, and a control chip - the potentiometer measures the current angle, the chip compares it with the target, turns toward it by the difference, and stops when they match.
+
 Its three wires are **brown (GND), red (VCC), and orange (signal)**. The signal wire does not take a voltage level but a train of pulses with a 20ms period, where a 0.5ms pulse means 0 degrees and 2.5ms means 180 degrees.
+
 The **Xiaozhi program** wraps this up as a tool, so the large model only has to supply an integer from 0 to 180 and the program does the pulse-width conversion.
 
 **9G Servo (KS0209)**
@@ -189,7 +191,7 @@ This project is **another separate project**, not a parameter change on top of a
 
 ### Step 1: Open the Project's .ino
 
-Double-click `Project30_Xiaozhi_Voice_Servo_Control.ino` (or choose it with File -> Open in the IDE) to open the project.
+Double-click `Project30_Xiaozhi_Voice_Servo_Control.ino` (or choose it with File → Open in the IDE) to open the project.
 
 ![Img](../../media/xiaozhi_step1_open_project_ino_project30.png)
 
@@ -198,7 +200,7 @@ Double-click `Project30_Xiaozhi_Voice_Servo_Control.ino` (or choose it with File
 
 ### Step 2: Set the Tools Menu Options
 
-First select `ESP32S3 Dev Module` under Tools -> Board -> esp32, then set the four items marked 1-4 with red boxes in the screenshot:
+First select `ESP32S3 Dev Module` under Tools → Board → esp32, then set the four items marked 1-4 with red boxes in the screenshot:
 
 | Project | Value |
 |---|---|
@@ -220,7 +222,7 @@ Leave the other items in the figure at their defaults: `USB CDC On Boot: Disable
 
 ### Step 3: Compile and Upload
 
-Confirm that Tools -> Port has the serial port corresponding to the board selected, then click the two buttons at the top left of the toolbar: **1 verify/compile (tick)** and **2 upload (arrow)**. In daily use just click **2 (upload)** and the IDE compiles and downloads automatically; the first compile takes about 2-4 minutes, and `Hard resetting via RTS pin...` at the bottom means success. Finally press **RST** on the board, and the screen lights up into the Xiaozhi interface.
+Confirm that Tools → Port has the serial port corresponding to the board selected, then click the two buttons at the top left of the toolbar: **1 verify/compile (tick)** and **2 upload (arrow)**. In daily use just click **2 (upload)** and the IDE compiles and downloads automatically; the first compile takes about 2-4 minutes, and `Hard resetting via RTS pin...` at the bottom means success. Finally press **RST** on the board, and the screen lights up into the Xiaozhi interface.
 
 ![Img](../../media/xiaozhi_step6_verify_and_upload.png)
 
@@ -289,18 +291,18 @@ Serial Output:
 
 Cause: the Tools menu options in step 2 were not set per the tutorial - the board is not `ESP32S3 Dev Module`, or Flash Size is still `4MB`, Partition Scheme still `default`, PSRAM still `Disabled`, and the Xiaozhi project fails to compile or upload.
 
-Fix: go back to "Step 2: set the Tools menu options" and check each item: Tools -> Board -> esp32 and select `ESP32S3 Dev Module`; Flash Size `16MB (128Mb)`; Partition Scheme `Custom`; PSRAM `OPI PSRAM`; Erase All Flash Before Sketch Upload `Enabled` for the first Xiaozhi flash or when returning to Xiaozhi from another program, `Disabled` for a re-upload after a code change or switching between 29 and project 32. Click upload again after the changes; if it still errors, close the Arduino IDE, reopen the project, and upload once more, and paste the lines containing `error:` from the output at the bottom.
+Solution: go back to "Step 2: set the Tools menu options" and check each item: Tools → Board → esp32 and select `ESP32S3 Dev Module`; Flash Size `16MB (128Mb)`; Partition Scheme `Custom`; PSRAM `OPI PSRAM`; Erase All Flash Before Sketch Upload `Enabled` for the first Xiaozhi flash or when returning to Xiaozhi from another program, `Disabled` for a re-upload after a code change or switching between 29 and project 32. Click upload again after the changes; if it still errors, close the Arduino IDE, reopen the project, and upload once more, and paste the lines containing `error:` from the output at the bottom.
 
 **Problem: the servo keeps twitching, or jams at a particular angle and stops**
 
 Cause: it has mechanically hit its limit, or the board's 5V supply has poor contact.
 
-Fix: confirm the servo arm is not hitting the desk or another structure - 0-180 degrees is the servo's mechanical range and going beyond it stalls it with a continuous high current; then check that the red V and black G wires are firmly connected.
+Solution: confirm the servo arm is not hitting the desk or another structure - 0-180 degrees is the servo's mechanical range and going beyond it stalls it with a continuous high current; then check that the red V and black G wires are firmly connected.
 
 **Problem: saying "turn 90 degrees" produces no servo movement and no mcp output on the serial port**
 
 Cause: the board is still running the old light control project, which has no servo tools.
 
-Fix: upload this project again (`Project30_Xiaozhi_Voice_Servo_Control`). A way to tell: ask it "what can you control", and it will not claim tools the program does not have.
+Solution: upload this project again (`Project30_Xiaozhi_Voice_Servo_Control`). A way to tell: ask it "what can you control", and it will not claim tools the program does not have.
 
 **Safety note**: always power off before wiring or plugging/unplugging servo wires, since hot-plugging the signal wire can damage the IO; do not reverse the board's V and GND, as that immediately burns out the chip inside the servo; a stalled servo gets hot, so cut the power at once if it feels hot to the touch, and never force the arm of a powered servo by hand.

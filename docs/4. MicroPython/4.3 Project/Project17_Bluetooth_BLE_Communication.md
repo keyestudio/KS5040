@@ -43,7 +43,7 @@ Connect as in the table below:
 | LED cathode | Black G | Ground |
 | Other end of the resistor | Yellow S header below the top digital area (silkscreen IO12, GPIO12) | Signal output |
 
-After wiring, check once more against the hardware and make sure nothing is shorted before powering up.
+Note that GPIO12 outputs a 3.3V level and must not drive 5V devices. After wiring, check once more against the hardware to make sure nothing is loose or shorted before powering up.
 
 ![Img](../../media/shared_led_wiring.png)
 
@@ -226,18 +226,18 @@ Serial Output:
 
 Cause: phone Bluetooth is off, the board is not advertising, or the two are too far apart.
 
-Fix: turn on phone Bluetooth and power-cycle the board, then scan again from within 2 metres.
+Solution: turn on phone Bluetooth and power-cycle the board, then scan again from within 2 metres.
 
 **Problem: it connects and then disconnects quickly**
 
 Cause: an unstable supply, a loose USB cable, or strong 2.4GHz interference nearby.
 
-Fix: use another data cable and seat it firmly, keep away from routers and microwaves, and power-cycle and reconnect if needed.
+Solution: use another data cable and seat it firmly, keep away from routers and microwaves, and power-cycle and reconnect if needed.
 
 **Problem: sending a command does nothing**
 
 Cause: writing to the wrong characteristic, or a misspelled command (case no longer matters, so `on` / `off` also work).
 
-Fix: confirm you are writing to the receive characteristic `6e400002`, check the spelling and resend (any case), and see whether the serial port prints `Command received:`.
+Solution: confirm you are writing to the receive characteristic `6e400002`, check the spelling and resend (any case), and see whether the serial port prints `Command received:`.
 
 Safety note: always power off before wiring to prevent a short damaging the board; use 3.3V level signals and do not connect 5V to GPIO pins; disconnect power promptly after the experiment so nothing overheats during long runs.

@@ -438,18 +438,18 @@ Demo Result:
 
 Cause: wrong infrared library version (the 2.x `IRremote.h` plus `decode_results` interface conflicts with the 4.x library installed), or the remote codes do not match the program; it may also be insufficient servo power.
 
-Fix: confirm the code uses the `IRremote.hpp` and `IrReceiver` new interface, open the serial port and press remote keys to watch the `IR raw` output: if it prints but nothing moves, replace the three key values with the actual codes; if nothing prints at all, check the wiring and the battery; if pressing `#` on the keypad also does nothing, give the servo its own 5V supply with a shared ground to the board.
+Solution: confirm the code uses the `IRremote.hpp` and `IrReceiver` new interface, open the serial port and press remote keys to watch the `IR raw` output: if it prints but nothing moves, replace the three key values with the actual codes; if nothing prints at all, check the wiring and the battery; if pressing `#` on the keypad also does nothing, give the servo its own 5V supply with a shared ground to the board.
 
 **Problem: holding a remote key floods the serial port with "IR raw: 0x0"**
 
 Cause: in 4.x a repeat frame's `decodedRawData` is 0, and the old style that only filters `0xFFFFFFFF` cannot catch it.
 
-Fix: use `flags & IRDATA_FLAGS_IS_REPEAT` to skip repeat frames and add `code != 0`; printing once and turning once while held is normal.
+Solution: use `flags & IRDATA_FLAGS_IS_REPEAT` to skip repeat frames and add `code != 0`; printing once and turning once while held is normal.
 
 **Problem: keypad keys do nothing**
 
 Cause: a row or column line is reversed or making poor contact
 
-Fix: check each jumper wire against the table and confirm it is on the right GPIO
+Solution: check each jumper wire against the table and confirm it is on the right GPIO
 
 Safety note: a single unloaded servo can plug straight into the on-board 5V (red V); with a pan-tilt load or when stalled, switch to an independent 5V supply with a shared ground to the board, and do not draw large currents from the board's 5V for long periods; power off before wiring and confirm there is no short before powering up.

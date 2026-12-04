@@ -565,7 +565,7 @@ The three air lines each take a column, with their positions in another set of c
 #define ROW3_Y    224
 ```
 
-*   The 240 pixels are divided like this: title **24** + card **68** + gap 4 + card **68** + gap 4 + air area **68** + bottom edge 4. The cards need 68 (4 more than the previous version) because they stack a **12pt label and a 24pt number**: 12pt has a line height of 23 and 24pt of 47, which already exceeds 64, so forcing them in makes the two lines overlap.
+*   The 240 pixels are divided like this: title **24** + card **68** + gap 4 + card **68** + gap 4 + air area **68** + bottom edge 4. The cards need 68 because they stack a **12pt label and a 24pt number**: 12pt has a line height of 23 and 24pt of 47, which already exceeds 64, so forcing them in makes the two lines overlap.
 *   `CARD_TXT_X` is the left edge of all text in a card: the colour bar is drawn at 22-26 and the text starts at **36**, leaving 10 pixels between them.
 *   The three air lines still use the old "right-align into columns" approach (label right edge 60, value right edge 118, level name/unit left edge 122), sharing one set of positions so one-digit and three-digit values never stagger.
 *   Colours use `lgfx::color565()` with human-readable RGB components; dark cards with bright text are easier on the eye indoors than black on white, and less harsh.
@@ -784,18 +784,18 @@ Demo Result:
 
 Cause: the ENS160 is not connected properly, the two I2C wires are reversed, or the module has no power.
 
-Fix: confirm SDA goes to **IO8**, SCL to **IO9**, and VCC to **5V** (I2C BUS red V); these four pins are on the "I2C BUS" header near the USB port, so do not plug into the neighbouring digital pins. The program tries both 0x53 and 0x52, so if both fail it is almost certainly wiring.
+Solution: confirm SDA goes to **IO8**, SCL to **IO9**, and VCC to **5V** (I2C BUS red V); these four pins are on the "I2C BUS" header near the USB port, so do not plug into the neighbouring digital pins. The program tries both 0x53 and 0x52, so if both fail it is almost certainly wiring.
 
 **Problem: the air area stays stuck at WARM UP**
 
 Cause: warm-up really does take 3 minutes, and a cold-started board starts counting from zero.
 
-Fix: wait the full 3 minutes patiently; if it is still on WARM UP after that, unplug and replug once and wait another 3 minutes. On its **first use** the sensor also needs 1 hour of continuous power to complete factory calibration, during which values are readable but optimistic.
+Solution: wait the full 3 minutes patiently; if it is still on WARM UP after that, unplug and replug once and wait another 3 minutes. On its **first use** the sensor also needs 1 hour of continuous power to complete factory calibration, during which values are readable but optimistic.
 
 **Problem: AQI stays at 1 and TVOC only reads a few tens of ppb**
 
 Cause: indoor air really is clean, and this is a true reading.
 
-Fix: to check the sensor responds, use an alcohol swab, perfume, or your breath, and TVOC will rise clearly; if nothing changes at all, go back to the previous item and check the wiring.
+Solution: to check the sensor responds, use an alcohol swab, perfume, or your breath, and TVOC will rise clearly; if nothing changes at all, go back to the previous item and check the wiring.
 
 **Safety note**: both the ENS160 and the TFT are powered from 5V (the ENS160 from I2C BUS red V, the TFT from the TFT port silkscreen V); reversing the two I2C wires will not burn anything but the device will never be found; the sensor has a heating element inside, so it is normal for it to feel slightly warm in use; do not press it with your hand for a long time; power off before plugging or unplugging jumper wires or changing wiring.
