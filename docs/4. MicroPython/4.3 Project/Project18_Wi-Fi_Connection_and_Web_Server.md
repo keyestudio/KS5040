@@ -248,8 +248,6 @@ Demo Result:
 
 ![Img](../../media/project18_result.gif)
 
-> Note: the GIF above is a demo screen from an earlier version, whose page subtitle reads "Turn LED on/off"; the current code (the `html` string above) has the subtitle "Welcome to the ESP32 web server!", while the "ESP32 Control Panel" title, the ON/OFF buttons, and the control behaviour are unchanged. The page rendered by the current code is authoritative.
-
 Serial Output:
 
 ![Img](../../media/mp_serial-18.png)

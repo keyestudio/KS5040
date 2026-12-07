@@ -138,12 +138,19 @@ This program is like opening a little web shop on the board: it connects to wire
 **1. Credentials and server (global definitions)**
 
 ```cpp
+#include <WiFi.h>
+#include <WebServer.h>
+
+const int ledPin = 12;
+
 const char* ssid = "YOUR_WIFI_SSID";
 const char* password = "YOUR_WIFI_PASSWORD";
+
+WebServer server(80);
 ```
 
 *   <span style="color: rgb(255, 76, 65);">`ssid` stores the SSID (wireless network name) and `password` the password; `YOUR_WIFI_SSID` and `YOUR_WIFI_PASSWORD` in the code are placeholders that must be replaced with your own 2.4GHz Wi-Fi's real name and password (the phone must be on the same network) — one wrong character and it will never connect.</span>
-*   At the top, `#include <WiFi.h>` and `#include <WebServer.h>` are two built-in libraries; `WebServer server(80)` creates a server object listening on TCP port **80** — the port browsers use by default. The board connects to Wi-Fi in STA (station) mode, and once connected the router assigns it an IP address via DHCP as its door number.
+*   At the top, `#include <WiFi.h>` and `#include <WebServer.h>` are two built-in libraries; `WebServer server(80)` creates a server object listening on TCP port **80** — the port browsers use by default.
 *   `ledPin` is set to **12**, corresponding to IO12 where the LED's positive leg connects through 220Ω; a low level turns it off, a high level turns it on.
 
 **2. Embedded web page (global definitions)**
@@ -162,7 +169,7 @@ const char* htmlPage = R"rawhtml(
   </script>
 ```
 
-*   `R"rawhtml(`: a raw-string notation that stores a large block of web page verbatim in `htmlPage` without external files; `)rawhtml"` ends it.
+*   `R"rawhtml(`: a raw-string notation that stores a large block of web page verbatim in `htmlPage` without external files.
 *   The page's **ON/OFF** buttons call `fetch('/control?cmd=on|off')` to request the server, controlling the LED on IO12.
 *   `<!DOCTYPE html>`, `<html>`, `<head>` are the opening skeleton of an HTML (HyperText Markup Language) page; `charset="UTF-8"` tells the browser to decode as UTF-8 so Chinese text is not garbled, and the `viewport` line adapts the page to phone screens.
 
@@ -180,10 +187,9 @@ const char* htmlPage = R"rawhtml(
   });
 ```
 
-*   Connection part: `WiFi.begin(ssid, password)` starts the connection, and `while (WiFi.status() != WL_CONNECTED)` waits repeatedly, printing a dot every half second, until `WiFi.status() == WL_CONNECTED`; `WiFi.localIP()` prints the address you actually need to visit.
 *   `server.on("/", []() {...})`: registers a **callback** for the root path; when the browser sends an HTTP (HyperText Transfer Protocol) GET (request) to "/", this function runs automatically.
 *   `server.on("/control", ...)`: uses the `cmd` parameter from the button to write IO12 high or low, lighting or turning off the LED, and replies `ok`.
-*   `server.send(200, "text/html; charset=utf-8", htmlPage)`: `200` is the success status code, `"text/html; charset=utf-8"` is the content type (MIME) telling the browser "this is a web page, decode as UTF-8", and finally the whole `htmlPage` is sent back; `server.begin()` officially opens for business.
+*   `server.send(200, "text/html; charset=utf-8", htmlPage)`: `200` is the success status code, `"text/html; charset=utf-8"` is the content type (MIME) telling the browser "this is a web page, decode as UTF-8", and finally the whole `htmlPage` is sent back.
 
 **4. Handle requests (loop function)**
 
