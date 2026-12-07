@@ -17,7 +17,6 @@ Have the Xiaozhi AI voice assistant turn a servo to a given angle, focusing on t
 | Speaker ×1 | ![Img](../../media/thumb_speaker.png) |
 | 9G Servo x1 | ![Img](../../media/thumb_servo_9g.png) |
 | F-F Jumper Wire x10 | ![Img](../../media/thumb_dupont_mf.png) |
-| M-F Jumper Wire x3 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 
@@ -82,7 +81,7 @@ Suggested wiring order: connect GND first (servo brown to the board's black G), 
 
 ![Img](../../media/fritzing_30_xiaozhi_servo.png)
 
-In the figure the TFT's 8 wires are shown as a flat-cable adapter for reference; in practice just plug the TFT screen directly into the TFT screen port at the top right (silkscreen G V 20 21 38 40 41 42) with no jumper wires, while the servo is still wired per the table above.
+In the figure the TFT's 8 wires are shown as a flat-cable adapter for reference; in practice just plug the TFT screen directly into the TFT screen port at the top right (silkscreen G V 20 21 38 40 41 42) with no jumper wires, while the servo is plugged in as shown in the figure.
 
 ## Key Code
 

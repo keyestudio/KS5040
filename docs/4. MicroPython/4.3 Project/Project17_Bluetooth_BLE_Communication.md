@@ -12,7 +12,7 @@ Use the built-in BLE of the ESP32S3 Pro to set up a Nordic UART service, have a 
 |Breadboard ×1| ![Img](../../media/thumb_breadboard.png) |
 | Red LED ×1 | ![Img](../../media/thumb_led_red.png) |
 | 220Ω Resistor ×1 | ![Img](../../media/thumb_resistor_220r.png) |
-| M-M Jumper Wire x3 | ![Img](../../media/thumb_dupont_mm.png) |
+| M-M Jumper Wire x2 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 
