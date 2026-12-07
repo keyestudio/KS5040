@@ -92,7 +92,7 @@ This code reads temperature, humidity, and air quality every 2 seconds, controls
 
 ## Example Code
 
-This program measures temperature, humidity, and air quality every **2 seconds**, alarms by light colour and pitch when limits are exceeded, and sends and receives commands over BLE. Let us go through it block by block:
+This program measures temperature, humidity, and air quality every **2 seconds**, alarms by light colour and pitch when limits are exceeded, and sends and receives commands over BLE.
 
 ```python
 # Filename    : Project26_BLE_Temperature_and_Humidity_and_Air_Quality_Alarm
@@ -262,6 +262,7 @@ blue = PWM(Pin(11), freq=1000)
 
 *   Each of the three RGB pins gets its own 1kHz PWM; B is **IO11**, so do not swap it with **IO10**.
 *   `dht.DHT11(Pin(47))` uses **IO47**; changing `temp_limit` inside a callback requires `global`.
+
 **2. I2C and the ENS160 (wake it up first)**
 
 *   `I2C(0, scl=Pin(9), sda=Pin(8))` uses the on-board I2C BUS at 100kHz.
@@ -284,6 +285,7 @@ except OSError:
 
 *   It probes with `i2c.scan()` first: a module marked 0x53 answers at **0x53** and one marked 0x52 answers at **0x52**; if neither is found it tries 0x53 first and then `try/except` reports a wiring error. This way modules from different batches need no code change.
 *   Writing `0x02` to **0x10** is what moves it from DEEP SLEEP into STANDARD mode; skip it and AQI stays at 1 while TVOC and eCO2 stay at 0. The whole thing is wrapped in `try/except`.
+
 **3. Reading the air: three registers**
 
 *   `readfrom_mem(addr, reg, nbytes)` writes the address and reads the data in one step.
@@ -296,6 +298,7 @@ except OSError:
 
 *   AQI occupies 1 byte (1-5), and `[0]` turns the `bytes` into an integer.
 *   TVOC and eCO2 are 2 bytes each, combined as **little-endian**; combining them the other way gives absurdly large values.
+
 **4. The BLE peripheral and callbacks (ble / BLESimplePeripheral)**
 
 *   `bluetooth.BLE()` starts the stack, and `BLESimplePeripheral` creates **two** characteristics in one go: one Write (commands from the phone) and one Notify (status pushed by the board).
@@ -307,6 +310,7 @@ sp.on_write(on_rx)
 ```
 
 *   `sp.on_write(on_rx)` registers the callback, so the main loop need not sit waiting for commands.
+
 **5. Parsing commands (on_rx callback)**
 
 *   `decode()` turns it into a string and `strip()` removes whitespace, otherwise `b"ON\n"` is not equal to `"ON"`.
@@ -333,6 +337,7 @@ sp.on_write(on_rx)
 
 *   The comparison uses `text.upper()`, so `ON`/`OFF` and `on`/`off` both work; `T35`, `t35`, `T:35`, and a full-width colon are all accepted.
 *   `0 < value < 60` filters out 0, negatives, and `Tabc`, and `try/except` catches conversion failures.
+
 **6. Sampling every two seconds and lighting by state (main loop)**
 
 *   `measure()` measures first and then takes the value, keeping the old one if the read fails; the four branches set **blue/green/red/orange**.
@@ -345,6 +350,7 @@ sp.on_write(on_rx)
 
 *   `duty()` takes **0-1023**, and orange is `(700,300,0)`; the first branch that holds counts.
 *   `buzzer.freq()` changes the pitch, and `duty(512)` at about 50% is the loudest.
+
 **7. Status reporting and parameter tuning**
 
 *   The MTU is only **20 bytes**, so the five values go in two lines: 19 + 17 bytes.

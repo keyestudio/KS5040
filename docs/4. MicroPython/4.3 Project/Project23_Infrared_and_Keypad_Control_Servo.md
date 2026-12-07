@@ -35,8 +35,8 @@ The codes for the three keys:
 
 | Remote key | Received 32-bit code | Action in this project |
 | --- | --- | --- |
-| Left arrow | `0x00FF10EF` | Subtract 10 degrees from the current angle |
-| Right arrow | `0x00FF5AA5` | Add 10 degrees to the current angle |
+| ◀Left arrow | `0x00FF10EF` | Subtract 10 degrees from the current angle |
+| ▶Right arrow | `0x00FF5AA5` | Add 10 degrees to the current angle |
 | OK | `0x00FF38C7` | Return to the 90 degree centre |
 
 **Note on code notation**: Arduino project 23 uses the `IRremote 4.x` library, and the `IR raw` printed over serial is that library's **raw bit order (least significant bit first)**, for example `0xBB44FF00` for the left arrow; reversing all 32 bits gives the common NEC notation `0x00FF22DD` (the `0xFF22DD` of older tutorials). This MicroPython version does not use a decoding library, so the three constants follow the common NEC notation of "address / address complement / key value / key complement" (`0x00FF10EF` means address `0x00`, complement `0xFF`, key value `0x10`, complement `0xEF`). The two versions have different bit orders and different numbers, so **never copy a value from one version into the other**; when changing remotes, use the actual code printed by each version's serial port or Shell - this project prints `ir: 0x...` for unrecognised keys, so replace the three `IR_*` constants with that value.
@@ -352,7 +352,7 @@ _thread.start_new_thread(ir_thread, ())
 ```
 
 *   Take `ir_code` first and then clear it, so one frame executes only once.
-*   Left subtracts 10 degrees and right adds 10, stopping at **0/180**.
+*   ◀ subtracts 10 degrees and ▶ adds 10, stopping at **0/180**.
 *   Any remote press clears the input area; other unrecognised keys print `ir: 0x...` so the code is easy to look up.
 
 ## Experiment Steps
