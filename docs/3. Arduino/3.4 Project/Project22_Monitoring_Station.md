@@ -15,7 +15,7 @@ Show DHT11 temperature and humidity together with ENS160 air quality on a 1.54 i
 | DHT11 Sensor x1 | ![Img](../../media/thumb_dht11.png) |
 | 1.54" TFT Display x1 | ![Img](../../media/thumb_tft_1_54.png) |
 | ENS160 Sensor x1 | ![Img](../../media/thumb_ens160.png) |
-| F-F Jumper Wire x4 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire x4 | ![Img](../../media/thumb_dupont_ff.png) |
 | M-M Jumper Wire x3 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components

@@ -18,8 +18,8 @@ Connect DHT11 and ENS160 to the Xiaozhi AI at the same time and have it announce
 | DHT11 Sensor ×1 | ![Img](../../media/thumb_dht11.png) |
 | ENS160 Sensor ×1 | ![Img](../../media/thumb_ens160.png) |
 | Breadboard ×1 | ![Img](../../media/thumb_breadboard.png) |
-| F-F Jumper Wire x10 | ![Img](../../media/thumb_dupont_mf.png) |
-| M-F Jumper Wire x3 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire x14 | ![Img](../../media/thumb_dupont_ff.png) |
+| M-M Jumper Wire x3 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

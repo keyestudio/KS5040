@@ -493,7 +493,7 @@ On top of the basic frame wiring (TFT screen + on-board TF slot), add an I2S amp
 |------|------|
 | keyestudio DIY electronic building block I2S audio power amplifier module (with headphone jack), black, eco-friendly ×1 | ![Img](../../media/thumb_i2s_amp.png) |
 | Speaker 8Ω 2W ×1 | ![Img](../../media/thumb_speaker.png) |
-| Jumper wire, female-to-female 20CM/40P/2.54/10-strand copper-clad aluminum, 24AWG BL, RoHS x5 | ![Img](../../media/thumb_dupont_mf.png) |
+| Jumper wire, female-to-female 20CM/40P/2.54/10-strand copper-clad aluminum, 24AWG BL, RoHS x5 | ![Img](../../media/thumb_dupont_ff.png) |
 
 > The TF card still goes into the slot on the back of the board, already soldered on and taking no jumper wires; these 5 jumper wires are all for the amplifier (VCC / GND / BCK / WS / DATA). The speaker's two red and black wires come with it and connect to the amplifier's speaker terminals.
 

@@ -20,7 +20,7 @@ Build the Xiaozhi AI voice assistant base and connect 6 LEDs, then control the o
 | Blue LED x2 | ![Img](../../media/thumb_led_blue.png) |
 | 220Ω Resistor x6 | ![Img](../../media/thumb_resistor_220r.png) |
 | Breadboard ×1 | ![Img](../../media/thumb_breadboard.png) |
-| F-F Jumper Wire x10 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire x10 | ![Img](../../media/thumb_dupont_ff.png) |
 | M-F Jumper Wire x12 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components

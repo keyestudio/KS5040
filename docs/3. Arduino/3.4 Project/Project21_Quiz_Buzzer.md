@@ -17,7 +17,7 @@ Make a two-player quiz buzzer with two tactile switches, a four-digit display, a
 | 1kΩ Resistor x1 | ![Img](../../media/thumb_resistor_1k.png) |
 | 10kΩ Resistor x1 | ![Img](../../media/thumb_resistor_10k.png) |
 | 220Ω Resistor x8 | ![Img](../../media/thumb_resistor_220r.png) |
-| M-M Jumper Wire x18 | ![Img](../../media/thumb_dupont_mm.png) |
+| M-M Jumper Wire x23 | ![Img](../../media/thumb_dupont_mm.png) |
 
 > Starting and resetting use the board's **on-board BOOT button** (GPIO0) with no extra wiring, which is why it is not in the parts list.
 

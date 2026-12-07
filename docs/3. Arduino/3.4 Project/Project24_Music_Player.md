@@ -16,7 +16,7 @@ The recording and playback experiment has just been done, with the focus on micr
 | Micro SD Card ×1 | ![Img](../../media/thumb_sd_card.png) |
 | I2S Amplifier ×1 | ![Img](../../media/thumb_i2s_amp.png) |
 | Speaker ×1 | ![Img](../../media/thumb_speaker.png) |
-| F-F Jumper Wire x5 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire x5 | ![Img](../../media/thumb_dupont_ff.png) |
 
 > All 5 jumper wires go to the amplifier (VCC / GND / BCK / WS / DATA). The SD card uses the on-board TF slot with the card inserted in the back and takes no jumper wires; the speaker's two red and black wires come with the speaker and connect to the amplifier's speaker terminals.
 

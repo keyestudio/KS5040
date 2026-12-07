@@ -17,7 +17,7 @@ Combine two buttons, a four-digit 7-segment display, and a buzzer on the ESP32S3
 | 1kΩ Resistor x1 | ![Img](../../media/thumb_resistor_1k.png) |
 | 10kΩ Resistor x1 | ![Img](../../media/thumb_resistor_10k.png) |
 | 220Ω Resistor x8 | ![Img](../../media/thumb_resistor_220r.png) |
-| M-M Jumper Wire x18 | ![Img](../../media/thumb_dupont_mm.png) |
+| M-M Jumper Wire x23 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

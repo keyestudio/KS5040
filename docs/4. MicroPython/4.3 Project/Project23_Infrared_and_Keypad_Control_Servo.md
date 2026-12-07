@@ -14,7 +14,7 @@ Take angle input from a membrane keypad and commands from an infrared remote on 
 | IR Receiver ×1 | ![Img](../../media/thumb_ir_receiver.png) |
 | IR Remote x1 | ![Img](../../media/thumb_ir_remote.png) |
 | M-F Jumper Wire x3 | ![Img](../../media/thumb_dupont_mf.png) |
-| F-F Jumper Wire x8 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire x8 | ![Img](../../media/thumb_dupont_ff.png) |
 
 ## Getting to Know the Components
 

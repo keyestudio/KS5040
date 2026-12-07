@@ -15,7 +15,7 @@ This project starts by lighting an LED: first digital blinking with `HIGH` / `LO
 | Red LED ×1 | ![Img](../../media/thumb_led_red.png) |
 | RGB LED ×1 | ![Img](../../media/thumb_led_rgb.png) |
 | 220Ω Resistor ×1 | ![Img](../../media/thumb_resistor_220r.png) |
-| M-M Jumper Wire ×2 | ![Img](../../media/thumb_dupont_mm.png) |
+| M-M Jumper Wire ×4 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

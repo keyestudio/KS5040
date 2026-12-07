@@ -15,7 +15,7 @@ Measure distance with an HC-SR04 and control a buzzer in stages by distance: it 
 | S8050 Transistor x1 | ![Img](../../media/thumb_transistor_s8050.png) |
 | 1kΩ Resistor x1 | ![Img](../../media/thumb_resistor_1k.png) |
 | 10kΩ Resistor x1 | ![Img](../../media/thumb_resistor_10k.png) |
-| M-M Jumper Wire x10 | ![Img](../../media/thumb_dupont_mm.png) |
+| M-M Jumper Wire x12 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 

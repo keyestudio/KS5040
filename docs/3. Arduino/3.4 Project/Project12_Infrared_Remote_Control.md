@@ -11,7 +11,7 @@ Use an infrared receiver module to detect a remote control's infrared signal (ou
 |ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
 | IR Receiver ×1 | ![Img](../../media/thumb_ir_receiver.png) |
 | IR Remote ×1 | ![Img](../../media/thumb_ir_remote.png) |
-| M-F Jumper Wire ×3 | ![Img](../../media/thumb_dupont_mm.png) |
+| M-F Jumper Wire ×3 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

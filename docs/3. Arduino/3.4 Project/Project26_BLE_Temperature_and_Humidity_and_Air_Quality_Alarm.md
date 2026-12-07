@@ -20,8 +20,8 @@ Monitor temperature, humidity, and air quality every 2 seconds with DHT11 and EN
 | 220Ω Resistor x3 | ![Img](../../media/thumb_resistor_220r.png) |
 | 1kΩ Resistor x1 | ![Img](../../media/thumb_resistor_1k.png) |
 | 10kΩ Resistor x1 | ![Img](../../media/thumb_resistor_10k.png) |
-| M-F Jumper Wire x9 | ![Img](../../media/thumb_dupont_mf.png) |
-| F-F Jumper Wire x4 | ![Img](../../media/thumb_dupont_mf.png) |
+| M-M Jumper Wire x15 | ![Img](../../media/thumb_dupont_mm.png) |
+| F-F Jumper Wire x4 | ![Img](../../media/thumb_dupont_ff.png) |
 
 ## How It Works
 

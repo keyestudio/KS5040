@@ -18,8 +18,8 @@ Read DHT11 and ENS160 on the ESP32S3 Pro, distinguish alarms by buzzer pitch and
 | 1kΩ Resistor x1 | ![Img](../../media/thumb_resistor_1k.png) |
 | 10kΩ Resistor x1 | ![Img](../../media/thumb_resistor_10k.png) |
 | ENS160 Sensor x1 | ![Img](../../media/thumb_ens160.png) |
-| M-F Jumper Wire x9 | ![Img](../../media/thumb_dupont_mf.png) |
-| F-F Jumper Wire x4 | ![Img](../../media/thumb_dupont_mf.png) |
+| M-M Jumper Wire x15 | ![Img](../../media/thumb_dupont_mm.png) |
+| F-F Jumper Wire x4 | ![Img](../../media/thumb_dupont_ff.png) |
 
 ## Getting to Know the Components
 

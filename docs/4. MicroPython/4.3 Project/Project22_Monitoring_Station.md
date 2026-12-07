@@ -13,7 +13,7 @@ Connect DHT11, ENS160, and a TFT to the ESP32S3 Pro at the same time, read one r
 | DHT11 Sensor ×1 | ![Img](../../media/thumb_dht11.png) |
 | 1.54" TFT Display x1 | ![Img](../../media/thumb_tft_1_54.png) |
 | ENS160 Sensor x1 | ![Img](../../media/thumb_ens160.png) |
-| F-F Jumper Wire x4 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire x4 | ![Img](../../media/thumb_dupont_ff.png) |
 | M-M Jumper Wire x3 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components

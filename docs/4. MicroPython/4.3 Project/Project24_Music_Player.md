@@ -12,7 +12,7 @@ Use the on-board TF card slot of the ESP32S3 Pro to read WAV files and play them
 | Micro SD Card ×1 | ![Img](../../media/thumb_sd_card.png) |
 | I2S Amplifier x1 | ![Img](../../media/thumb_i2s_amp.png) |
 | Speaker x1 | ![Img](../../media/thumb_speaker.png) |
-| F-F Jumper Wire ×5 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire ×5 | ![Img](../../media/thumb_dupont_ff.png) |
 
 ## Getting to Know the Components
 

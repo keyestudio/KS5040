@@ -10,7 +10,7 @@ Read the ENS160's TVOC, eCO2, and AQI over the I2C bus, switch to standard mode 
 |------|------|
 | ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
 | ENS160 Sensor ×1 | ![Img](../../media/thumb_ens160.png) |
-| F-F Jumper Wire ×4 | ![Img](../../media/thumb_dupont_mm.png) |
+| F-F Jumper Wire ×4 | ![Img](../../media/thumb_dupont_ff.png) |
 
 ## Getting to Know the Components
 
