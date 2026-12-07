@@ -1,4 +1,4 @@
-q# Project 4: 4-Digit 7-Segment Display Dynamic Scanning
+# Project 4: 4-Digit 7-Segment Display Dynamic Scanning
 
 ## Overview
 
