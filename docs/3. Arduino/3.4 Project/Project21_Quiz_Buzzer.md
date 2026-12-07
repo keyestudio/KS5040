@@ -622,13 +622,13 @@ Serial Output:
 
 Cause: wrong digit select wiring, wrong common terminal connection, or a segment resistor not properly in series.
 
-Fix: power off and check each of IO40, IO38, IO21, IO20 and IO12-IO10, IO48, IO47, IO42, IO41, and confirm all 8 220 ohm resistors are in series with the segment pins.
+Solution: power off and check each of IO40, IO38, IO21, IO20 and IO12-IO10, IO48, IO47, IO42, IO41, and confirm all 8 220 ohm resistors are in series with the segment pins.
 
 **Problem: pressing a button does nothing and the last two digits stay at `00`**
 
 Cause: most often **it is not yet time to buzz** - buttons only work after BOOT's countdown reaches `00`, and presses during standby and at `03`/`02`/`01` are ignored; next, loose wiring, a press shorter than the 50ms debounce, or being already locked and needing BOOT to reset. Holding BOOT while powering up can also enter download mode, which looks like repeated resets.
 
-Fix: press BOOT once, wait for the first two digits to count from `03` to `00`, then press a player button, and release BOOT while powering up. If it still does not respond, open the serial port (115200) and see whether `WINNER=1/2` prints when you press: output means the signal is arriving, and no output at all means a wiring problem - confirm the button signal legs go to IO2/IO3 and the other legs go to the breadboard negative rail, and that the rail is connected to the board's G.
+Solution: press BOOT once, wait for the first two digits to count from `03` to `00`, then press a player button, and release BOOT while powering up. If it still does not respond, open the serial port (115200) and see whether `WINNER=1/2` prints when you press: output means the signal is arriving, and no output at all means a wiring problem - confirm the button signal legs go to IO2/IO3 and the other legs go to the breadboard negative rail, and that the rail is connected to the board's G.
 
 **Problem: the buzzer does not sound, only clicks, or the chip restarts as soon as it sounds**
 

@@ -27,7 +27,7 @@ A passive buzzer needs an external signal to make sound, and different signal fr
 The ultrasonic sensor sends a pulse from Trig and catches the echo on Echo, and the board works out the distance from the time difference.
 The alarm rule has three stages: **silent when far away**; in the middle range **each beep is followed by a pause, and the closer it gets the shorter the pause**, so it sounds more and more urgent; **up close the pause disappears and it sounds continuously**, the final warning that a collision is imminent. "How long to pause" is converted from the distance proportionally, so changing the alarm distances means changing the few numbers in that conversion.
 Note that what changes is **not the pitch** - the frequency never changes, only the rhythm of "sound a while, pause a while"; a faster rhythm is what sounds urgent.
-The program runs "beep -> pause -> measure again", and the closer it is the shorter the cycle and the faster the refresh, so it reacts more sharply up close.
+The program runs "beep → pause → measure again", and the closer it is the shorter the cycle and the faster the refresh, so it reacts more sharply up close.
 
 ![Img](../../media/diagram_20_radar.png)
 
@@ -42,11 +42,11 @@ Connect as in the table below:
 | HC-SR04 GND | Top digital area black G header | Ground |
 | HC-SR04 Trig | Top digital area yellow S header (silkscreen IO12, GPIO12) | Sends the ultrasonic signal |
 | HC-SR04 Echo | Top digital area yellow S header (silkscreen IO13, GPIO13) | Receives the echo signal |
-| IO11 -> 1kΩ resistor -> transistor base | Top digital area yellow S header (silkscreen IO11, GPIO11) | PWM control signal, current-limited by the 1kΩ resistor |
-| Transistor base -> 10kΩ resistor -> GND | Top digital area black G header | Base pull-down, prevents false triggering |
+| IO11 → 1kΩ resistor → transistor base | Top digital area yellow S header (silkscreen IO11, GPIO11) | PWM control signal, current-limited by the 1kΩ resistor |
+| Transistor base → 10kΩ resistor → GND | Top digital area black G header | Base pull-down, prevents false triggering |
 | Transistor emitter | Top digital area black G header | Ground |
 | Buzzer red wire | V in the POWER area (5V) | 5V supplies the operating current |
-| Buzzer blue wire -> transistor collector | - | Switched on and off by the transistor |
+| Buzzer blue wire → transistor collector | - | Switched on and off by the transistor |
 
 ![Img](../../media/fritzing_20_ultrasonic_buzzer.png)
 

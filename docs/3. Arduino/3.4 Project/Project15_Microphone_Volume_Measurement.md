@@ -10,7 +10,7 @@ Use an I2S digital microphone to measure volume: configure the SCK/WS/DIN pins, 
 |------|------|
 |ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
 | ICS Microphone ×1 | ![Img](../../media/thumb_ics_mic.png) |
-| M-F Jumper Wire x5 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire x5 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

@@ -20,7 +20,8 @@ Monitor temperature, humidity, and air quality every 2 seconds with DHT11 and EN
 | 220Ω Resistor x3 | ![Img](../../media/thumb_resistor_220r.png) |
 | 1kΩ Resistor x1 | ![Img](../../media/thumb_resistor_1k.png) |
 | 10kΩ Resistor x1 | ![Img](../../media/thumb_resistor_10k.png) |
-| M-F Jumper Wire x13 | ![Img](../../media/thumb_dupont_mf.png) |
+| M-F Jumper Wire x9 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire x4 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## How It Works
 
@@ -34,7 +35,7 @@ Main ENS160 parameters:
 | --- | --- |
 | Power Supply | 3.3-5.5V (this kit uses 5V) |
 |Operating Current| 29mA |
-| Warm-up Time | Under 3 minutes |
+| Warm-up Time | ≤3 minutes |
 | Interface / Address | I2C; 0x53 (some batches are marked 0x52, and the program tries both addresses) |
 | Operating temperature/humidity | -10~65°C; 5~95%RH |
 | Measured Parameters / Range | AQI levels 1-5; TVOC 0-65000ppb; eCO2 400-65000ppm |

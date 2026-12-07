@@ -13,7 +13,7 @@ Connect DHT11, ENS160, and a TFT to the ESP32S3 Pro at the same time, read one r
 | DHT11 Sensor ×1 | ![Img](../../media/thumb_dht11.png) |
 | 1.54" TFT Display x1 | ![Img](../../media/thumb_tft_1_54.png) |
 | ENS160 Sensor x1 | ![Img](../../media/thumb_ens160.png) |
-| M-F Jumper Wire x4 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire x4 | ![Img](../../media/thumb_dupont_mf.png) |
 | M-M Jumper Wire x3 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
@@ -26,7 +26,7 @@ Main ENS160 parameters:
 | --- | --- |
 | Power Supply | 3.3-5.5V (this kit uses 5V) |
 |Operating Current| 29mA |
-| Warm-up Time | Under 3 minutes (for first use, 1 hour of continuous power is recommended to complete calibration) |
+| Warm-up Time | ≤3 minutes (for first use, 1 hour of continuous power is recommended to complete calibration) |
 | Interface / Address | I2C; 0x53 or 0x52 (the program probes both) |
 | Operating temperature/humidity | -10~65°C; 5~95%RH |
 | Measured Parameters / Range | AQI levels 1-5; TVOC 0-65000ppb; eCO2 400-65000ppm |

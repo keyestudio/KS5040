@@ -11,7 +11,7 @@ Use the ESP32S3 Pro's I2S bus to send square-wave data to an audio power amplifi
 | ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
 | I2S Amplifier ×1 | ![Img](../../media/thumb_i2s_amp.png) |
 | Speaker ×1 | ![Img](../../media/thumb_speaker.png) |
-| M-F Jumper Wire ×5 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire ×5 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

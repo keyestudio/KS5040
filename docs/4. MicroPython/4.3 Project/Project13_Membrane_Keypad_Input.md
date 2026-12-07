@@ -10,7 +10,7 @@ Use the ESP32S3 Pro to scan a 4x4 membrane keypad by rows and columns, print pre
 |------|------|
 | ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
 | 4×4 Keypad x1 | ![Img](../../media/thumb_keypad_4x4.png) |
-| M-F Jumper Wire x8 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire x8 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

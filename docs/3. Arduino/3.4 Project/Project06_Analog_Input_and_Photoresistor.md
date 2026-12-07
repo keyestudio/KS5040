@@ -59,10 +59,10 @@ Start with a potentiometer as a voltage-divider warm-up: connect the two ends to
 
 We connect the photoresistor and 10kΩ resistor in series to form a **voltage divider circuit**: one end to 3.3V, one end to GND, and the middle junction to the board's analog pin (IO2).
 
-*   **Light gets brighter**: the photoresistor's resistance decreases, its share of voltage decreases, and the midpoint voltage **rises**.
-*   **Light gets darker**: the photoresistor's resistance increases, its share of voltage increases, and the midpoint voltage **falls**.
+*   **Light gets darker**: the photoresistor's resistance increases, its share of voltage increases, and the midpoint voltage **rises**.
+*   **Light gets brighter**: the photoresistor's resistance decreases, its share of voltage decreases, and the midpoint voltage **falls**.
 
-The board reads this voltage through the `analogRead` function and converts it to a number from **0 to 4095**. **A larger number means a brighter environment; a smaller number means a darker environment (more shading).** Note that with the ESP32's ADC at the default 11dB attenuation, 4095 corresponds to about **3.1V** measured (nominal 3.3V), and it saturates at 4095 as it approaches 3.3V; a voltage-divider experiment need not reach full scale.
+The board reads this voltage through the `analogRead` function and converts it to a number from **0 to 4095**. **A larger number means a darker environment (more shading); a smaller number means a brighter environment.** Note that with the ESP32's ADC at the default 11dB attenuation, 4095 corresponds to about **3.1V** measured (nominal 3.3V), and it saturates at 4095 as it approaches 3.3V; a voltage-divider experiment need not reach full scale.
 
 ## Wiring Guide
 
@@ -132,7 +132,7 @@ const int sensorPin = 2;
 ```
 
 *   `sensorPin`: stores the pin number **2** in a constant, corresponding to silkscreen IO2 in the bottom ANALOG area; to change pins, edit only this one place.
-*   The photoresistor and **10kΩ** resistor are in series between 3.3V and ground to form a **voltage divider**: stronger light lowers the photoresistor's resistance and raises the midpoint voltage; weaker light lowers it. This node connects to the analog pin.
+*   The photoresistor and **10kΩ** resistor are in series between 3.3V and ground to form a **voltage divider**: stronger light lowers the photoresistor's resistance and lowers the midpoint voltage; weaker light raises it. This node connects to the analog pin.
 
 **2. Initialisation Setup (setup function)**
 
@@ -152,7 +152,7 @@ const int sensorPin = 2;
   delay(500);
 ```
 
-*   `analogRead(sensorPin)`: the core of this project! It reads the voltage on IO2 and the ADC (analog-to-digital converter) quantizes it into a number from **0 to 4095** — the ESP32 has a **12-bit** ADC, and 2 to the 12th power is exactly 4096 levels; larger means brighter, smaller means darker.
+*   `analogRead(sensorPin)`: the core of this project! It reads the voltage on IO2 and the ADC (analog-to-digital converter) quantizes it into a number from **0 to 4095** — the ESP32 has a **12-bit** ADC, and 2 to the 12th power is exactly 4096 levels; larger means darker, smaller means brighter.
 *   `Serial.println(sensorValue)`: prints the number to the serial monitor, changing noticeably when shading or shining light.
 *   `delay(500)`: measures every **500 milliseconds** so the output is not too fast to read.
 
@@ -170,8 +170,8 @@ After a successful upload, the serial monitor prints a number every 0.5 seconds.
 
 *   **With the potentiometer**: turning the knob changes the value continuously between `0`–`4095`; the screenshot shows `0`, `0`, `1389`, `1951`, `2589`, `4095`, approaching 0 and 4095 at the two extremes, confirming the ADC path works.
 *   **Under normal indoor light**: the value is roughly between `1000 - 2000`.
-*   **Covering the photoresistor completely** (light decreases): the value drops noticeably, reaching as low as `511` in the screenshot.
-*   **Shining a phone flashlight close up** (light increases): the value rises sharply, reaching `3115`, `3288` in the screenshot.
+*   **Covering the photoresistor completely** (light decreases): the value rises noticeably, reaching as high as `3115`, `3288` in the screenshot.
+*   **Shining a phone flashlight close up** (light increases): the value drops sharply, reaching as low as `511` in the screenshot.
 
 If the value stays stuck at 0 or 4095, the wiring may be wrong — power off and check.
 

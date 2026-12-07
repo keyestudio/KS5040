@@ -351,12 +351,12 @@ Demo Result:
 
 Cause: reversed polarity, a wrong pin number, the 220 ohm resistor missing or too large, or a short in the wiring; for the breathing light it may also be an old `main.py`, a wrong `duty()` or PWM pin, or a step of `4` / `time.sleep(0.01)` that looks steppy.
 
-Fix: long leg through 220 ohms to IO12, short leg to ground and pushed in firmly; try another 220 ohm resistor and clear any shorts; confirm `PWM(Pin(12), freq=1000)` and `led.duty(duty)` with `duty` between `0` and `1023`, save as `main.py`, and rerun; for stepping, change the step to `2` or the delay to `0.02`.
+Solution: long leg through 220 ohms to IO12, short leg to ground and pushed in firmly; try another 220 ohm resistor and clear any shorts; confirm `PWM(Pin(12), freq=1000)` and `led.duty(duty)` with `duty` between `0` and `1023`, save as `main.py`, and rerun; for stepping, change the step to `2` or the delay to `0.02`.
 
 **Problem: the RGB colour is wrong or one colour does not light**
 
 Cause: the common-cathode leg is not grounded, a 220 ohm resistor is missing on one channel, the pin order differs by batch, or the basic LED still occupies IO12.
 
-Fix: longest leg to GND, 220 ohms on all three channels, write `1023` to one channel to test or change `set_color()`; unplug the basic LED before the RGB experiment.
+Solution: longest leg to GND, 220 ohms on all three channels, write `1023` to one channel to test or change `set_color()`; unplug the basic LED before the RGB experiment.
 
 Safety note: power off before wiring, put 220 ohms in series with the LED and each RGB channel, and remember all GPIOs are 3.3V - never connect 5V.

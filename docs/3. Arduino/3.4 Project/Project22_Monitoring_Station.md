@@ -15,7 +15,7 @@ Show DHT11 temperature and humidity together with ENS160 air quality on a 1.54 i
 | DHT11 Sensor x1 | ![Img](../../media/thumb_dht11.png) |
 | 1.54" TFT Display x1 | ![Img](../../media/thumb_tft_1_54.png) |
 | ENS160 Sensor x1 | ![Img](../../media/thumb_ens160.png) |
-| M-F Jumper Wire x4 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire x4 | ![Img](../../media/thumb_dupont_mf.png) |
 | M-M Jumper Wire x3 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
@@ -52,7 +52,7 @@ The ENS160 is a small black box shaped air quality sensor with four pins on the 
 | --- | --- |
 | Power Supply | 3.3-5.5V (this kit uses 5V) |
 |Operating Current| 29mA |
-| Warm-up Time | Under 3 minutes (for first use, 1 hour of continuous power is recommended to complete calibration) |
+| Warm-up Time | ≤3 minutes (for first use, 1 hour of continuous power is recommended to complete calibration) |
 | Interface / Address | I2C; 0x53 or 0x52 (depending on the module version) |
 | Operating temperature/humidity | -10~65°C; 5~95%RH |
 | Measured Parameters / Range | AQI levels 1-5; TVOC 0-65000ppb; eCO2 400-65000ppm |

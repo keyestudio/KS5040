@@ -462,19 +462,19 @@ Demo Result:
 
 Cause: PSRAM not disabled (35/36/37 taken), the card is not FAT32, or it is not fully inserted and the contacts are oxidised.
 
-Fix: set **Tools → PSRAM → Disabled** in the Arduino IDE, recompile and upload; reformat the card as FAT32; **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, power up and retry, two or three times usually giving stable detection. Always power off before inserting or removing the card.
+Solution: set **Tools → PSRAM → Disabled** in the Arduino IDE, recompile and upload; reformat the card as FAT32; **power off first, pull the card out of the back slot, gently rub the contacts with an eraser, then reinsert and push it all the way in**, power up and retry, two or three times usually giving stable detection. Always power off before inserting or removing the card.
 
 **Problem: the card mounts, but `found 0 image(s)`**
 
 Cause: the images are not in the root directory, the suffix is wrong, or the file names contain non-English characters.
 
-Fix: put the images at the outermost level of the card, use the suffixes `.bmp` `.jpg` `.png` `.jpeg`, and rename them to plain English letters and digits. This project supports BMP, PNG, and JPG, so no conversion is needed.
+Solution: put the images at the outermost level of the card, use the suffixes `.bmp` `.jpg` `.png` `.jpeg`, and rename them to plain English letters and digits. This project supports BMP, PNG, and JPG, so no conversion is needed.
 
 **Problem: the screen is black or garbled, or the colours look like a negative**
 
 Cause: the TFT screen is not aligned and fully seated in the TFT port, the backlight pin is not connected, or the panel parameters do not match.
 
-Fix: check IO20 / IO21 / IO41 / IO40 / IO38 / IO42 against the wiring table; confirm BL is on IO42; if the colours are inverted, check whether `invert` is `true`.
+Solution: check IO20 / IO21 / IO41 / IO40 / IO38 / IO42 against the wiring table; confirm BL is on IO42; if the colours are inverted, check whether `invert` is `true`.
 
 Safety note: always power off before wiring; the screen VCC is 5V from the TFT port silkscreen V; power off before inserting or removing the TF card; do not bend the screen flat cable sharply.
 
@@ -493,7 +493,7 @@ On top of the basic frame wiring (TFT screen + on-board TF slot), add an I2S amp
 |------|------|
 | keyestudio DIY electronic building block I2S audio power amplifier module (with headphone jack), black, eco-friendly ×1 | ![Img](../../media/thumb_i2s_amp.png) |
 | Speaker 8Ω 2W ×1 | ![Img](../../media/thumb_speaker.png) |
-| Jumper wire, male-to-female 20CM/40P/2.54/10-strand copper-clad aluminum, 24AWG BL, RoHS x5 | ![Img](../../media/thumb_dupont_mf.png) |
+| Jumper wire, female-to-female 20CM/40P/2.54/10-strand copper-clad aluminum, 24AWG BL, RoHS x5 | ![Img](../../media/thumb_dupont_mf.png) |
 
 > The TF card still goes into the slot on the back of the board, already soldered on and taking no jumper wires; these 5 jumper wires are all for the amplifier (VCC / GND / BCK / WS / DATA). The speaker's two red and black wires come with it and connect to the amplifier's speaker terminals.
 

@@ -24,7 +24,7 @@ The phone side needs only a BLE-capable serial debugging app (this tutorial uses
 
 ## How It Works
 
-BLE communication has two roles: the **peripheral** (here the board) and the **central** (here the phone). The peripheral keeps advertising its name, the central scans and initiates a connection, and once connected the two exchange data through a structure of service -> characteristic, with each layer uniquely marked by a UUID.
+BLE communication has two roles: the **peripheral** (here the board) and the **central** (here the phone). The peripheral keeps advertising its name, the central scans and initiates a connection, and once connected the two exchange data through a structure of service → characteristic, with each layer uniquely marked by a UUID.
 
 This project uses the Nordic UART service common in Bluetooth serial links: the service UUID is `6e400001`, and inside it are two characteristics - `6e400002` for receiving (the phone writes in) and `6e400003` for sending (the board pushes out, that is, Notify). The board registers both and starts advertising, and the name the phone sees is **ESP32-BLE-Control** as written in the code.
 

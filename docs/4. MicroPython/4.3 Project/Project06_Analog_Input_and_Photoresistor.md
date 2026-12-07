@@ -25,7 +25,7 @@ A photoresistor is a light-sensitive component: stronger light lowers its resist
 
 This project does not rush to the photoresistor: first build the simplest voltage divider with the trimmer potentiometer, turn the knob to see how the reading changes, and understand the idea of "voltage becoming a number"; then replace the potentiometer with the photoresistor, letting light change the resistance instead of your hand.
 
-The photoresistor and a 10kΩ resistor form a voltage divider (photoresistor to 3V3, 10kΩ to ground, midpoint to IO2): in strong light the photoresistor's resistance is low, so it drops less voltage and the midpoint voltage and ADC value are high; when shaded, its resistance is high, the midpoint voltage and ADC value are low. So a larger number means stronger (brighter) light — shading lowers the reading, shining a flashlight raises it.
+The photoresistor and a 10kΩ resistor form a voltage divider (photoresistor to 3V3, 10kΩ to ground, midpoint to IO2): in strong light the photoresistor's resistance is low, so the midpoint voltage and ADC value are low; when shaded, its resistance is high, the midpoint voltage and ADC value are high. So a larger number means weaker (darker) light — shading raises the reading, shining a flashlight lowers it.
 
 ![Img](../../media/thumb_ldr.png)
 
@@ -129,7 +129,7 @@ With power off, unplug the potentiometer and replace it with the photoresistor a
 
 With the potentiometer, turning the knob changes the serial value smoothly between 0 and 4095, stabilizing wherever you stop.
 
-After switching to the photoresistor, every 0.5 seconds the serial port prints a line `Light value:` plus a number; in the screenshot the dark segment is `869`~`1188`, rising to `2826`~`3229` under a flashlight. Covering the photoresistor with your hand lowers the value noticeably; removing your hand or shining a flashlight raises it. If the value never changes, first check whether the wiring is loose.
+After switching to the photoresistor, every 0.5 seconds the serial port prints a line `Light value:` plus a number; in the screenshot the bright segment is `869`~`1188`, rising to `2826`~`3229` when shaded. Covering the photoresistor with your hand raises the value noticeably; removing your hand or shining a flashlight lowers it. If the value never changes, first check whether the wiring is loose.
 
 Serial Output:
 

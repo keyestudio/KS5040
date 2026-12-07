@@ -16,7 +16,8 @@ Connect the ESP32S3 Pro to Wi-Fi and serve a page on port 80, with four cards sh
 | 10kΩ Resistor x1 | ![Img](../../media/thumb_resistor_10k.png) |
 | PIR Sensor x1 | ![Img](../../media/thumb_pir.png) |
 | Photoresistor ×1 | ![Img](../../media/thumb_ldr.png) |
-| M-M Jumper Wire x12 | ![Img](../../media/thumb_dupont_mm.png) |
+| M-M Jumper Wire x9 | ![Img](../../media/thumb_dupont_mm.png) |
+| M-F Jumper Wire x3 | ![Img](../../media/thumb_dupont_mm.png) |
 
 > This project uses only one 10kΩ resistor, forming a divider with the photoresistor; the other resistor is 220 ohm, in series in the LED path for current limiting. DHT11 uses the module version, which already has a pull-up resistor on board, so DATA can go straight to IO47 with no external pull-up.
 

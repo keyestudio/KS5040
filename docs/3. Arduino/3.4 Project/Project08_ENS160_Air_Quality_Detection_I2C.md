@@ -12,7 +12,7 @@ Read TVOC, eCO2, and AQI data from the ENS160 module over the I2C bus, learning 
 |------|------|
 |ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
 | ENS160 Sensor ×1 | ![Img](../../media/thumb_ens160.png) |
-|M-M Jumper Wire ×4| ![Img](../../media/thumb_dupont_mm.png) |
+| F-F Jumper Wire ×4 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 
@@ -24,7 +24,7 @@ ENS160 is an air quality sensor module that measures TVOC (total volatile organi
 | --- | --- |
 | Power Supply | 3.3-5.5V (this kit uses 5V) |
 |Operating Current| 29mA |
-| Warm-up Time | Under 3 minutes |
+| Warm-up Time | ≤3 minutes |
 | Interface / Address | I2C; 0x52 or 0x53 (the program probes both) |
 | Operating temperature/humidity | -10~65°C; 5~95%RH |
 | Measured Parameters / Range | eCO2 400-65000ppm; TVOC 0-65000ppb; AQI levels 1-5 |
@@ -208,18 +208,18 @@ Serial Output:
 
 Cause: the I2C wires are wrong, the module has no power, or the address version does not match the program.
 
-Fix: confirm SDA goes to **IO8** and SCL to **IO9** (reversed means no answer at all), and VCC to 5V (I2C BUS red V); the program tries both addresses, so if both fail it is almost certainly wiring. The on-board I2C BUS header has four pins in a group, so do not plug into the neighbouring wrong pins.
+Solution: confirm SDA goes to **IO8** and SCL to **IO9** (reversed means no answer at all), and VCC to 5V (I2C BUS red V); the program tries both addresses, so if both fail it is almost certainly wiring. The on-board I2C BUS header has four pins in a group, so do not plug into the neighbouring wrong pins.
 
 **Problem: the module is found, but the data is 0 all day**
 
 Cause: `setPWRMode(ENS160_STANDARD_MODE)` was missed and the chip is still in DEEP SLEEP; or the code reads status register 0x20 instead of AQI at 0x21.
 
-Fix: confirm both lines are present; if you cannot see why, print the value of `getENS160Status()` first - it should be 1 within 3 minutes and 0 afterwards.
+Solution: confirm both lines are present; if you cannot see why, print the value of `getENS160Status()` first - it should be 1 within 3 minutes and 0 afterwards.
 
 **Problem: values slowly improve but are never accurate**
 
 Cause: warm-up has not finished, or the temperature/humidity compensation uses default values.
 
-Fix: wait at least 3 minutes after power-up; a sensor used for the first time needs 1 hour of continuous power to finish factory calibration; if possible, replace the values in `setTempAndHum()` with measured room temperature and humidity (which is what happens once DHT11 is connected).
+Solution: wait at least 3 minutes after power-up; a sensor used for the first time needs 1 hour of continuous power to finish factory calibration; if possible, replace the values in `setTempAndHum()` with measured room temperature and humidity (which is what happens once DHT11 is connected).
 
 **Safety note**: the module runs at 5V (I2C BUS red V); do not reverse the SDA/SCL wires; the sensor contains a heating element, so it is normal for it to feel slightly warm in use; do not press it with your hand for a long time; power off before plugging or unplugging jumper wires.

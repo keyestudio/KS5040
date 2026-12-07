@@ -16,7 +16,8 @@ Have the Xiaozhi AI voice assistant turn a servo to a given angle, focusing on t
 | I2S Amplifier ×1 | ![Img](../../media/thumb_i2s_amp.png) |
 | Speaker ×1 | ![Img](../../media/thumb_speaker.png) |
 | 9G Servo x1 | ![Img](../../media/thumb_servo_9g.png) |
-| M-F Jumper Wire x13 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire x10 | ![Img](../../media/thumb_dupont_mf.png) |
+| M-F Jumper Wire x3 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

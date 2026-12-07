@@ -20,7 +20,8 @@ Build the Xiaozhi AI voice assistant base and connect 6 LEDs, then control the o
 | Blue LED x2 | ![Img](../../media/thumb_led_blue.png) |
 | 220Ω Resistor x6 | ![Img](../../media/thumb_resistor_220r.png) |
 | Breadboard ×1 | ![Img](../../media/thumb_breadboard.png) |
-| M-F Jumper Wire x16 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire x10 | ![Img](../../media/thumb_dupont_mf.png) |
+| M-F Jumper Wire x6 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 
@@ -227,11 +228,8 @@ Double-click `Project29_Xiaozhi_AI_Voice_Light_Control.ino` (or choose it with F
 
 ### Step 2: Set the Tools Menu Options
 
-First select `ESP32S3 Dev Module` under Tools → Board → esp32:
 
-![Img](../../media/xiaozhi_step2_select_esp32s3_dev_module.png)
-
-Then set the four items marked 1-4 with red boxes:
+Set the four items marked 1-4 with red boxes:
 
 | Project | Value |
 |---|---|
@@ -257,13 +255,7 @@ Leave the other items in the figure at their defaults: `USB CDC On Boot: Disable
 
 ### Step 3: Compile and Upload
 
-Confirm that Tools → Port has the serial port corresponding to the board: if the dropdown only shows `COM1` or an unknown device, click "Select other board and port...", choose `COM20 Serial Port (USB)` in the dialog (your actual port number will differ), and confirm.
-
-![Img](../../media/xiaozhi_step4_open_board_port_selector.png)
-
-![Img](../../media/xiaozhi_step5_select_com20_port.png)
-
-Then click the two buttons at the top left of the toolbar: **1 verify/compile (tick)** and **2 upload (arrow)**. In daily use just click **2 (upload)** and the IDE compiles and downloads automatically; the first compile takes about 2-4 minutes, and `Hard resetting via RTS pin...` at the bottom means success. Finally press **RST** on the board, and the screen lights up into the Xiaozhi interface.
+ Click the two buttons at the top left of the toolbar: **1 verify/compile (tick)** and **2 upload (arrow)**. In daily use just click **2 (upload)** and the IDE compiles and downloads automatically; the first compile takes about 2-4 minutes, and `Hard resetting via RTS pin...` at the bottom means success. Finally press **RST** on the board, and the screen lights up into the Xiaozhi interface.
 
 ![Img](../../media/xiaozhi_step6_verify_and_upload.png)
 

@@ -29,7 +29,7 @@ A passive buzzer has no oscillator inside, so a steady high level makes no sound
 
 The two tactile switches connect to two signal pins on the board with their other ends to a common ground; the board sets these pins to internal pull-up, so they normally read high and are pulled low by ground when pressed - a reading of 0 means someone buzzed in.
 The display follows the wiring of the basic 7-segment experiment: each of the 8 segment pins has a series resistor, and the 4 digit selects are driven by the board; the program lights one digit at a time and cycles through them quickly, so persistence of vision makes all four look lit at once - that is dynamic scanning.
-The quiz uses a state machine: idle (IDLE) -> press BOOT to start the countdown (COUNT) -> once it reaches 00 the buttons are live -> the first to press locks it (LOCKED). When locked the display freezes, the buzzer sounds for 1.5 seconds, all other buttons are ignored, and only another press of BOOT resets it. The buzzer is driven from IO15 through a 1kΩ resistor into the transistor, with the 10kΩ resistor as a base pull-down, and its operating current comes from 5V; the GPIO does not drive the buzzer directly.
+The quiz uses a state machine: idle (IDLE) → press BOOT to start the countdown (COUNT) → once it reaches 00 the buttons are live → the first to press locks it (LOCKED). When locked the display freezes, the buzzer sounds for 1.5 seconds, all other buttons are ignored, and only another press of BOOT resets it. The buzzer is driven from IO15 through a 1kΩ resistor into the transistor, with the 10kΩ resistor as a base pull-down, and its operating current comes from 5V; the GPIO does not drive the buzzer directly.
 Button debouncing follows the basic button experiment: any change in the reading restarts the timer, and the level must stay stable for more than 50 milliseconds to be accepted; it triggers only once on a stable falling edge, so contact bounce or a long press neither misreads nor repeats.
 
 ![Img](../../media/diagram_21_quiz_buzzer.png)
@@ -55,11 +55,11 @@ Power off the board first so nothing goes wrong while wiring. All 12 yellow sign
 | One end of button 1 | Bottom ANALOG area yellow S (silkscreen IO2, GPIO2) | Other end to the common negative |
 | One end of button 2 | Bottom ANALOG area yellow S (silkscreen IO3, GPIO3) | Other end to the common negative |
 | Other ends of both buttons | Common negative rail on the breadboard, one wire to the board's black G | Common ground |
-| IO15 -> 1kΩ resistor -> transistor base | Left blue header (silkscreen IO15, GPIO15) | PWM control signal, current-limited by the 1kΩ resistor |
-| Transistor base -> 10kΩ resistor -> GND | Breadboard negative rail, to the board's G | Base pull-down, prevents false triggering |
+| IO15 → 1kΩ resistor → transistor base | Left blue header (silkscreen IO15, GPIO15) | PWM control signal, current-limited by the 1kΩ resistor |
+| Transistor base → 10kΩ resistor → GND | Breadboard negative rail, to the board's G | Base pull-down, prevents false triggering |
 | Transistor emitter | Breadboard negative rail, to the board's G | Ground |
 | Buzzer red wire | Top digital area yellow header V (5V) | 5V supplies the operating current |
-| Buzzer black wire -> transistor collector | - | Switched on and off by the transistor |
+| Buzzer black wire → transistor collector | - | Switched on and off by the transistor |
 
 The four common terminals of the display are digits 1-4, already connected to IO40, IO38, IO21, and IO20 respectively - **do not ground them separately**, or all four digits will stay lit together. The two buttons straddle the breadboard centre gap, where the legs on the same side are connected, so use one leg for the signal and the other for the negative rail. **Do not connect the buzzer straight to IO15**: IO15 goes through the 1kΩ resistor to the transistor base, the 10kΩ resistor connects the base to GND, and the emitter goes to GND; the buzzer red wire goes to 5V and the black wire to the transistor collector. Do not connect 5V to IO15, and do not short the two buzzer terminals. After wiring, check once more against the table before powering up.
 

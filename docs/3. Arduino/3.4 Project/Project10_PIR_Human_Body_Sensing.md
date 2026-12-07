@@ -142,24 +142,24 @@ Serial Output:
 
 Cause: the PIR module needs a 30-60 second warm-up after power-up, during which the internal circuit is not yet stable and the output false-triggers.
 
-Fix: power it and let it sit for 30-60 seconds before testing; if it still keeps triggering after warm-up, power off and check whether OUT goes to IO48 and VCC to red V, and keep it away from air-conditioner vents and heat sources.
+Solution: power it and let it sit for 30-60 seconds before testing; if it still keeps triggering after warm-up, power off and check whether OUT goes to IO48 and VCC to red V, and keep it away from air-conditioner vents and heat sources.
 
 **Problem: the serial monitor always shows "No motion detected", even with a hand nearby**
 
 Cause: wrong pin wiring, or the sensor is underpowered.
 
-Fix: check whether OUT goes to GPIO48 and VCC to red V, then restart the board after confirming the wiring.
+Solution: check whether OUT goes to GPIO48 and VCC to red V, then restart the board after confirming the wiring.
 
 **Problem: nothing at all appears on the serial monitor**
 
 Cause: wrong serial baud rate, or an unstable USB connection.
 
-Fix: set the serial monitor baud rate to 115200, unplug and replug the USB cable, and try again.
+Solution: set the serial monitor baud rate to 115200, unplug and replug the USB cable, and try again.
 
 **Problem: the sensor output is unstable and jumps frequently**
 
 Cause: drafts or heat sources near where the sensor is mounted.
 
-Fix: place the sensor somewhere quiet and free of drafts, away from air conditioning or heating.
+Solution: place the sensor somewhere quiet and free of drafts, away from air conditioning or heating.
 
 Safety note: the sensor VCC goes to 5V (red V in the top digital area); OUT is a 3.3V level signal.

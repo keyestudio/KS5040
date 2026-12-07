@@ -34,6 +34,8 @@ The HC-SR04 ultrasonic sensor is a module that measures distance. It looks like 
 
 We send a 10-microsecond high pulse to the sensor through the Trig pin, and the sensor emits ultrasound. The ultrasound reflects off an object and comes back, and the Echo pin outputs a high level whose duration is the round-trip time. The board measures that high time with the pulseIn function and divides by 58 to get centimetres. Printing the distance over serial shows the object's distance changing clearly.
 
+![Img](../../media/diagram_09_radar.png)
+
 ## Wiring Guide
 
 Power off the board first, then connect the HC-SR04 to the header in the top digital area with four jumper wires. The idea is to have the board control triggering and echo reception through two digital pins while also supplying power and ground to the sensor.
@@ -157,18 +159,18 @@ Serial Output:
 
 Cause: the Trig or Echo pin is wired wrong, or the sensor is underpowered.
 
-Fix: check the yellow S header connections at IO12 and IO13 in the top digital area, confirm VCC goes to red V and GND to black G, then upload again.
+Solution: check the yellow S header connections at IO12 and IO13 in the top digital area, confirm VCC goes to red V and GND to black G, then upload again.
 
 **Problem: the distance value jumps around or is unstable**
 
 Cause: an obstacle in front of the sensor, or poor pin contact.
 
-Fix: put the sensor in an open area, move your hand slowly directly in front of it to test, and check that the jumper wires are seated firmly.
+Solution: put the sensor in an open area, move your hand slowly directly in front of it to test, and check that the jumper wires are seated firmly.
 
 **Problem: the board does not work after uploading**
 
 Cause: a wrong pin number, or a serial baud-rate mismatch.
 
-Fix: confirm that `trigPin` and `echoPin` in the code map to GPIO12 and GPIO13, and set the serial monitor baud rate to 115200.
+Solution: confirm that `trigPin` and `echoPin` in the code map to GPIO12 and GPIO13, and set the serial monitor baud rate to 115200.
 
 Safety note: HC-SR04 VCC must go to 5V (red V in the top digital area); at 3.3V it cannot measure distance. Trig/Echo are 3.3V signal pins - do not connect them to 5V. Do not point the sensor directly at your eyes while measuring; ultrasound is harmless to human eyes, but avoid long, close exposure.

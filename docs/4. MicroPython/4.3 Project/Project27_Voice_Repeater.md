@@ -13,7 +13,7 @@ Use an ESP32S3 Pro with an I2S microphone, onboard TF card slot, and speaker to 
 | I2S Amplifier ×1 | ![Img](../../media/thumb_i2s_amp.png) |
 | Speaker ×1 | ![Img](../../media/thumb_speaker.png) |
 | Micro SD Card ×1 | ![Img](../../media/thumb_sd_card.png) |
-| M-F Jumper Wire ×10 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire ×10 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

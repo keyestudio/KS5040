@@ -154,18 +154,18 @@ Serial Output:
 
 Cause: the power wires are reversed, or the signal wire is not seated.
 
-Fix: power off and check that the three wire colours match red V, black G, and yellow S, then push the connector in firmly.
+Solution: power off and check that the three wire colours match red V, black G, and yellow S, then push the connector in firmly.
 
 **Problem: the servo jitters or makes a strange noise**
 
 Cause: unstable supply voltage, or a pulse interval that is too short.
 
-Fix: raise the delay to 1000 milliseconds, or confirm the V header outputs 5V.
+Solution: raise the delay to 1000 milliseconds, or confirm the V header outputs 5V.
 
 **Problem: no angle values on the serial monitor**
 
 Cause: wrong baud rate, or `Serial.begin` missing.
 
-Fix: set the serial monitor baud rate to 115200 and confirm the code contains `Serial.begin`.
+Solution: set the serial monitor baud rate to 115200 and confirm the code contains `Serial.begin`.
 
 Safety note: do not force the arm by hand while the servo is powered, or you may strip the gears. A single unloaded 9G servo can be plugged into the board's red V (5 V) for a demo; with a load, at stall, or during long runs, use an external supply and connect the grounds together.

@@ -11,7 +11,7 @@ Drive an 8 ohm 2W speaker with an I2S audio amplifier, turn audio waveforms gene
 |ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
 | I2S Amplifier ×1 | ![Img](../../media/thumb_i2s_amp.png) |
 | Speaker ×1 | ![Img](../../media/thumb_speaker.png) |
-| M-F Jumper Wire x5 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire x5 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

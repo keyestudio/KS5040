@@ -64,11 +64,11 @@ Power off the board first so nothing goes wrong while wiring. The buzzer does no
 
 | Component / Node | Board or supply | Description |
 |---------|------------------|------|
-| IO12 -> 1kΩ resistor -> transistor base | Yellow S header in the top digital area (silkscreen IO12, GPIO12) | PWM control signal, current-limited by the 1kΩ resistor |
-| Transistor base -> 10kΩ resistor -> GND | Black G | Base pull-down, prevents false triggering |
+| IO12 → 1kΩ resistor → transistor base | Yellow S header in the top digital area (silkscreen IO12, GPIO12) | PWM control signal, current-limited by the 1kΩ resistor |
+| Transistor base → 10kΩ resistor → GND | Black G | Base pull-down, prevents false triggering |
 | Transistor emitter | Black G | Ground |
 | Buzzer red wire | V in the POWER area (5V) | 5V supplies the operating current |
-| Buzzer black wire -> transistor collector | - | Switched on and off by the transistor |
+| Buzzer black wire → transistor collector | - | Switched on and off by the transistor |
 
 Note that you must not connect 5V or the buzzer directly to IO12, and must not short the two buzzer terminals; push the jumper wires in firmly to avoid poor contact. Check the wiring once more before powering up.
 
@@ -168,12 +168,12 @@ Serial Output:
 
 Cause: the control line, 5V, or GND is wired wrong, or the PWM parameters are wrong.
 
-Fix: check that IO12, V in the POWER area, and black G are connected correctly, confirm the 1kΩ resistor sits between IO12 and the transistor base and the 10kΩ resistor between the base and GND, then confirm `freq` and `duty` are set and upload the program again.
+Solution: check that IO12, V in the POWER area, and black G are connected correctly, confirm the 1kΩ resistor sits between IO12 and the transistor base and the 10kΩ resistor between the base and GND, then confirm `freq` and `duty` are set and upload the program again.
 
 **Problem: the sound is intermittent or very weak**
 
 Cause: insufficient current at the transistor control input, loose wiring, or too low a duty cycle.
 
-Fix: confirm the 1kΩ and 10kΩ resistors are not swapped, that the buzzer red wire goes to 5V rather than 3V3, reseat the wires, and raise `duty` above 512 to test.
+Solution: confirm the 1kΩ and 10kΩ resistors are not swapped, that the buzzer red wire goes to 5V rather than 3V3, reseat the wires, and raise `duty` above 512 to test.
 
 Safety note: power off before wiring or rewiring to prevent a short from damaging the board; do not connect 5V directly to IO12; disconnect the power after the experiment so nothing heats up from long energising.

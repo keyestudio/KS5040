@@ -15,7 +15,8 @@ Enter an angle on a 4x4 membrane keypad and press # to confirm, fine-tune with t
 | 4×4 Keypad x1 | ![Img](../../media/thumb_keypad_4x4.png) |
 | 9G Servo x1 | ![Img](../../media/thumb_servo_9g.png) |
 | IR Remote x1 | ![Img](../../media/thumb_ir_remote.png) |
-| M-F Jumper Wire x11 | ![Img](../../media/thumb_dupont_mf.png) |
+| M-F Jumper Wire x3 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire x8 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

@@ -10,7 +10,7 @@ Read the ENS160's TVOC, eCO2, and AQI over the I2C bus, switch to standard mode 
 |------|------|
 | ESP32 S3 PRO Board ×1 | ![Img](../../media/thumb_dev_board.png) |
 | ENS160 Sensor ×1 | ![Img](../../media/thumb_ens160.png) |
-|M-M Jumper Wire ×4| ![Img](../../media/thumb_dupont_mm.png) |
+| F-F Jumper Wire ×4 | ![Img](../../media/thumb_dupont_mm.png) |
 
 ## Getting to Know the Components
 
@@ -20,7 +20,7 @@ The ENS160 is a digital air quality sensor module that measures total volatile o
 | --- | --- |
 |Power Supply| 3.3~5.5V (this kit connects 5V) |
 |Operating Current| 29mA |
-|Warm-up Time| <3 minutes |
+|Warm-up Time| ≤3 minutes |
 |Interface / Address| I2C; 0x52 or 0x53 (auto-detected by the program) |
 | Operating temperature/humidity | -10~65°C; 5~95%RH |
 |Measured Parameters / Range| eCO2 400~65000ppm; TVOC 0~65000ppb; AQI levels 1~5 |

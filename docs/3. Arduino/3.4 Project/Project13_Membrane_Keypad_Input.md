@@ -12,7 +12,7 @@ Use a 4x4 membrane keypad with row-column scanning to identify 16 keys and print
 |------|------|
 |ESP32 S3 PRO Board ×1| ![Img](../../media/thumb_dev_board.png) |
 | 4×4 Keypad x1 | ![Img](../../media/thumb_keypad_4x4.png) |
-| M-F Jumper Wire x8 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire x8 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 

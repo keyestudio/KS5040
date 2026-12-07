@@ -23,6 +23,8 @@ This sensor obtains distance by measuring the round-trip time of the ultrasonic 
 When the HC-SR04 works, first give Trig a short pulse and the module emits a burst of ultrasonic waves; after reflecting off an object, Echo outputs a high pulse whose duration is the round-trip time of the sound.
 The board uses the time module to measure this pulse width, then converts it to distance using the speed of sound and prints it on the serial port.
 
+![Img](../../media/diagram_09_radar.png)
+
 ![Img](../../media/thumb_hc_sr04.png)
 
 ## Wiring Guide

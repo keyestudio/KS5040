@@ -16,7 +16,8 @@ Connect an HC-SR04 to the Xiaozhi AI and just ask "how far ahead is it" to measu
 | I2S Amplifier ×1 | ![Img](../../media/thumb_i2s_amp.png) |
 | Speaker ×1 | ![Img](../../media/thumb_speaker.png) |
 | HC-SR04 Sensor ×1 | ![Img](../../media/thumb_hc_sr04.png) |
-| M-F Jumper Wire x14 | ![Img](../../media/thumb_dupont_mf.png) |
+| F-F Jumper Wire x10 | ![Img](../../media/thumb_dupont_mf.png) |
+| M-F Jumper Wire x4 | ![Img](../../media/thumb_dupont_mf.png) |
 
 ## Getting to Know the Components
 
